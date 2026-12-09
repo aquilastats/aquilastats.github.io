@@ -71,3 +71,8 @@ html[lang=ar] body .pagehead.entity h1{font-size:clamp(24px,6.6vw,40px);letter-s
 .pagehead .hh .hcol{min-width:0}
 .pagehead p,.pagehead .sub{color:rgba(247,249,252,.78)}
 .pagehead a{color:#F7F9FC}
+/* the competition hero on matches.html is the same band as the entity heroes:
+   full width, square corners, no card border, no glow or stripe texture */
+.pagehead.hx{border-radius:0;border:0;box-shadow:none;background:#0B1F3A}
+.pagehead.hx:before,.pagehead.hx:after{display:none}
+.pagehead.hx .hx-h h1{color:#F7F9FC}
