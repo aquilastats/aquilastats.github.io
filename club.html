@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquila Stats · Team</title><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/v3.css?v=65"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquila Stats · Team</title><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/v3.css?v=65"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"><link rel="stylesheet" href="css/pagehead.css?v=2"></head><body>
 <main id="m"></main>
 <script src="data/data.js"></script><script src="data/images.js"></script><script src="data/leagues/index.js"></script><script src="data/photos.js"></script><script src="js/teamcolors.js"></script><script src="js/store.js"></script><script src="js/ar.js"></script><script src="js/i18n.js"></script><script src="js/config.js"></script><script src="data/ar_clubs.js"></script>
 <script src="data/excluded.js"></script><script src="js/common.js"></script>
@@ -67,7 +67,7 @@ function tableCard(){
 }
 function render(){
  const t=tOf(tid),lg=LGX[code]||{};
- m.innerHTML=`<div class="board"><div class="in"><div class="tm-hero">
+ m.innerHTML=`<div class="board"><div class="in"><div class="tm-hero pagehead entity">
    ${crest(tid,64)}<div><h1><bdi>${E(nm(tid))}</bdi></h1>
    <div class="meta"><a href="leagues.html?l=${code}">${E((AR()&&lg.ar)||lg.name||code)}</a> <bdi class="nowrap">· ${E(season(L.season))}</bdi></div></div></div>
    <div class="form-h qt">${T("Last five")}</div>${form()}</div></div>

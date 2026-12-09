@@ -1,6 +1,8 @@
 /* One page-title component. Every page that shows a page title uses .pagehead,
    so the band and the type cannot drift page to page. */
 .pagehead{
+  box-sizing:border-box;
+  width:100%;
   position:relative;
   background:#0B1F3A;
   color:#F7F9FC;
@@ -46,3 +48,26 @@ html[lang=ar] body .ph-title{
 html body .pagehead h1,html body .pagehead .meta,html body .ph-title{color:#F7F9FC}
 html body .pagehead h1,html body .ph-title{font-weight:900;letter-spacing:-.03em;text-transform:uppercase}
 html body[dir=rtl] .pagehead h1,html body .pagehead h1[dir=rtl]{letter-spacing:0;text-transform:none;font-weight:800}
+
+/* Entity heroes (club, team, player, match, p.html) wear the same band and the
+   same weight and tracking, at a smaller size because those names are long. */
+.pagehead.entity h1,
+html body .pagehead.entity h1{
+  font-size:clamp(26px,7.2vw,46px);
+  line-height:.95;
+  letter-spacing:-.025em;
+  text-transform:uppercase;
+}
+html body[dir=rtl] .pagehead.entity h1,
+html[lang=ar] body .pagehead.entity h1{font-size:clamp(24px,6.6vw,40px);letter-spacing:0;text-transform:none}
+.pagehead.hero,.pagehead.tm-hero,.pagehead.pl-hero,.pagehead.hx{
+  background:#0B1F3A;
+  padding:20px 18px 18px;
+  margin:0 0 16px;
+  border-bottom:3px solid var(--acc,#2E8B62);
+}
+.pagehead.hero.tint:before,.pagehead.hero:before{display:none}
+.pagehead .hh{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pagehead .hh .hcol{min-width:0}
+.pagehead p,.pagehead .sub{color:rgba(247,249,252,.78)}
+.pagehead a{color:#F7F9FC}
