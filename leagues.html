@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquila Stats · Leagues</title><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/v3.css?v=65"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquila Stats · Leagues</title><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/v3.css?v=65"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"><link rel="stylesheet" href="css/pagehead.css?v=1"></head><body>
 <main id="m"></main>
 <script src="data/data.js"></script><script src="data/images.js"></script><script src="data/leagues/index.js"></script><script src="js/teamcolors.js"></script><script src="js/store.js"></script><script src="js/ar.js"></script><script src="js/i18n.js"></script><script src="js/config.js"></script><script src="data/ar_clubs.js"></script>
 <script src="data/excluded.js"></script><script src="js/common.js"></script>
@@ -29,14 +29,14 @@ function renderCountries(){
  const g=countryMap();
  const keys=Object.keys(g).sort((a,b)=>cname(a).localeCompare(cname(b),AR()?"ar":"en"));
  AQ.title(T("Leagues")+" · Aquila Stats");
- m.innerHTML=`<div class="board"><div class="in"><div class="lg-hero"><div><h1>${T("Leagues")}</h1><div class="meta">${keys.length} ${T("countries")}</div></div></div></div></div>
+ m.innerHTML=`<div class="board solid"><div class="in"><div class="pagehead"><div><h1>${T("Leagues")}</h1><div class="meta">${keys.length} ${T("countries")}</div></div></div></div></div>
   <div class="in"><div class="cwrap">${keys.map(k=>`<a class="crow" href="?c=${encodeURIComponent(k)}"><span class="cnm">${E(cname(k))}</span><span class="cct">${g[k].length}</span><span class="chev">\u203a</span></a>`).join("")}</div></div>`;
 }
 function renderCountry(c){
  const g=countryMap();
  const list=(g[c]||[]).slice().sort((a,b)=>((a.tier||9)-(b.tier||9))||(((AR()&&a.ar)||a.name).localeCompare((AR()&&b.ar)||b.name,AR()?"ar":"en")));
  AQ.title(cname(c)+" · Aquila Stats");
- m.innerHTML=`<div class="board"><div class="in"><div class="lg-hero"><div><h1>${E(cname(c))}</h1><div class="meta"><a href="leagues.html">${T("All countries")}</a></div></div></div></div></div>
+ m.innerHTML=`<div class="board solid"><div class="in"><div class="pagehead"><div><h1>${E(cname(c))}</h1><div class="meta"><a href="leagues.html">${T("All countries")}</a></div></div></div></div></div>
   <div class="in"><div class="cwrap">${list.length?list.map(l=>`<a class="crow" href="${l.code==="egypt"?"egypt.html":"?l="+l.code}">${l.logo?`<img class="mk-l" src="${l.logo}" alt="" loading="lazy" onerror="this.remove()">`:""}<span class="cnm">${E((AR()&&l.ar)||l.name)}</span><span class="cct">${E(season(l.season)||"")}</span><span class="chev">\u203a</span></a>`).join(""):`<div class="crow">${T("None.")}</div>`}</div></div>`;
 }
 function chips(){
@@ -155,7 +155,7 @@ function render(){
  const name=code==="pl"?T("Premier League"):((AR()&&L.ar)||L.name);
  const upd=v=>{const d=new Date(String(v||"").replace(/\s*UTC$/,"").replace(" ","T")+"Z");return isNaN(d)?"":d.toLocaleTimeString(AQ_LOC(),{hour:"numeric",minute:"2-digit"})};
  const sub=code==="pl"?`<span class="meta-seq"><bdi class="nowrap">${T("GW")} ${D.gw}</bdi></span>`:(L.season?`<span class="meta-seq"><bdi>${E(season(L.season))}</bdi></span>`:"");
- m.innerHTML=`<div class="board"><div class="in"><div class="lg-hero">
+ m.innerHTML=`<div class="board solid"><div class="in"><div class="pagehead">
    ${code==="pl"?`<img class="mark" src="img/pl-mark.png" alt="" onerror="this.remove()">`:(LDARK||LSRC?`<img class="mark" src="${LDARK||LSRC}" alt="" onerror="this.remove()">`:"")}
    <div><h1>${E(name)}</h1><div class="meta">${sub}</div></div></div>
    </div></div>

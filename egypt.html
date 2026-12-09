@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquila Stats · Egyptian Premier League</title><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/v3.css?v=65"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquila Stats · Egyptian Premier League</title><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/v3.css?v=65"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"><link rel="stylesheet" href="css/pagehead.css?v=1"></head><body>
 <main id="m"></main>
 <script src="data/data.js"></script><script src="data/images.js"></script><script src="data/leagues/index.js"></script><script src="js/teamcolors.js"></script><script src="js/store.js"></script><script src="js/ar.js"></script><script src="js/i18n.js"></script><script src="js/config.js"></script><script src="data/excluded.js"></script><script src="data/ar_clubs.js"></script><script src="js/common.js"></script>
 <script src="data/egypt_fifa.js"></script>
@@ -17,7 +17,7 @@ const tn=(F,id)=>{const t=(F.teams||{})[id]||{};return (AR()&&t.ar)||t.n||""};
 const nm=r=>(AR()&&r.ar)||r.n;
 
 function hero(F,title,meta){
- return `<div class="board"><div class="in"><div class="lg-hero">
+ return `<div class="board solid"><div class="in"><div class="pagehead">
   <span class="mk"><img class="mark" src="img/leagues/egypt.png" alt="" onerror="this.remove()"></span>
   <div><h1>${E(title)}</h1><div class="meta">${meta}</div></div></div>
   <div class="chips"><a class="chip on" href="leagues.html">${T("Other competitions")}</a></div></div></div>`;
@@ -127,7 +127,7 @@ function renderPlayer(F,pid){
  const ph=(window.AQ_PHOTOS_BYNAME||{})[String(p.n||"").trim().toLowerCase()];
  const face=ph?`<img class="ph big pface" src="${E(ph.src)}" alt="">`:"";
  const credit=ph?`<p class="na" data-nodigits>${T("Photo")}: ${E(ph.by?ph.by+" · ":"")}${ph.lic?E(ph.lic)+" · ":""}Wikimedia Commons</p>`:"";
- m.innerHTML=`<div class="board"><div class="in"><div class="lg-hero">
+ m.innerHTML=`<div class="board solid"><div class="in"><div class="pagehead">
    ${face?`<span class="mk face">${face}</span>`:`<span class="mk"><img class="mark" src="img/leagues/egypt.png" alt="" onerror="this.remove()"></span>`}
    <div><h1>${E(p.n)}</h1><div class="meta">${E(club)}${p.num!=null?" · #"+dg(p.num):""}${p.pos!=null&&POS[p.pos]?" · "+T(POS[p.pos]):""}</div></div></div>
    <div class="chips"><a class="chip on" href="egypt.html">${T("Other competitions")}</a></div></div></div>`+
