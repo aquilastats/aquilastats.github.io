@@ -60,7 +60,7 @@ function render(){
  // AQ_PHOTOS holds an entry per player, not a path: read .src or every page
  // falls back to the silhouette through onerror, which is what was happening.
  const pho=bad?null:(((window.AQ_PHOTOS||{})[code+":"+aid]||{}).src||null);
- m.innerHTML=`<div class="board"><div class="in"><div class="pl-hero pagehead entity">
+ m.innerHTML=`<div class="board solid"><div class="in"><div class="pl-hero pagehead entity">
    <img class="ph big" src="${pho||"img/silhouette.svg"}" alt="" width="92" height="92" onerror="this.src='img/silhouette.svg'">
    <div><h1>${E(AQ.pName(p.nat,(AR()&&p.ar)||p.n,p.id))}${p.num?`<span class="shirt">${p.num}</span>`:""}</h1>
    <div class="meta">${p.pos?E(T(POSN[p.pos]||p.pos))+" · ":""}${bad?"":E(AR()?((window.AQ_AR_COUNTRY||{})[p.nat]||p.nat||""):(p.nat||""))}${p.age?(bad?"":" · ")+p.age:""}</div>
