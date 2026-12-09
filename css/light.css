@@ -1,0 +1,79 @@
+/* Light theme, brought to FotMob's neutrals.
+   The site's original light theme was cream paper with navy chrome; FotMob is white
+   surfaces on #FAFAFA with near-black text and grey hairlines. These rules repaint the
+   shared shell only. Page-specific geometry lives in fm.css. */
+
+html[data-theme="light"]{--navy:#111827;--navy2:#1B6EF3;--paper:#FAFAFA;--card:#FFFFFF;--line:#EFEFEF;--mute:#6B7280;--win:#0F7A4E;--loss:#C0392B;color-scheme:light}
+html[data-theme="light"] body{background:#FAFAFA;color:#222}
+
+/* Header: white, hairline, dark wordmark. */
+html[data-theme="light"] header.top{--navy:#111827;--paper:#FFFFFF;background:#fff;color:#111;border-bottom:1px solid #EFEFEF}
+html[data-theme="light"] header.top .brand .wm,
+html[data-theme="light"] footer .fwm{content:url("../img/wordmark-navy.png")}
+html[data-theme="light"] nav.main a{color:#111}
+html[data-theme="light"] nav.main a:hover,html[data-theme="light"] nav.main a.on{border-color:#111}
+html[data-theme="light"] .top .set summary{color:#111}
+html[data-theme="light"] .top .favlink{color:#111}
+
+/* Surfaces and hairlines. */
+html[data-theme="light"] .card{background:#fff;border:1px solid #EFEFEF}
+html[data-theme="light"] .comp>header{background:#fff;border-bottom:1px solid #EFEFEF;color:#111}
+html[data-theme="light"] .day-h{border-bottom:1px solid #EFEFEF}
+html[data-theme="light"] .day-h h2{color:#111;border:0}
+html[data-theme="light"] .lg-h{background:#F5F5F5;color:#111}
+html[data-theme="light"] h1,html[data-theme="light"] h2,html[data-theme="light"] h3{color:#111}
+html[data-theme="light"] h2{border-bottom-color:#EFEFEF}
+html[data-theme="light"] th{border-bottom-color:#EFEFEF;color:#6B7280}
+html[data-theme="light"] td{border-bottom-color:#EFEFEF}
+html[data-theme="light"] tr.click:hover td,html[data-theme="light"] .fx:hover{background:#F7F7F8}
+html[data-theme="light"] a{color:#1B6EF3}
+html[data-theme="light"] .sub,html[data-theme="light"] .na,html[data-theme="light"] .mute{color:#6B7280}
+
+/* Score and status chips: neutral, not navy blocks. */
+html[data-theme="light"] .fx .sc{background:#F2F3F5;color:#111}
+html[data-theme="light"] .fx .sc.up{background:transparent;color:#6B7280;border-color:#EFEFEF}
+html[data-theme="light"] .res{color:#111}
+
+/* Footer: white with a hairline, the way their pages end. */
+html[data-theme="light"] footer{--navy:#111827;--paper:#FFFFFF;background:#fff;color:#6B7280;border-top:1px solid #EFEFEF}
+
+/* Bottom tabs. */
+html[data-theme="light"] .tabbar{background:#fff;border-top:1px solid #EFEFEF}
+html[data-theme="light"] .tabbar a{color:#9AA0A6}
+html[data-theme="light"] .tabbar a.on{color:#111}
+html[data-theme="light"] .tabbar .ind{background:#111}
+
+/* Search field on the white header. */
+html[data-theme="light"] .srch input{background:#fff;border:1px solid #E5E7EB;color:#111}
+html[data-theme="light"] .srch input::placeholder{color:#9AA0A6}
+/* Hero text sits on the club-colour header, so it stays light in either theme. */
+html[data-theme="light"] .hero,html[data-theme="light"] .hero h1,html[data-theme="light"] .hero h2,html[data-theme="light"] .hero .sub{color:#F7F9FC}
+html[data-theme="light"] .hero a{color:#EAF1FB}
+html[data-theme="light"] .lg-hero,html[data-theme="light"] .lg-hero h1{color:#F7F9FC}
+
+/* Table team names are text, not links: the crest carries the club. */
+.lt .tn a,.lt .tn a b,table.lt a{color:inherit;text-decoration:none}
+.lt .tn a:hover{text-decoration:none}
+/* Hero blocks keep their proportions; the photo and padding come down. */
+html[data-theme="light"] .hero{padding:18px 16px;margin-bottom:14px}
+html[data-theme="light"] .hero .ph{width:96px!important;height:96px!important}
+html[data-theme="light"] .hero h1{font-size:19px;line-height:1.2;font-weight:500;text-transform:none;letter-spacing:0}
+/* Back control at the header's leading edge. */
+.backbtn{border:0;background:none;color:inherit;font-size:24px;line-height:1;width:32px;height:36px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;opacity:.9}
+
+/* Match log: the numbers get their room, the fixture takes what is left. */
+#log table{width:100%;table-layout:fixed;font-size:13px}
+#log th,#log td{padding:9px 3px;white-space:nowrap}
+#log th{font-size:11px;letter-spacing:.02em}
+#log th:nth-child(1),#log td:nth-child(1){width:26px}
+#log th:nth-child(2),#log td:nth-child(2){overflow:hidden;text-overflow:ellipsis}
+#log th:nth-child(3),#log td:nth-child(3){width:32px;text-align:end}
+#log th:nth-child(4),#log td:nth-child(4){width:24px;text-align:end}
+#log th:nth-child(5),#log td:nth-child(5){width:24px;text-align:end}
+#log th:nth-child(6),#log td:nth-child(6){width:46px;text-align:end}
+#log th:nth-child(7),#log td:nth-child(7){width:38px;text-align:end}
+#log td{font-variant-numeric:tabular-nums}
+#log a{color:inherit;text-decoration:none}
+.pcs-grid a{color:inherit;text-decoration:none}
+html[data-theme="light"] a.pc{color:inherit}
+html[data-theme="light"] a.pc .pcn b{color:#111111}

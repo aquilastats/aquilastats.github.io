@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquila Stats · Leagues</title><link rel="icon" href="img/favicon.png" type="image/png"><meta name="robots" content="noindex"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/v3.css?v=65"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"></head><body>
+<main id="m"><div class="empty" id="go">The table now lives inside each league's page. <a href="leagues.html" id="lnk">Open the leagues</a></div></main>
+<script>
+(function(){
+ var p=new URLSearchParams(location.search),l=p.get("l")||"pl",t=p.get("tab")||"table";
+ var u=l==="egypt"?"egypt.html":"leagues.html?l="+encodeURIComponent(l)+"&tab="+(t==="scorers"?"scorers":t==="fixtures"?"fixtures":"table");
+ var a=document.getElementById("lnk");if(a)a.href=u;
+ location.replace(u);
+})();
+</script>
+</body></html>

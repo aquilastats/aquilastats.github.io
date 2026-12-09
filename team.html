@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquila Stats · Team</title><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"></head><body>
+<main id="m"></main>
+<script src="data/data.js"></script><script src="data/pl_squads.js"></script><script src="data/leagues/index.js"></script><script src="data/images.js"></script><script src="js/teamcolors.js"></script><script src="js/store.js"></script><script src="js/ar.js"></script><script src="js/i18n.js"></script><script src="js/config.js"></script><script src="data/excluded.js"></script><script src="data/ar_clubs.js"></script><script src="js/common.js"></script><script src="js/live.js"></script>
+<script>
+AQ.layout("");
+const D=AQ.D,T=AQ.t,E=AQ.esc,t=AQ.T(+AQ.qs("id")),m=document.getElementById("m");
+function render(){
+AQ.title(t.n);
+const row=AQ.table().find(r=>r.id==t.id),fx=AQ.teamFixtures(t.id),res=fx.filter(AQ.played).reverse(),up=fx.filter(f=>!AQ.played(f));
+const sq=D.players.filter(p=>p.t==t.id&&!AQ.gone(p)),inj=AQ.injured(t.id),xi=AQ.xi(t.id),st=AQ.teamStats(t.id);
+/* The squad tab is the ESPN roster, the same list club.html shows, with the FPL
+   numbers merged on. The pool is the narrower and staler of the two, so it does
+   not decide who is in the squad. */
+const PS=(window.AQ_PL_SQUADS||{})[t.id];
+const POSMAP={GKP:"GKP",GK:"GKP",DEF:"DEF",MID:"MID",FWD:"FWD",FW:"FWD",MF:"MID",DF:"DEF"};
+const ros=(PS&&PS.players)||[];
+const sec=(pos,name)=>{
+ const l=ros.filter(p=>POSMAP[p.pos]===pos).sort((a,b)=>(b.m||0)-(a.m||0)||(a.num||999)-(b.num||999));
+ if(l.length)return `<h3>${T(name)}</h3><div class="pcs-grid">${l.map(p=>AQ.plCard(p,PS.e,"eng.1")).join("")}</div>`;
+ const l2=sq.filter(p=>p.p===pos).sort((a,b)=>b.m-a.m);
+ return l2.length?`<h3>${T(name)}</h3><div class="pcs-grid">${l2.map(AQ.playerCard).join("")}</div>`:""};
+const sr=(lab,s)=>`<tr><td>${T(lab)}</td><td class="n">${s.p}</td><td class="n">${s.w}</td><td class="n">${s.d}</td><td class="n">${s.l}</td><td class="n">${s.gf}</td><td class="n">${s.ga}</td></tr>`;
+const tot={p:row.p,w:row.w,d:row.d,l:row.l,gf:row.gf,ga:row.ga};
+const best=k=>[...sq].sort((a,b)=>b[k]-a[k])[0];
+/* Country under the club name. Taken from the feed's own entry for the competition
+   this page covers, so it is the competition's country and not a guess per club. */
+const cty=(()=>{const e=((window.AQ_LEAGUE_INDEX||[]).find(x=>x.code==="eng.1")||{}).country||"";
+ return e?(AQ_I18N.lang()==="ar"?((window.AQ_AR_COUNTRY||{})[e]||e):e):""})();
+m.innerHTML=`<div class="hero tint" style="--tc:${(window.AQ_TC||{})[t.id]||"transparent"}"><div class="hh">${AQ.badge(t.id,88)}<div class="hcol"><h1>${E(AQ.cnm(t))}</h1>${cty?`<span class="hcty">${E(cty)}</span>`:""}</div>${AQ.followBtn("team",t.id)}</div><p>${T("Position")} ${row.pos} · ${row.pts} ${T("pts")} · ${T("P")}${row.p} ${T("W")}${row.w} ${T("D")}${row.d} ${T("L")}${row.l} · ${T("GF")} ${row.gf} ${T("GA")} ${row.ga}</p><p>${T("Last 5")} ${AQ.formHtml(AQ.form(t.id))}</p></div>
+<nav class="teamtabs">${[["stats","Season stats"],["squad","Squad"],["lineup","Lineup"],["fixtures","Fixtures and results"],["injuries","Injuries"],["news","News"]].map(x=>`<a href="#${x[0]}" data-t="${x[0]}">${T(x[1])}</a>`).join("")}</nav>
+<div class="grid main2"><div>
+<h2 id="stats" style="margin-top:0">${T("Season stats")}</h2><div class="card scroll"><table><tr><th></th><th class="n">${T("P")}</th><th class="n">${T("W")}</th><th class="n">${T("D")}</th><th class="n">${T("L")}</th><th class="n">${T("GF")}</th><th class="n">${T("GA")}</th></tr>${sr("Overall",tot)}${sr("Home",st.h)}${sr("Away",st.a)}</table>
+<p class="small">${T("Clean sheets")}: <b>${st.cs}</b> · ${T("Failed to score")}: <b>${st.fts}</b> · ${T("Goals per game")}: <b>${row.p?(row.gf/row.p).toFixed(2):"-"}</b> · ${T("Conceded per game")}: <b>${row.p?(row.ga/row.p).toFixed(2):"-"}</b></p>
+<p class="small">${T("Top scorer")}: ${AQ.esc(AQ.plName(best("g")))} (${best("g").g}) · ${T("Most assists")}: ${AQ.esc(AQ.plName(best("a")))} (${best("a").a})</p></div>
+<h2 id="squad">${T("Squad")}</h2><div class="card">${sec("GKP","Goalkeepers")}${sec("DEF","Defenders")}${sec("MID","Midfielders")}${sec("FWD","Forwards")}</div>
+<h2 id="lineup">${T("Expected lineup")}</h2>${AQ.pitchHtml(xi)}<p class="small">${T("Estimated from recent starts. Not an official team sheet.")} ${T("Bench")}: ${xi.bench.map(p=>E(p.n)).join(", ")}</p>
+</div><div>
+<div id="fixtures"><h2 style="margin-top:0">${T("Next fixtures")}</h2><div class="card" style="padding:0">${up.slice(0,5).map(AQ.matchRow).join("")||`<div style="padding:12px">${T("None.")}</div>`}</div>
+<h2 id="results">${T("Recent results")}</h2><div class="card" style="padding:0">${res.slice(0,8).map(AQ.matchRow).join("")}</div></div>
+<h2>${T("Club details")}</h2><div class="card"><p class="na" style="margin:0">${T("Manager, stadium and capacity are not in the free data.")}</p></div>
+<h2 id="injuries">${T("Injuries and doubts")}</h2><div class="card">${inj.length?"<table>"+inj.map(p=>`<tr><td><a class="pl-link" href="player.html?id=${p.id}">${E(AQ.plName(p))}</a></td><td>${E(p.news||T("Unavailable"))}</td></tr>`).join("")+"</table>":T("No injuries reported.")}</div>
+<h2 id="news">${T("News")}</h2><div class="card">${AQ.newsLinks(t)}</div>
+</div></div>`}
+if(!t){m.innerHTML=`<h1>${T("Team not found")}</h1><p><a href="index.html">${T("Back to matches")}</a></p>`}else{render();AQ.live.start(()=>render())}
+</script>
+<script>/* scrollspy: the tab strip marks the section you are actually looking at */
+(function(){let map=[];
+ function build(){const tabs=[...document.querySelectorAll(".teamtabs a")];
+  map=tabs.map(a=>({a,el:document.getElementById(a.dataset.t)})).filter(x=>x.el);mark()}
+ function mark(){if(!map.length)return;const y=scrollY+120;let cur=map[0];
+  for(const x of map){if(x.el.getBoundingClientRect().top+scrollY<=y)cur=x}
+  map.forEach(x=>x.a.classList.toggle("on",x===cur))}
+ addEventListener("scroll",mark,{passive:true});
+ // render() replaces the page body on every live refresh, so rebuild the map when it does
+ new MutationObserver(build).observe(document.getElementById("m"),{childList:true});
+ build()})();
+</script><script src="js/digits.js"></script></body></html>

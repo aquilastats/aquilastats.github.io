@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquila Stats · Team</title><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/v3.css?v=65"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"></head><body>
+<main id="m"></main>
+<script src="data/data.js"></script><script src="data/images.js"></script><script src="data/leagues/index.js"></script><script src="data/photos.js"></script><script src="js/teamcolors.js"></script><script src="js/store.js"></script><script src="js/ar.js"></script><script src="js/i18n.js"></script><script src="js/config.js"></script><script src="data/ar_clubs.js"></script>
+<script src="data/excluded.js"></script><script src="js/common.js"></script>
+<script>
+AQ.layout("leagues.html");
+const AR=()=>AQ_I18N.lang()==="ar",T=AQ.t,E=AQ.esc,m=document.getElementById("m");
+const code=AQ.qs("c")||"esp.1",tid=AQ.qs("t")||"";
+let L=null,SQ={},LGX={};(window.AQ_LEAGUE_INDEX||[]).forEach(l=>LGX[l.code]=l);
+const tOf=id=>(L.teams||{})[id]||{};
+const season=v=>{const t=(v||"").replace("–","-");return AR()?t.replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]):t};
+const nm=id=>{if(AQ.excludedClub(id))return AQ.t("unk.team");const t=tOf(id);return (AR()&&t.ar)||t.n||id};
+const crest=(id,s)=>{const t=tOf(id);const z=s||24;return t.c?`<img src="${t.c}" alt="" width="${z}" height="${z}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">`:""};
+const CTY={"Spain": "إسبانيا", "France": "فرنسا", "Italy": "إيطاليا", "Germany": "ألمانيا", "England": "إنجلترا", "Portugal": "البرتغال", "Brazil": "البرازيل", "Argentina": "الأرجنتين", "Uruguay": "أوروغواي", "Colombia": "كولومبيا", "Venezuela": "فنزويلا", "Croatia": "كرواتيا", "Serbia": "صربيا", "Belgium": "بلجيكا", "Netherlands": "هولندا", "Morocco": "المغرب", "Egypt": "مصر", "Algeria": "الجزائر", "Tunisia": "تونس", "Senegal": "السنغال", "Nigeria": "نيجيريا", "Ghana": "غانا", "Cameroon": "الكاميرون", "Ivory Coast": "ساحل العاج", "Mali": "مالي", "Japan": "اليابان", "Korea Republic": "كوريا الجنوبية", "South Korea": "كوريا الجنوبية", "USA": "الولايات المتحدة", "Mexico": "المكسيك", "Switzerland": "سويسرا", "Austria": "النمسا", "Denmark": "الدنمارك", "Sweden": "السويد", "Norway": "النرويج", "Poland": "بولندا", "Turkey": "تركيا", "Greece": "اليونان", "Russia": "روسيا", "Ukraine": "أوكرانيا", "Scotland": "اسكتلندا", "Ireland": "أيرلندا", "Wales": "ويلز", "Israel": "إسرائيل", "Australia": "أستراليا", "Canada": "كندا", "Ecuador": "الإكوادور", "Paraguay": "باراغواي", "Chile": "تشيلي", "Peru": "بيرو", "Costa Rica": "كوستاريكا", "Georgia": "جورجيا", "Albania": "ألبانيا", "Slovakia": "سلوفاكيا", "Czechia": "التشيك", "Hungary": "المجر", "Romania": "رومانيا", "Bulgaria": "بلغاريا", "Iceland": "آيسلندا", "Finland": "فنلندا", "Bosnia and Herzegovina": "البوسنة والهرسك", "Slovenia": "سلوفينيا", "Kosovo": "كوسوفو", "North Macedonia": "مقدونيا الشمالية", "Guinea": "غينيا", "Angola": "أنغولا", "South Africa": "جنوب أفريقيا", "Burkina Faso": "بوركينا فاسو", "Congo DR": "الكونغو الديمقراطية", "Zambia": "زامبيا", "Kenya": "كينيا", "Uganda": "أوغندا", "Tanzania": "تنزانيا", "Saudi Arabia": "السعودية", "Iran": "إيران", "Iraq": "العراق", "Jordan": "الأردن", "Syria": "سوريا", "Lebanon": "لبنان", "Kuwait": "الكويت", "Qatar": "قطر", "United Arab Emirates": "الإمارات", "Oman": "عمان", "Bahrain": "البحرين", "Netherlands Antilles": "جزر الأنتيل"};
+const POSN={GK:"Goalkeepers",DF:"Defenders",MF:"Midfielders",FW:"Forwards"};
+function loadSeq(list,done){let i=0;const next=()=>{if(i>=list.length)return done();const s=document.createElement("script");s.src=list[i++];s.onload=next;s.onerror=next;document.head.appendChild(s)};next()}
+function photo(id,name){
+ const src=((window.AQ_PHOTOS||{})[code+":"+id]);
+ const col=tint((window.AQ_TC||{})[tid]||"#3DCB8A");
+ const inits=ini(name);
+ if(src)return `<img class="ph" src="${src}" alt="" width="28" height="28" loading="lazy" decoding="async" data-ini="${E(inits)}" data-col="${E(col)}" onerror="this.outerHTML='<span class=&quot;ph init&quot; style=&quot;--c:'+this.dataset.col+'&quot;>'+this.dataset.ini+'</span>'">`;
+ return `<span class="ph init" style="--c:${E(col)}" aria-hidden="true">${E(inits)}</span>`;
+}
+function tint(c){const h=String(c).replace("#","");if(h.length!==6)return c;const n=parseInt(h,16);let r=n>>16,g=(n>>8)&255,b=n&255;const l=(0.2126*r+0.7152*g+0.0722*b)/255;if(l<0.5){const k=(0.5-l)/0.5;r+= (255-r)*k;g+=(255-g)*k;b+=(255-b)*k}return `rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})`}
+function ini(n){return String(n||"").trim().split(/\s+/).map(w=>w[0]||"").slice(0,2).join("").toUpperCase()}
+function form(){
+ const fs=(L.fixtures||[]).filter(f=>f.st==="ft"&&(f.h===tid||f.a===tid)).sort((a,b)=>(a.d||"").localeCompare(b.d||"")).slice(-5);
+ if(!fs.length)return `<p class="na">${T("No results yet this season.")}</p>`;
+ return `<div class="form">`+fs.map(f=>{const home=f.h===tid;const my=home?f.hs:f.as,th=home?f.as:f.hs;const r=my>th?"w":my<th?"l":"d";
+  const opp=home?f.a:f.h;
+  return `<a class="fp ${r}" href="fixture.html?c=${code}&id=${f.id}" title="<bdi>${E(nm(opp))}</bdi>">${r==="w"?"W":r==="l"?"L":"D"}</a>`}).join("")+`</div>`;
+}
+function squad(){
+ // An entry the feed gives no name for renders as nothing at all: the owner rule
+ // already keeps excluded players out of sight, and a card reading "Unknown player"
+ // is a visible placeholder where a gap is honest. Name-less rows are dropped here.
+ const ps=(SQ.players||[]).filter(x=>x.n||x.ar||x.x===1);
+ if(!ps.length)return `<div class="card"><h3 style="margin-top:0">${T("Squad")}</h3><p class="na">${T("No squad list in the free feed for this club.")}</p></div>`;
+ const order=["GK","DF","MF","FW",""];
+ const groups=order.map(p=>({p,list:ps.filter(x=>(x.pos||"")===p)})).filter(g=>g.list.length);
+ return `<div class="card"><h3 style="margin-top:0">${T("Squad")}<span class="cnt">${ps.length} ${T("players")}</span></h3>`+groups.map(g=>`
+  <div class="sq-h">${T(POSN[g.p]||"Squad")}</div>
+  <div class="sqgrid">${g.list.map(x=>{const bad=AQ.excludedPlayer(x.nat)||AQ.excludedPlayerId(x.id),who=E(AQ.pName(x.nat,(AR()&&x.ar)||x.n,x.id)),inner=`${bad?"":photo(x.id,who)}<span class="who"><b><bdi>${who}</bdi></b><em>${bad?"":`<span class="nat">${E(AR()?(CTY[x.nat]||x.nat||""):(x.nat||""))}</span>`}${x.age?(bad?"":`<span class="sqdot">·</span>`)+`<span class="age" dir="ltr">${x.age}</span>`:""}</em></span>`;return`<div class="sqrow">${bad?`<span class="sqp">${inner}</span>`:`<a class="sqp" href="p.html?c=${code}&t=${tid}&a=${x.id}">${inner}</a>`}<b class="num" dir="ltr">${x.num||""}</b></div>`}).join("")}</div>`).join("")
+  +`<p class="na">${T("Squad from the free public feed at the last bake. Shirt numbers and ages are the source's, not estimates.")}</p></div>`;
+}
+function matches(){
+ const fs=(L.fixtures||[]).filter(f=>f.h===tid||f.a===tid).sort((a,b)=>(a.d||"").localeCompare(b.d||""));
+ const past=fs.filter(f=>f.st==="ft").slice(-10),next=fs.filter(f=>f.st!=="ft").slice(0,8);
+ const row=f=>{const home=f.h===tid,opp=home?f.a:f.h,pl=f.st==="ft"||f.st==="live";
+  return `<a class="fxcard lnk" href="fixture.html?c=${code}&id=${f.id}">
+   <span class="ko">${f.d?new Date(f.d).toLocaleDateString(AQ_LOC(),{day:"numeric",month:"short"}):""}</span>
+   <span class="tm home"><b><bdi>${E(nm(opp))}</bdi></b>${crest(opp,22)}</span>
+   <span class="res">${pl?`${f.hs??"-"} – ${f.as??"-"}`:""}</span>
+   <span class="state">${home?T("Home"):T("Away")}</span></a>`};
+ const lgx=(window.AQ_LEAGUE_INDEX||[]).filter(x=>x.code===code)[0]||{};
+ const comp=(AR()&&lgx.ar)||lgx.name||code;
+ return `<div class="card">${next.length?`<h3 style="margin-top:0">${T("Next matches")} <span class="cnt">${E(comp)}</span></h3>`+next.map(row).join(""):""}
+  ${past.length?`<h3 style="margin-top:16px">${T("Recent results")} <span class="cnt">${E(comp)}</span></h3>`+past.slice().reverse().map(row).join(""):""}</div>`;
+}
+function tableCard(){
+ const tbs=(L.tables||{});
+ for(const tb of (Array.isArray(tbs)?tbs:[])){const r=(tb.rows||[]).find(x=>x.t===tid);if(r)
+  return `<div class="card"><h3 style="margin-top:0">${T("League position")}</h3>
+   <div class="pos-big"><span class="n">${r.r}</span><div class="qt">${r.p} ${T("played")} · ${r.pts} ${T("points")}</div></div>
+   <div class="formline qt">${T("W")} ${r.w} · ${T("D")} ${r.d} · ${T("L")} ${r.l} · ${T("GF")} ${r.gf} · ${T("GA")} ${r.ga}</div></div>`}
+ return "";
+}
+function render(){
+ const t=tOf(tid),lg=LGX[code]||{};
+ m.innerHTML=`<div class="board"><div class="in"><div class="tm-hero">
+   ${crest(tid,64)}<div><h1><bdi>${E(nm(tid))}</bdi></h1>
+   <div class="meta"><a href="leagues.html?l=${code}">${E((AR()&&lg.ar)||lg.name||code)}</a> <bdi class="nowrap">· ${E(season(L.season))}</bdi></div></div></div>
+   <div class="form-h qt">${T("Last five")}</div>${form()}</div></div>
+  <div class="grid g2"><div>${tableCard()}${squad()}</div><div>${matches()}</div></div>
+  <p class="na">${T("From the free public feed")}</p>`;
+ AQ.title(nm(tid)+" · Aquila Stats");document.querySelectorAll("main .card").forEach(c=>c.classList.add("in"));
+}
+loadSeq(["data/leagues/"+code+".js","data/leagues/"+code+".sq.js"],()=>{
+ L=(window.AQ_LEAGUES||{})[code];SQ=(((window.AQ_SQUADS||{})[code])||{})[tid]||{};
+ if(!L||!L.teams||!L.teams[tid]){m.innerHTML=`<div class="empty">${T("No data for this club yet.")}</div>`;return}
+ render()});
+</script><script src="js/digits.js"></script></body></html>

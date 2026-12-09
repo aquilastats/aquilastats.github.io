@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquila Stats · Favourite</title><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/v3.css?v=65"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"></head><body>
+<main id="m"></main>
+<script src="data/data.js"></script><script src="data/images.js"></script><script src="data/leagues/today.js"></script><script src="data/leagues/index.js"></script><script src="js/teamcolors.js"></script><script src="js/store.js"></script><script src="js/ar.js"></script><script src="js/i18n.js"></script><script src="js/config.js"></script><script src="data/excluded.js"></script><script src="data/ar_clubs.js"></script><script src="js/common.js"></script>
+<script>
+AQ.layout("favourites.html");
+AQ.title(AQ.t("t.fav"));
+const T=AQ.t,E=AQ.esc,m=document.getElementById("m");
+const TD=window.AQ_TODAY||{leagues:[],fixtures:[],teams:{}};
+const AR=()=>AQ_I18N.lang()==="ar";
+const LGM={};(TD.leagues||[]).forEach(l=>LGM[l.code]=l);
+const IDX=window.AQ_LEAGUE_INDEX||[];
+const CORE=["eng.1","esp.1","ita.1","ger.1","fra.1","uefa.champions","uefa.europa","uefa.europa.conf","caf.champions","caf.confed","afc.champions","concacaf.leagues.cup"];
+const IX={};IDX.forEach(l=>IX[l.code]=l);
+const lname=c=>{const L=LGM[c]||IX[c]||{};return (AR()&&L.ar)||L.name||c};
+const dayOf=iso=>AQ.localDay(new Date(iso));
+const TODAY=dayOf(new Date().toISOString());
+function chip(code,on){
+ const L=LGM[code]||IX[code]||{};
+ return`<a class="chip${on?" on":""}" href="leagues.html?l=${code}">${L.logo?`<img class="mk-l" src="${L.logo}" alt="" loading="lazy" onerror="this.remove()">`:""}${E(lname(code))}<b data-follow="${code}" role="button" aria-label="${T(on?"Unfollow":"Follow this competition")}" style="margin-inline-start:6px;opacity:.8">${on?"×":"+"}</b></a>`}
+function plRow(f){
+ const h=AQ.T(f.h),a=AQ.T(f.a),st=AQ.status(f);
+ const played=st.k==="ft"||st.k==="live";
+ return`<a class="fxcard" href="match.html?id=${f.id}"><span class="${played?"state":"ko"}">${played?(st.k==="live"?T("Live"):T("Full time")):AQ.timeLocal(f.ko)}</span>
+  <span class="tm home"><b><bdi>${E(AQ.cnm(h))}</bdi></b></span><span class="res">${played?`${f.hs} – ${f.as}`:""}</span>
+  <span class="tm away"><b><bdi>${E(AQ.cnm(a))}</bdi></b></span></a>`}
+function lgRow(f){
+ const t=id=>{const x=TD.teams[id]||{};return (AR()&&x.ar)||x.n||""};
+ const played=f.s==="ft"||f.s==="live";
+ return`<a class="fxcard" href="${f.l==="pl"?`match.html?id=${f.i.slice(3)}`:`fixture.html?c=${f.l}&id=${f.i}`}"><span class="${played?"state":"ko"}">${played?(f.s==="live"?T("Live"):T("Full time")):(f.d?new Date(f.d).toLocaleTimeString(AQ_LOC(),{hour:"2-digit",minute:"2-digit"}):T("TBC"))}</span>
+  <span class="tm home"><b><bdi>${E(t(f.h))}</bdi></b></span><span class="res">${played?`${f.hs} – ${f.as}`:""}</span>
+  <span class="tm away"><b><bdi>${E(t(f.a))}</bdi></b></span></a>`}
+function render(){
+ const lgs=AQ_FAV.list("league").map(String);
+ const teams=AQ_FAV.list("team");
+ const players=AQ_FAV.list("player");
+ const clubRows=teams.map(AQ.T).filter(Boolean);
+ const pRows=players.map(AQ.P).filter(Boolean);
+ const addList=CORE.filter(c=>!lgs.includes(c));
+ // matches from the followed competitions, plus the Premier League fixtures of followed clubs
+ const lfx=(TD.fixtures||[]).filter(f=>lgs.includes(f.l));
+ const pfx=(AQ.D.fixtures||[]).filter(f=>teams.includes(f.h)||teams.includes(f.a));
+ const up=lfx.filter(f=>f.s!=="ft"&&f.d&&dayOf(f.d)>=TODAY).slice(0,8);
+ const pup=pfx.filter(f=>!AQ.played(f)).sort((a,b)=>(a.ko||"").localeCompare(b.ko||"")).slice(0,6);
+ const none=!lgs.length&&!teams.length&&!players.length;
+ m.innerHTML=`<div class="board"><div class="in"><div class="bd-top"><span class="bd-day">${T("Saved only in this browser. No account.")}</span></div>
+   <div class="bd-title">${T("Favourite")}<small>${T("Competitions, clubs and players you follow")}</small></div></div></div>
+  <div class="in">
+   <h2 style="margin-top:22px">${T("Competitions")}</h2>
+   <div class="card"><div class="chips">${lgs.length?lgs.map(c=>chip(c,true)).join(""):`<span class="na" style="margin:0">${T("None yet.")}</span>`}</div>
+    ${addList.length?`<h3 style="margin:14px 0 6px">${T("Add a competition")}</h3><div class="chips">${addList.map(c=>chip(c,false)).join("")}</div>
+     <p class="na" style="margin:10px 0 0"><a href="leagues.html">${T("All competitions")}</a></p>`:""}</div>
+   <h2>${T("Clubs")}</h2>
+   <div class="card">${clubRows.length?clubRows.map(t=>`<p class="favrow"><a class="pl-link" href="team.html?id=${t.id}">${AQ.badge(t.id,26)} ${E(AQ.cnm(t))}</a>${AQ.followBtn("team",t.id)}</p>`).join(""):`<span class="na" style="margin:0">${T("None yet.")}</span>`}</div>
+   <h2>${T("Players")}</h2>
+   <div class="card">${pRows.length?'<div class="pcs-grid">'+pRows.map(AQ.playerCard).join("")+"</div>":`<span class="na" style="margin:0">${T("None yet.")}</span>`}</div>
+   <h2>${T("Their matches")}</h2>
+   <div class="card" style="padding:0">${up.map(lgRow).join("")||""}${pup.map(plRow).join("")||""}${(up.length||pup.length)?"":`<div style="padding:12px" class="na">${none?T("Nothing followed yet. Add a competition above, or open a club and tap Follow."):T("None.")}</div>`}</div>
+  </div>`;
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-follow]");
+ if(b){e.preventDefault();AQ_FAV.toggle("league",b.dataset.follow);render();return}
+});
+document.addEventListener("aq-fav",()=>setTimeout(render,0));
+render();
+</script><script src="js/digits.js"></script></body></html>

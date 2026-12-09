@@ -1,0 +1,5 @@
+# The site is static and served straight from the branch. tools/ holds the bake
+# scripts and their caches, which include the names the owner's instruction
+# keeps off the site; excluding it stops Pages from serving those files.
+exclude:
+  - tools

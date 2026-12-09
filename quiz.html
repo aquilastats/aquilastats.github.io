@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquila Stats · Quiz</title><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"></head><body>
+<main style="max-width:760px"><div class="phead"><h1 id="ttl"></h1><p class="sub" id="sub"></p></div><div id="app"></div></main>
+<script src="data/data.js"></script><script src="data/images.js"></script><script src="js/teamcolors.js"></script><script src="js/store.js"></script><script src="js/ar.js"></script><script src="js/i18n.js"></script><script src="data/excluded.js"></script><script src="data/ar_clubs.js"></script><script src="js/common.js"></script>
+<script>
+AQ.layout("quiz.html");
+const T=AQ.t,D=AQ.D,E=AQ.esc;
+AQ.title(T("t.quiz"));
+document.getElementById("ttl").textContent=T("Football quiz");
+document.getElementById("sub").textContent=T("Play with friends on one device. Everyone answers each question in turn.");
+const S_EN=[
+["Which country has won the most men's World Cups?","Brazil","Germany","Italy","Argentina"],
+["Who won the 2022 World Cup?","Argentina","France","Croatia","Brazil"],
+["Who won the 2018 World Cup?","France","Croatia","Belgium","Germany"],
+["Who won Euro 2024?","Spain","England","France","Italy"],
+["Which club went a whole 38-game Premier League season unbeaten in 2003-04?","Arsenal","Chelsea","Manchester United","Liverpool"],
+["Which club won the Premier League in 2015-16 as 5000-1 outsiders?","Leicester City","Tottenham","Everton","Southampton"],
+["Which English club won the treble in 2022-23?","Manchester City","Arsenal","Liverpool","Chelsea"],
+["How many players does each team have on the pitch?","11","10","12","9"],
+["Which stadium is home to Liverpool?","Anfield","Goodison Park","Old Trafford","Villa Park"],
+["Which Egyptian club has won the most CAF Champions League titles?","Al Ahly","Zamalek","Pyramids","Ismaily"],
+["Mohamed Salah joined Liverpool from which club?","Roma","Chelsea","Fiorentina","Basel"],
+["Which club plays at Camp Nou?","Barcelona","Real Madrid","Atletico Madrid","Valencia"],
+["Who has won the most Ballon d'Or awards?","Lionel Messi","Cristiano Ronaldo","Michel Platini","Johan Cruyff"],
+["Which shirt number does a goalkeeper traditionally wear?","1","9","10","7"],
+["In what year did the Premier League start?","1992","1988","1995","1999"],
+["Which country hosted the 2022 World Cup?","Qatar","Russia","Brazil","Japan"],
+["How far is the penalty spot from the goal line?","12 yards","10 yards","8 yards","15 yards"],
+["Which stadium is Real Madrid's home?","Santiago Bernabeu","Mestalla","San Siro","Allianz Arena"],
+["Which country has won the most Africa Cup of Nations titles?","Egypt","Cameroon","Ghana","Nigeria"],
+["In FPL, how many points does a midfielder get for a goal?","5","4","6","3"],
+["In FPL, how many points does a defender get for a goal?","6","5","4","3"],
+["Which manager is with Manchester City since 2016?","Pep Guardiola","Jose Mourinho","Jurgen Klopp","Mikel Arteta"]];
+const S_AR=[
+["أي منتخب فاز بأكبر عدد من كأس العالم للرجال؟","البرازيل","ألمانيا","إيطاليا","الأرجنتين"],
+["من فاز بكأس العالم 2022؟","الأرجنتين","فرنسا","كرواتيا","البرازيل"],
+["من فاز بكأس العالم 2018؟","فرنسا","كرواتيا","بلجيكا","ألمانيا"],
+["من فاز بيورو 2024؟","إسبانيا","إنجلترا","فرنسا","إيطاليا"],
+["أي نادٍ أنهى موسم 2003-04 كاملًا (38 مباراة) في الدوري الإنجليزي دون خسارة؟","Arsenal","Chelsea","Manchester United","Liverpool"],
+["أي نادٍ فاز بالدوري الإنجليزي في 2015-16 بعد أن كانت حظوظه 5000-1؟","Leicester City","Tottenham","Everton","Southampton"],
+["أي نادٍ إنجليزي حقق الثلاثية في 2022-23؟","Manchester City","Arsenal","Liverpool","Chelsea"],
+["كم لاعبًا لكل فريق داخل الملعب؟","11","10","12","9"],
+["ما هو ملعب ليفربول؟","Anfield","Goodison Park","Old Trafford","Villa Park"],
+["أي نادٍ مصري فاز بأكبر عدد من ألقاب دوري أبطال أفريقيا؟","Al Ahly","Zamalek","Pyramids","Ismaily"],
+["محمد صلاح انتقل إلى ليفربول من أي نادٍ؟","Roma","Chelsea","Fiorentina","Basel"],
+["أي نادٍ يلعب على ملعب كامب نو؟","Barcelona","Real Madrid","Atletico Madrid","Valencia"],
+["من فاز بأكبر عدد من الكرات الذهبية؟","Lionel Messi","Cristiano Ronaldo","Michel Platini","Johan Cruyff"],
+["ما الرقم الذي يرتديه حارس المرمى تقليديًا؟","1","9","10","7"],
+["في أي سنة بدأ الدوري الإنجليزي الممتاز؟","1992","1988","1995","1999"],
+["أي دولة استضافت كأس العالم 2022؟","قطر","روسيا","البرازيل","اليابان"],
+["كم تبعد نقطة الجزاء عن خط المرمى؟","12 ياردة","10 ياردات","8 ياردات","15 ياردة"],
+["ما هو ملعب ريال مدريد؟","Santiago Bernabeu","Mestalla","San Siro","Allianz Arena"],
+["أي منتخب فاز بأكبر عدد من كأس الأمم الأفريقية؟","مصر","الكاميرون","غانا","نيجيريا"],
+["في FPL، كم نقطة يحصل عليها لاعب الوسط عند التسجيل؟","5","4","6","3"],
+["في FPL، كم نقطة يحصل عليها المدافع عند التسجيل؟","6","5","4","3"],
+["من يدرب Manchester City منذ 2016؟","Pep Guardiola","Jose Mourinho","Jurgen Klopp","Mikel Arteta"]];
+const ar=()=>AQ_I18N.lang()==="ar";
+function dyn(){const out=[];const P=[...D.players];
+ const top=(k,txt)=>{const s=[...P].sort((a,b)=>b[k]-a[k]);const o=s.slice(0,4);out.push([txt,o[0].n+" ("+AQ.T(o[0].t).s+")",...o.slice(1).map(p=>p.n+" ("+AQ.T(p.t).s+")")])};
+ top("g",T("Who has scored the most goals in the Premier League this season (FPL data)?"));
+ top("a",T("Who has the most assists this season (FPL data)?"));
+ top("tp",T("Which player has the most FPL points this season?"));
+ const t=AQ.table();out.push([T("Who leads the table in this data snapshot?"),AQ.T(t[0].id).n,AQ.T(t[1].id).n,AQ.T(t[2].id).n,AQ.T(t[3].id).n]);
+ return out}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const app=document.getElementById("app");let G;
+function setup(){app.innerHTML=`<div class="card"><h3 style="margin-top:0">${T("Players (1 to 6)")}</h3><div id="names"></div><p><button class="btn ghost" id="add">${T("+ Add player")}</button></p><h3>${T("Questions")}</h3><select id="n"><option>5</option><option selected>10</option><option>15</option></select><p><button class="btn" id="go">${T("Start")}</button></p><p class="small">${T("Questions mix football facts with live-snapshot stats from the FPL data.")}</p></div>`;
+ const names=document.getElementById("names");const add=()=>{if(names.children.length<6)names.insertAdjacentHTML("beforeend",`<p><input type="text" maxlength="14" placeholder="${E(T("Player {n}",{n:names.children.length+1}))}" value=""></p>`)};add();add();
+ document.getElementById("add").onclick=add;
+ document.getElementById("go").onclick=()=>{const pn=[...names.querySelectorAll("input")].map((x,i)=>x.value.trim()||T("Player {n}",{n:i+1}));
+  const qs=shuffle([...(ar()?S_AR:S_EN),...dyn()]).slice(0,+document.getElementById("n").value).map(q=>({q:q[0],c:q[1],o:shuffle(q.slice(1))}));
+  G={p:pn.map(n=>({n,s:0})),qs,i:0,t:0};show()}}
+function show(){const q=G.qs[G.i];if(!q)return end();const p=G.p[G.t];
+ app.innerHTML=`<div class="card"><div class="small">${T("Question {a} of {b}",{a:G.i+1,b:G.qs.length})} · ${G.p.map(x=>E(x.n)+" "+x.s).join(" · ")}</div><h3>${T("{name}, your turn",{name:E(p.n)})}</h3><div class="q">${E(q.q)}</div><div id="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${E(o)}</button>`).join("")}</div></div>`;
+ document.getElementById("opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;const ok=q.o[b.dataset.i]===q.c;
+  document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(q.o[x.dataset.i]===q.c)x.classList.add("ok")});if(!ok)b.classList.add("no");if(ok)p.s++;
+  app.firstChild.insertAdjacentHTML("beforeend",`<p><b>${ok?T("Correct"):T("Wrong")}</b>${ok?"":": "+E(q.c)}</p><button class="btn" id="nx">${T("Next")}</button>`);
+  document.getElementById("nx").onclick=()=>{G.t++;if(G.t>=G.p.length){G.t=0;G.i++}show()}}}
+function end(){const r=[...G.p].sort((a,b)=>b.s-a.s);const win=r.filter(x=>x.s===r[0].s);
+ app.innerHTML=`<div class="card"><h2 style="margin-top:0">${T("Final scores")}</h2><table>${r.map((x,i)=>`<tr><td>${i+1}</td><td>${E(x.n)}</td><td class="n"><b>${x.s}</b> / ${G.qs.length}</td></tr>`).join("")}</table><p><b>${win.length>1?T("Tie: {names}",{names:win.map(x=>E(x.n)).join(", ")}):T("{name} wins",{name:E(win[0].n)})}</b></p><button class="btn" onclick="setup()">${T("Play again")}</button></div>`}
+setup();
+</script><script src="js/digits.js"></script></body></html>

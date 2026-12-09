@@ -1,0 +1,218 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquila Stats · Leagues</title><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/v3.css?v=65"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"></head><body>
+<main id="m"></main>
+<script src="data/data.js"></script><script src="data/images.js"></script><script src="data/leagues/index.js"></script><script src="js/teamcolors.js"></script><script src="js/store.js"></script><script src="js/ar.js"></script><script src="js/i18n.js"></script><script src="js/config.js"></script><script src="data/ar_clubs.js"></script>
+<script src="data/excluded.js"></script><script src="js/common.js"></script>
+<script>
+AQ.layout("leagues.html");
+const AR=()=>AQ_I18N.lang()==="ar",T=AQ.t,E=AQ.esc,D=AQ.D;
+const IDX=window.AQ_LEAGUE_INDEX||[];
+let codeParam=AQ.qs("l")||"",country=AQ.qs("c")||"";
+let code=codeParam||"pl",tab=AQ.qs("tab")||"table",L=null;
+const m=document.getElementById("m");
+const LGX={};IDX.forEach(l=>LGX[l.code]=l);
+const season=v=>String(v||"").replace("\u2013","-");
+const stamp=v=>String(v||"").replace(/\s*UTC$/,"Z").replace(" ","T");
+const PLAR=window.AQ_PL_AR||{};
+function nm(id){const t=(L.teams||{})[id]||{};return (AR()&&t.ar)||t.n||""}
+function crest(id,s){const t=(L.teams||{})[id]||{};const z=s||22;return t.c?`<img src="${t.c}" alt="" width="${z}" height="${z}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">`:""}
+function teamHref(t){return code==="pl"?`team.html?id=${t}`:`club.html?c=${code}&t=${t}`}
+function fixtureHref(f){return code==="pl"?`match.html?id=${f.id}`:`fixture.html?c=${code}&id=${f.id}`}
+const cname=c=>AR()?((window.AQ_AR_COUNTRY||{})[c]||c):c;
+/* Country first, then that country's competitions, then the competition itself.
+   This is the drill-down: one list of countries, never every competition at once. */
+function countryMap(){
+ const g={};
+ IDX.forEach(l=>{const c=l.country||"Other";(g[c]=g[c]||[]).push(l)});
+ g["Egypt"]=(g["Egypt"]||[]).concat([{code:"egypt",name:"Egyptian Premier League",ar:"الدوري المصري",country:"Egypt",tier:1}]);
+ return g}
+function renderCountries(){
+ const g=countryMap();
+ const keys=Object.keys(g).sort((a,b)=>cname(a).localeCompare(cname(b),AR()?"ar":"en"));
+ AQ.title(T("Leagues")+" · Aquila Stats");
+ m.innerHTML=`<div class="board"><div class="in"><div class="lg-hero"><div><h1>${T("Leagues")}</h1><div class="meta">${keys.length} ${T("countries")}</div></div></div></div></div>
+  <div class="in"><div class="cwrap">${keys.map(k=>`<a class="crow" href="?c=${encodeURIComponent(k)}"><span class="cnm">${E(cname(k))}</span><span class="cct">${g[k].length}</span><span class="chev">\u203a</span></a>`).join("")}</div></div>`;
+}
+function renderCountry(c){
+ const g=countryMap();
+ const list=(g[c]||[]).slice().sort((a,b)=>((a.tier||9)-(b.tier||9))||(((AR()&&a.ar)||a.name).localeCompare((AR()&&b.ar)||b.name,AR()?"ar":"en")));
+ AQ.title(cname(c)+" · Aquila Stats");
+ m.innerHTML=`<div class="board"><div class="in"><div class="lg-hero"><div><h1>${E(cname(c))}</h1><div class="meta"><a href="leagues.html">${T("All countries")}</a></div></div></div></div></div>
+  <div class="in"><div class="cwrap">${list.length?list.map(l=>`<a class="crow" href="${l.code==="egypt"?"egypt.html":"?l="+l.code}">${l.logo?`<img class="mk-l" src="${l.logo}" alt="" loading="lazy" onerror="this.remove()">`:""}<span class="cnm">${E((AR()&&l.ar)||l.name)}</span><span class="cct">${E(season(l.season)||"")}</span><span class="chev">\u203a</span></a>`).join(""):`<div class="crow">${T("None.")}</div>`}</div></div>`;
+}
+function chips(){
+ const pl=`<a class="chip${code==="pl"?" on":""}" href="?l=pl&tab=${tab}"><img src="img/pl-mark.png" alt="" loading="lazy" onerror="this.remove()">${T("Premier League")}</a>`;
+ const chip=l=>`<a class="chip${l.code===code?" on":""}" href="?l=${l.code}&tab=${tab}">${l.logo?`<img class="mk-l" src="${l.logo}" alt="" loading="lazy" onerror="this.remove()">${l.logoDark?`<img class="mk-d" src="${l.logoDark}" alt="" loading="lazy" onerror="this.remove()">`:""}`:""}${E((AR()&&l.ar)||l.name)}</a>`;
+ const groups={};
+ IDX.forEach(l=>{const c=l.country||"Other";(groups[c]=groups[c]||[]).push(l)});
+ const order=Object.keys(groups).sort((a,b)=>a.localeCompare(b));
+ return `<div class="lg-g"><h4>${T("Top")}</h4><div class="chips">${pl}<a class="chip" href="egypt.html">${AR()?"الدوري المصري":"Egyptian Premier League"}</a></div></div>`
+  +order.map(c=>`<div class="lg-g"><h4>${E(cname(c))}</h4><div class="chips">${groups[c].map(chip).join("")}</div></div>`).join("")
+}
+const AGL={A:"\u0623",B:"\u0628",C:"\u062c",D:"\u062f",E:"\u0647",F:"\u0648",1:"\u0661",2:"\u0662",3:"\u0663",4:"\u0664"};
+function tbLabel(n){
+ let s=String(n||"").trim();
+ if(!s)return "";
+ s=s.replace(/^\d{4}[-/]\d{2,4}\s*/,"").replace(/\s*\d{4}[-/]\d{2,4}$/,"").replace(/^\d{4}\s+/,"");
+ const own=[L.name,L.ar].filter(Boolean);
+ own.forEach(x=>{const lx=x.toLowerCase();if(s.toLowerCase().startsWith(lx))s=s.slice(x.length).trim();});
+ s=s.replace(/^[-\u2013\u2014:,\u00b7\s]+|[-\u2013\u2014:,\u00b7\s]+$/g,"");
+ const ar=AR();let m;
+ if((m=/^Group\s+([A-Z0-9]+)$/i.exec(s)))return ar?"\u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629 "+(AGL[m[1].toUpperCase()]||m[1]):"Group "+m[1];
+ if((m=/^League\s+([A-Z]),\s*Group\s+([A-Z0-9]+)$/i.exec(s)))return ar?"\u0627\u0644\u062f\u0648\u0631\u064a "+(AGL[m[1].toUpperCase()]||m[1])+"\u060c \u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629 "+(AGL[m[2].toUpperCase()]||m[2]):"League "+m[1]+", Group "+m[2];
+ const M={"regular season":ar?"\u0627\u0644\u062f\u0648\u0631 \u0627\u0644\u0645\u0646\u062a\u0638\u0645":"Regular Season","league phase":ar?"\u062f\u0648\u0631 \u0627\u0644\u062f\u0648\u0631\u064a":"League Phase","eastern conference":ar?"\u0627\u0644\u0645\u0624\u062a\u0645\u0631 \u0627\u0644\u0634\u0631\u0642\u064a":"Eastern Conference","western conference":ar?"\u0627\u0644\u0645\u0624\u062a\u0645\u0631 \u0627\u0644\u063a\u0631\u0628\u064a":"Western Conference","apertura":ar?"\u0623\u0628\u0631\u062a\u0648\u0631\u0627":"Apertura","clausura":ar?"\u0643\u0644\u0627\u0648\u0633\u0648\u0631\u0627":"Clausura","torneo apertura":ar?"\u0623\u0628\u0631\u062a\u0648\u0631\u0627":"Apertura","torneo clausura":ar?"\u0643\u0644\u0627\u0648\u0633\u0648\u0631\u0627":"Clausura"};
+ const k=s.toLowerCase();if(M[k])return M[k];
+ return s;
+}
+/* Qualification places. The bar is drawn only where the public feed itself states
+   what a place leads to. No note, no bar: a guessed place is worse than none. */
+function qclass(n){
+ const s=String(n||"").trim();
+ if(!s||s.indexOf(";")>=0||/^[A-Z]:/.test(s))return "";
+ const l=s.toLowerCase();
+ if(l.indexOf("relegat")>=0)return l.indexOf("playoff")>=0?"q-relpo":"q-rel";
+ if(l.indexOf("champions league")>=0)return "q-cl";
+ if(l.indexOf("europa league")>=0)return "q-el";
+ if(l.indexOf("conference")>=0)return "q-conf";
+ if(l.indexOf("promot")>=0)return l.indexOf("playoff")>=0?"q-po":"q-up";
+ if(l.indexOf("playoff")>=0||l.indexOf("wild card")>=0||l.indexOf("advances to")>=0)return "q-po";
+ if(l.indexOf("round of 16")>=0||l.indexOf("quarterfinal")>=0)return "q-ko";
+ return "";
+}
+/* Legend: the feed's own words for each place, one entry per distinct note text
+   present in this table. Nothing is shortened, so "Championship playoffs" reads as
+   the split group it is and never as a European place. Arabic uses a translated
+   label where one exists and otherwise falls back to the feed's own wording. */
+const QNOTE_AR={
+ "Champions League":"دوري أبطال أوروبا",
+ "Champions League qualifying":"التصفيات المؤهلة لدوري أبطال أوروبا",
+ "Champions League group stage":"دور مجموعات دوري أبطال أوروبا",
+ "Europa League":"الدوري الأوروبي",
+ "Europa League qualifying":"التصفيات المؤهلة للدوري الأوروبي",
+ "Conference League qualifying":"التصفيات المؤهلة لدوري المؤتمر",
+ "Promotion":"صعود","Promoted":"صعود",
+ "Promotion playoffs":"ملحق الصعود","Promotion Playoffs":"ملحق الصعود","Promotion playoff":"ملحق الصعود",
+ "Championship playoffs":"ملحق البطولة",
+ "European playoffs":"ملحق أوروبي",
+ "Playoffs":"ملحق",
+ "Advances to Playoffs":"التأهل للملحق",
+ "Qualifies for playoffs":"التأهل للملحق",
+ "Qualifies for playoffs + Concacaf W Champions Cup":"التأهل للملحق + دوري أبطال الكونكاكاف للسيدات",
+ "Wild Card - Highest Point Total":"بطاقة العبور - الأعلى نقاطًا",
+ "Qualifies for MLS Cup Playoffs - Round One Best-of-3 series":"التأهل لملحق كأس MLS - الدور الأول",
+ "Qualifies for MLS Cup Playoffs - Wild Card Matches":"التأهل لملحق كأس MLS - مباريات بطاقة العبور",
+ "Knockout phase playoffs - seeded":"ملحق الأدوار الإقصائية - مصنف",
+ "Knockout phase playoffs - unseeded":"ملحق الأدوار الإقصائية - غير مصنف",
+ "Qualifies for round of 16":"التأهل لدور الـ16",
+ "Qualifies for quarterfinals":"التأهل لربع النهائي",
+ "Qualifies for Concacaf Nations League quarterfinals":"التأهل لربع نهائي دوري أمم الكونكاكاف",
+ "Relegation":"هبوط","Relegated":"هبوط",
+ "Relegation playoff":"ملحق الهبوط","Relegation playoffs":"ملحق الهبوط",
+ "Relegated to League B":"هبوط إلى الدوري B",
+ "Qualifies for MLS Cup Playoffs":"التأهل لملحق كأس MLS",
+ "Wild Card":"بطاقة العبور",
+ "Knockout phase playoffs":"ملحق الأدوار الإقصائية",
+ "Qualifies for playoffs":"التأهل للملحق" };
+const QORDER=["q-cl","q-el","q-conf","q-ko","q-up","q-po","q-relpo","q-rel"];
+/* A legend entry is a label, not a sentence. Some places come with an explanation
+   welded on ("Qualifies for MLS Cup Playoffs - Round One Best-of-3 series"), which
+   wrapped the legend onto a second line, so keep the feed's words up to the first
+   clause and drop the rest. The row's title attribute still carries the full note.
+   Matching is case-insensitive because the feed spells the same place both ways in one
+   table ("Promotion playoffs" and "Promotion Playoffs"), which read as a duplicate. */
+const qlabel=t=>String(t||"").split(/ [-+] /)[0].trim();
+function qlegend(notes){
+ if(!notes.length)return "";
+ const ar=AR(),rank=n=>{const i=QORDER.indexOf(n.q);return i<0?99:i};
+ const list=notes.slice().sort((a,b)=>rank(a)-rank(b));
+ return `<div class="qleg">${list.map(n=>`<span class="${n.q}"><i></i>${E((ar&&(QNOTE_AR[n.text]||QNOTE_AR[n.full]))||n.text)}</span>`).join("")}</div>`;
+}
+function tableTab(){
+ return (L.tables||[]).map(tb=>`<div class="card scroll" style="margin-bottom:14px">${tbLabel(tb.name)?`<h3 style="margin-top:0">${E(tbLabel(tb.name))}</h3>`:""}
+  ${(()=>{const seen=[],seenT={};const body=tb.rows.map(r=>{const q=qclass(r.note),lb=q?qlabel(r.note):"";if(q&&!seenT[q+"|"+lb.toLowerCase()]){seenT[q+"|"+lb.toLowerCase()]=1;seen.push({q,text:lb,full:r.note})}
+   return `<tr${q?` class="qz ${q}"`:""}${r.note?` title="${E(r.note)}"`:""}><td class="pos">${r.r}</td><td><span class="tn">${crest(r.t,24)}<a href="${teamHref(r.t)}"><b><bdi>${E(nm(r.t))}</bdi></b></a></span></td>
+   <td class="n">${r.p}</td><td class="n">${r.gd>0?"+"+r.gd:r.gd}</td><td class="n"><b>${r.pts}</b></td></tr>`}).join("");
+   return `<table class="lt"><tr><th>#</th><th>${T("Team")}</th><th class="n">${T("PL")}</th><th class="n">${T("GD.short")}</th><th class="n">${T("Pts")}</th></tr>${body}</table>${qlegend(seen)}`})()}</div>`).join("")
+ +`<p class="na">${code==="pl"?T("Standings are calculated from the results in the data. Coloured places follow the qualification notes the same public feed publishes for this competition; where it publishes none, no bar is drawn."):T("Table from the free public data feed. Coloured places follow the qualification notes the same feed publishes; where it gives none, no bar is drawn.")}</p>`}
+function fixturesTab(){
+ const fs=(L.fixtures||[]).slice().sort((a,b)=>(a.d||"").localeCompare(b.d||""));
+ const past=fs.filter(f=>f.st==="ft").slice(-12), next=fs.filter(f=>f.st!=="ft").slice(0,14);
+ const row=f=>{const pl=f.st==="ft"||f.st==="live";const hw=pl&&f.hs!=null&&f.hs>f.as,lw=pl&&f.as!=null&&f.as>f.hs;
+  const st=f.st==="live"?`<span class="state live"><i class="live-dot"></i>${f.min?f.min+"′":T("Live")}</span>`:f.st==="ft"?`<span class="state">${T("Full time")}</span>`:f.st==="pp"?`<span class="state">${T("Postponed")}</span>`:`<span class="ko">${f.d?new Date(f.d).toLocaleTimeString(AQ_LOC(),{hour:"2-digit",minute:"2-digit"}):T("TBC")}</span>`;
+  return`<a class="fxcard" href="${fixtureHref(f)}">${st}<span class="tm home ${hw?"win":lw?"lose":""}">${crest(f.h)}<b><bdi>${E(nm(f.h))}</bdi></b></span>
+   <span class="res">${pl?`${f.hs??"-"} – ${f.as??"-"}`:""}</span>
+   <span class="tm away ${lw?"win":hw?"lose":""}">${crest(f.a)}<b><bdi>${E(nm(f.a))}</bdi></b></span></a>`};
+ const dayH=k=>`<div class="day-h"><h2>${new Date(k+"T12:00:00").toLocaleDateString(AQ_LOC(),{weekday:"long"})}</h2><span>${new Date(k+"T12:00:00").toLocaleDateString(AQ_LOC(),{day:"numeric",month:"long"})}</span></div>`;
+ const grp=list=>{let out="",last="";list.forEach(f=>{const k=(f.d||"").slice(0,10);if(k!==last){out+=dayH(k);last=k}out+=row(f)});return out};
+ if(!fs.length)return`<div class="empty">${T("No fixtures in this data yet.")}</div>`;
+ return`<div class="card">${next.length?`<h3 style="margin-top:0">${T("Next matches")}</h3>`+grp(next):""}
+  ${past.length?`<h3 style="margin-top:18px">${T("Recent results")}</h3>`+grp(past):""}</div>`}
+function scorersTab(){
+ const card=(title,list)=>`<div class="card"><h3 style="margin-top:0">${T(title)}</h3><table>`+(list||[]).map((p,i)=>`<tr><td class="pos">${i+1}</td><td><span class="sc-row">${crest(p.t,22)}<bdi class="sc-n">${E(AQ.pName(null,(AR()&&p.ar)||p.n,p.aid))}</bdi><bdi class="qt sc-c">${E(p.tn||((L.teams||{})[p.t]||{}).ar||((L.teams||{})[p.t]||{}).n||"")}</bdi></span></td><td class="n"><b>${p.v}</b></td></tr>`).join("")+`</table></div>`;
+ return`<div class="grid g2">${card("Top scorers",L.scorers)}${card("Most assists",L.assists)}</div>`}
+function render(){
+ const meta=LGX[code]||{};
+ const LMK=(window.AQ_LEAGUE_INDEX||[]).find(x=>x.code===code)||{},LSRC=(L&&L.logo)||LMK.logo,LDARK=(L&&L.logoDark)||LMK.logoDark;
+ const name=code==="pl"?T("Premier League"):((AR()&&L.ar)||L.name);
+ const upd=v=>{const d=new Date(String(v||"").replace(/\s*UTC$/,"").replace(" ","T")+"Z");return isNaN(d)?"":d.toLocaleTimeString(AQ_LOC(),{hour:"numeric",minute:"2-digit"})};
+ const sub=code==="pl"?`<span class="meta-seq"><bdi class="nowrap">${T("GW")} ${D.gw}</bdi></span>`:(L.season?`<span class="meta-seq"><bdi>${E(season(L.season))}</bdi></span>`:"");
+ m.innerHTML=`<div class="board"><div class="in"><div class="lg-hero">
+   ${code==="pl"?`<img class="mark" src="img/pl-mark.png" alt="" onerror="this.remove()">`:(LDARK||LSRC?`<img class="mark" src="${LDARK||LSRC}" alt="" onerror="this.remove()">`:"")}
+   <div><h1>${E(name)}</h1><div class="meta">${sub}</div></div></div>
+   </div></div>
+  <div class="seg">${[["table","Table"],["fixtures","Fixtures and results"],["scorers","Top scorers"]].map(x=>`<button data-tab="${x[0]}" class="${x[0]===tab?"on":""}">${T(x[1])}</button>`).join("")}</div>
+  <div id="tb">${tab==="table"?tableTab():tab==="fixtures"?fixturesTab():scorersTab()}</div>`;
+}
+function plData(){
+ const TB={};D.teams.forEach(t=>{const b=AQ.T(t.id)||{};TB[t.id]={n:t.n,ar:PLAR[t.n]||"",c:b.code?`img/badges/${b.code}.png`:""}});
+ const rows=AQ.table().map(r=>({r:r.pos,t:r.id,p:r.p,w:r.w,d:r.d,l:r.l,gf:r.gf,ga:r.ga,gd:r.gf-r.ga,pts:r.pts,note:PLQ?PLQ[r.id]||null:null}));
+ const fx=D.fixtures.map(f=>({id:f.id,h:f.h,a:f.a,hs:f.hs,as:f.as,d:f.ko,st:f.fin?"ft":(f.started?"live":""),min:f.min}));
+ const tm=id=>(TB[id]||{}).n||"";
+ const top=(k,n)=>[...D.players].sort((a,b)=>b[k]-a[k]||b[n]-a[n]).slice(0,15).map(p=>({n:p.n,t:p.t,tn:tm(p.t),v:p[k]}));
+ return{name:T("Premier League"),teams:TB,tables:[{name:"",rows}],fixtures:fx,scorers:top("g","a"),assists:top("a","g")};
+}
+/* The Premier League table here is computed from results, so it carries no notes.
+   The same public feed publishes the places for this competition in its own table.
+   Take them by position, but only when the two tables agree on every row; otherwise
+   no bars at all rather than a colour on a place we cannot stand behind.
+   Why the all-rows check stays: position is only a safe key while the two tables are
+   the same table. Matching on club name, or checking only the top few rows, would
+   survive a feed change that shifts one row and then paint a wrong place on a real
+   club with no visible symptom. Do not "simplify" this to a looser check. */
+let PLQ=null,PLQp=null;
+function plNotes(){
+ if(PLQp)return PLQp;
+ PLQp=new Promise(res=>{
+  const s=document.createElement("script");s.src="data/leagues/eng.1.js";
+  s.onload=()=>{
+   try{
+    const E=(window.AQ_LEAGUES||{})["eng.1"],er=((E.tables||[])[0]||{}).rows||[],mine=AQ.table();
+    if(er.length!==mine.length||er.length<2)return res(null);
+    for(let i=0;i<mine.length;i++){
+     const a=mine[i],b=er[i];
+     if(a.p!==b.p||a.pts!==b.pts||(a.gf-a.ga)!==b.gd||a.gf!==b.gf)return res(null);
+    }
+    PLQ={};mine.forEach((a,i)=>{if(er[i].note)PLQ[a.id]=er[i].note});res(PLQ);
+   }catch(e){res(null)}
+  };
+  s.onerror=()=>res(null);
+  document.head.appendChild(s);
+ });
+ return PLQp;
+}
+function load(){
+ if(!codeParam&&!country){renderCountries();return}
+ if(country&&!codeParam){renderCountry(country);return}
+ if(code==="egypt"){location.replace("egypt.html");return}
+ if(code==="pl"){
+  L=plData();AQ.title(T("Premier League")+" · Aquila Stats");render();
+  if(tab==="table"&&!PLQ)plNotes().then(map=>{if(map&&tab==="table"){L=plData();render()}});
+  return}
+ const s=document.createElement("script");s.src="data/leagues/"+code+".js";
+ s.onload=()=>{L=(window.AQ_LEAGUES||{})[code];if(!L){m.innerHTML=`<div class="empty">${T("This competition has no data yet.")}</div>`;return}
+  AQ.title(((AR()&&L.ar)||L.name)+" · Aquila Stats");render()};
+ s.onerror=()=>{m.innerHTML=`<div class="empty">${T("This competition has no data yet.")}</div>`};
+ document.head.appendChild(s)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;tab=b.dataset.tab;
+ const p=new URLSearchParams(location.search);p.set("l",code);p.set("tab",tab);history.replaceState(null,"","?"+p);render()});
+load();
+</script><script src="js/digits.js"></script></body></html>

@@ -1,0 +1,118 @@
+name: Bake league data
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # full bake: fixtures, tables, crests
+    - cron: "*/15 * * * *"   # live refresh: scores and today's digest only
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "full or live"
+        default: full
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bake
+  cancel-in-progress: false
+
+jobs:
+  bake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pick mode
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ github.event.inputs.mode }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "17 */6 * * *" ]; then
+            echo "mode=full" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=live" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Resolve the withheld names from the feed (local, never committed)
+        run: python3 tools/resolve_excluded_names.py
+
+      - name: Seed the Arabic-name cache from the published data (local, never committed)
+        run: python3 tools/bake_ar_names.py --seed-from-published
+
+      - name: Bake leagues
+        run: python3 tools/bake_leagues.py --mode=${{ steps.mode.outputs.mode }}
+
+      - name: Bake squads and match details
+        run: python3 tools/bake_extras.py --what=all
+
+      - name: Apply the owner's club and player exclusions to the fresh bake
+        run: python3 tools/build_exclusions.py
+
+      - name: Merge the FPL pool onto the ESPN roster
+        run: python3 tools/bake_pl_squads.py
+
+      - name: Bake the Egyptian table (Wikipedia fallback)
+        run: python3 tools/bake_egypt.py || true
+
+      - name: Bake the Egyptian league from FIFA
+        run: python3 tools/bake_egypt_fifa.py || true
+
+      - name: Aggregate Egyptian season totals
+        run: python3 tools/bake_egypt_stats.py || true
+
+      - name: Rebuild the search index for the new pages
+        run: python3 tools/bake_search_extra.py || true
+
+      - name: Player photos (free Wikimedia images)
+        run: |
+          python3 tools/bake_photos.py --phase=map || true
+          python3 tools/bake_photos.py --phase=credit || true
+          python3 tools/bake_photos.py --phase=download || true
+          python3 tools/photos_js.py || true
+
+      - name: Preflight, every script must parse
+        run: python3 tools/preflight.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name "Aquila bake"
+          git config user.email "bake@users.noreply.github.com"
+          git add data/ img/crests img/leagues img/photos tools/excluded_ids.json tools/squad_cache.json tools/egypt_wikitext.txt tools/photos_cache.json
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "Bake: ${{ steps.mode.outputs.mode }} $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
+
+  audit:
+    # Fail loudly when the publish step silently drops files: an empty sw.js,
+    # a manifest that promises photos that are not there, a 404 asset.
+    needs: bake
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Wait for the published site to catch up
+        run: sleep 90
+
+      - name: Audit what the published site serves
+        run: |
+          for i in 1 2 3; do
+            if python3 tools/audit_publish.py; then exit 0; fi
+            echo "audit failed, retrying in 60s"
+            sleep 60
+          done
+          echo "::error::published site is serving missing or empty files"
+          exit 1

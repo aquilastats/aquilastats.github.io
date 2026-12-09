@@ -1,0 +1,618 @@
+[
+ {
+  "code": "caf.champions",
+  "name": "CAF Champions League",
+  "country": "Africa",
+  "tier": null,
+  "women": false,
+  "ar": "دوري أبطال أفريقيا"
+ },
+ {
+  "code": "caf.confed",
+  "name": "CAF Confederation Cup",
+  "country": "Africa",
+  "tier": null,
+  "women": false,
+  "ar": "كأس الكونفدرالية الأفريقية"
+ },
+ {
+  "code": "arg.1",
+  "name": "Argentine Liga Profesional de Fútbol",
+  "country": "Argentina",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الأرجنتيني"
+ },
+ {
+  "code": "arg.2",
+  "name": "Argentine Nacional B",
+  "country": "Argentina",
+  "tier": 2,
+  "women": false,
+  "ar": "دوري الأرجنتين الدرجة الثانية"
+ },
+ {
+  "code": "arg.3",
+  "name": "Argentine Primera B",
+  "country": "Argentina",
+  "tier": 3,
+  "women": false,
+  "ar": "دوري الدرجة الثالثة الأرجنتيني"
+ },
+ {
+  "code": "afc.champions",
+  "name": "AFC Champions League Elite",
+  "country": "Asia",
+  "tier": null,
+  "women": false,
+  "ar": "دوري أبطال آسيا"
+ },
+ {
+  "code": "aus.1",
+  "name": "Australian A-League Men",
+  "country": "Australia",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الأسترالي"
+ },
+ {
+  "code": "aus.w.1",
+  "name": "Australian A-League Women",
+  "country": "Australia",
+  "tier": 1,
+  "women": true,
+  "ar": "الدوري الأسترالي للسيدات"
+ },
+ {
+  "code": "aut.1",
+  "name": "Austrian Bundesliga",
+  "country": "Austria",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري النمساوي"
+ },
+ {
+  "code": "bel.1",
+  "name": "Belgian Pro League",
+  "country": "Belgium",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري البلجيكي"
+ },
+ {
+  "code": "bol.1",
+  "name": "Bolivian Liga Profesional",
+  "country": "Bolivia",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري البوليفي للمحترفين"
+ },
+ {
+  "code": "bra.1",
+  "name": "Brazilian Serie A",
+  "country": "Brazil",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري البرازيلي"
+ },
+ {
+  "code": "bra.2",
+  "name": "Brazilian Serie B",
+  "country": "Brazil",
+  "tier": 2,
+  "women": false,
+  "ar": "الدوري البرازيلي الدرجة الثانية"
+ },
+ {
+  "code": "bra.camp.carioca",
+  "name": "Brazilian Campeonato Carioca",
+  "country": "Brazil",
+  "tier": null,
+  "women": false,
+  "ar": "بطولة كاريوكا"
+ },
+ {
+  "code": "bra.camp.paulista",
+  "name": "Brazilian Campeonato Paulista",
+  "country": "Brazil",
+  "tier": null,
+  "women": false,
+  "ar": "بطولة باوليستا"
+ },
+ {
+  "code": "can.w.nsl",
+  "name": "Northern Super League",
+  "country": "Canada",
+  "tier": null,
+  "women": true,
+  "ar": "الدوري الشمالي للسيدات"
+ },
+ {
+  "code": "chi.1",
+  "name": "Chilean Primera División",
+  "country": "Chile",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري التشيلي"
+ },
+ {
+  "code": "chn.1",
+  "name": "Chinese Super League",
+  "country": "China",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الصيني"
+ },
+ {
+  "code": "crc.1",
+  "name": "Costa Rican Primera Division",
+  "country": "Costa Rica",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الكوستاريكي"
+ },
+ {
+  "code": "den.1",
+  "name": "Danish Superliga",
+  "country": "Denmark",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الدنماركي"
+ },
+ {
+  "code": "ecu.1",
+  "name": "LigaPro Ecuador",
+  "country": "Ecuador",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الإكوادوري"
+ },
+ {
+  "code": "slv.1",
+  "name": "Salvadoran Primera Division",
+  "country": "El Salvador",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري السلفادوري"
+ },
+ {
+  "code": "eng.1",
+  "name": "English Premier League",
+  "country": "England",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الإنجليزي الممتاز"
+ },
+ {
+  "code": "eng.w.1",
+  "name": "English Women's Super League",
+  "country": "England",
+  "tier": 1,
+  "women": true,
+  "ar": "الدوري الإنجليزي للسيدات"
+ },
+ {
+  "code": "eng.2",
+  "name": "English League Championship",
+  "country": "England",
+  "tier": 2,
+  "women": false,
+  "ar": "دوري البطولة الإنجليزي"
+ },
+ {
+  "code": "eng.3",
+  "name": "English League One",
+  "country": "England",
+  "tier": 3,
+  "women": false,
+  "ar": "دوري الدرجة الأولى الإنجليزي"
+ },
+ {
+  "code": "eng.4",
+  "name": "English League Two",
+  "country": "England",
+  "tier": 4,
+  "women": false,
+  "ar": "دوري الدرجة الثانية الإنجليزي"
+ },
+ {
+  "code": "eng.5",
+  "name": "English National League",
+  "country": "England",
+  "tier": 5,
+  "women": false,
+  "ar": "الدوري الوطني الإنجليزي"
+ },
+ {
+  "code": "eng.w.league_cup",
+  "name": "English WSL Players Cup",
+  "country": "England",
+  "tier": null,
+  "women": true,
+  "ar": "كأس لاعبات الدوري الإنجليزي"
+ },
+ {
+  "code": "uefa.champions",
+  "name": "UEFA Champions League",
+  "country": "Europe",
+  "tier": null,
+  "women": false,
+  "ar": "دوري أبطال أوروبا"
+ },
+ {
+  "code": "uefa.euro_u21_qual",
+  "name": "UEFA European Under-21 Championship Qualifying",
+  "country": "Europe",
+  "tier": null,
+  "women": false,
+  "ar": "تصفيات بطولة أوروبا تحت ٢١ سنة"
+ },
+ {
+  "code": "uefa.europa",
+  "name": "UEFA Europa League",
+  "country": "Europe",
+  "tier": null,
+  "women": false,
+  "ar": "الدوري الأوروبي"
+ },
+ {
+  "code": "uefa.europa.conf",
+  "name": "UEFA Conference League",
+  "country": "Europe",
+  "tier": null,
+  "women": false,
+  "ar": "دوري المؤتمر الأوروبي"
+ },
+ {
+  "code": "uefa.wchampions",
+  "name": "UEFA Women's Champions League",
+  "country": "Europe",
+  "tier": null,
+  "women": false,
+  "ar": "دوري أبطال أوروبا للسيدات"
+ },
+ {
+  "code": "fra.1",
+  "name": "French Ligue 1",
+  "country": "France",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الفرنسي"
+ },
+ {
+  "code": "fra.w.1",
+  "name": "French Première Ligue",
+  "country": "France",
+  "tier": 1,
+  "women": true,
+  "ar": "الدوري الفرنسي للسيدات"
+ },
+ {
+  "code": "fra.2",
+  "name": "French Ligue 2",
+  "country": "France",
+  "tier": 2,
+  "women": false,
+  "ar": "الدوري الفرنسي الدرجة الثانية"
+ },
+ {
+  "code": "ger.1",
+  "name": "German Bundesliga",
+  "country": "Germany",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الألماني"
+ },
+ {
+  "code": "ger.2",
+  "name": "German 2. Bundesliga",
+  "country": "Germany",
+  "tier": 2,
+  "women": false,
+  "ar": "الدوري الألماني الدرجة الثانية"
+ },
+ {
+  "code": "gre.1",
+  "name": "Greek Super League",
+  "country": "Greece",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري اليوناني"
+ },
+ {
+  "code": "gua.1",
+  "name": "Guatemalan Liga Nacional",
+  "country": "Guatemala",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الغواتيمالي"
+ },
+ {
+  "code": "hon.1",
+  "name": "Honduran Liga Nacional",
+  "country": "Honduras",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الهندوراسي"
+ },
+ {
+  "code": "ind.1",
+  "name": "Indian Super League",
+  "country": "India",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الهندي الممتاز"
+ },
+ {
+  "code": "ind.2",
+  "name": "Indian Football League",
+  "country": "India",
+  "tier": 2,
+  "women": false,
+  "ar": "الدوري الهندي"
+ },
+ {
+  "code": "ita.1",
+  "name": "Italian Serie A",
+  "country": "Italy",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الإيطالي"
+ },
+ {
+  "code": "ita.2",
+  "name": "Italian Serie B",
+  "country": "Italy",
+  "tier": 2,
+  "women": false,
+  "ar": "الدوري الإيطالي الدرجة الثانية"
+ },
+ {
+  "code": "jpn.1",
+  "name": "Japanese J.League",
+  "country": "Japan",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الياباني"
+ },
+ {
+  "code": "mex.1",
+  "name": "Mexican Liga BBVA MX",
+  "country": "Mexico",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري المكسيكي"
+ },
+ {
+  "code": "mex.w.1",
+  "name": "Mexican Liga BBVA MX Femenil",
+  "country": "Mexico",
+  "tier": 1,
+  "women": true,
+  "ar": "الدوري المكسيكي للسيدات"
+ },
+ {
+  "code": "mex.2",
+  "name": "Mexican Liga de Expansión MX",
+  "country": "Mexico",
+  "tier": 2,
+  "women": false,
+  "ar": "دوري الدرجة الثانية المكسيكي"
+ },
+ {
+  "code": "ned.1",
+  "name": "Dutch Eredivisie",
+  "country": "Netherlands",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الهولندي"
+ },
+ {
+  "code": "ned.w.1",
+  "name": "Dutch Vrouwen Eredivisie",
+  "country": "Netherlands",
+  "tier": 1,
+  "women": true,
+  "ar": "الدوري الهولندي للسيدات"
+ },
+ {
+  "code": "ned.2",
+  "name": "Dutch Keuken Kampioen Divisie",
+  "country": "Netherlands",
+  "tier": 2,
+  "women": false,
+  "ar": "دوري الدرجة الثانية الهولندي"
+ },
+ {
+  "code": "concacaf.leagues.cup",
+  "name": "Leagues Cup",
+  "country": "North America",
+  "tier": null,
+  "women": false,
+  "ar": "كأس الدوريات"
+ },
+ {
+  "code": "concacaf.nations.league",
+  "name": "Concacaf Nations League",
+  "country": "North America",
+  "tier": null,
+  "women": false,
+  "ar": "دوري أمم الكونكاكاف"
+ },
+ {
+  "code": "nor.1",
+  "name": "Norwegian Eliteserien",
+  "country": "Norway",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري النرويجي"
+ },
+ {
+  "code": "par.1",
+  "name": "Paraguayan Primera División",
+  "country": "Paraguay",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الباراغواياني"
+ },
+ {
+  "code": "per.1",
+  "name": "Peruvian Liga 1",
+  "country": "Peru",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري البيروفي"
+ },
+ {
+  "code": "por.1",
+  "name": "Portuguese Primeira Liga",
+  "country": "Portugal",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري البرتغالي"
+ },
+ {
+  "code": "rus.1",
+  "name": "Russian Premier League",
+  "country": "Russia",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الروسي"
+ },
+ {
+  "code": "ksa.1",
+  "name": "Saudi Pro League",
+  "country": "Saudi Arabia",
+  "tier": 1,
+  "women": false,
+  "ar": "دوري روشن السعودي"
+ },
+ {
+  "code": "sco.1",
+  "name": "Scottish Premiership",
+  "country": "Scotland",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الاسكتلندي"
+ },
+ {
+  "code": "sco.2",
+  "name": "Scottish Championship",
+  "country": "Scotland",
+  "tier": 2,
+  "women": false,
+  "ar": "دوري البطولة الإسكتلندي"
+ },
+ {
+  "code": "sco.challenge",
+  "name": "Scottish League Challenge Cup",
+  "country": "Scotland",
+  "tier": null,
+  "women": false,
+  "ar": "كأس التحدي الإسكتلندي"
+ },
+ {
+  "code": "rsa.1",
+  "name": "South African Premiership",
+  "country": "South Africa",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الجنوب أفريقي"
+ },
+ {
+  "code": "esp.1",
+  "name": "Spanish LALIGA",
+  "country": "Spain",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الإسباني"
+ },
+ {
+  "code": "esp.w.1",
+  "name": "Spanish Liga F",
+  "country": "Spain",
+  "tier": 1,
+  "women": true,
+  "ar": "الدوري الإسباني للسيدات"
+ },
+ {
+  "code": "esp.2",
+  "name": "Spanish LALIGA 2",
+  "country": "Spain",
+  "tier": 2,
+  "women": false,
+  "ar": "الدوري الإسباني الدرجة الثانية"
+ },
+ {
+  "code": "swe.1",
+  "name": "Swedish Allsvenskan",
+  "country": "Sweden",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري السويدي"
+ },
+ {
+  "code": "tur.1",
+  "name": "Turkish Super Lig",
+  "country": "Turkey",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري التركي"
+ },
+ {
+  "code": "usa.1",
+  "name": "MLS",
+  "country": "United States",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الأمريكي"
+ },
+ {
+  "code": "usa.usl.1",
+  "name": "USL Championship",
+  "country": "United States",
+  "tier": 1,
+  "women": false,
+  "ar": "دوري USL"
+ },
+ {
+  "code": "usa.w.usl.1",
+  "name": "USL Super League",
+  "country": "United States",
+  "tier": 1,
+  "women": true,
+  "ar": "دوري USL للسيدات"
+ },
+ {
+  "code": "usa.nwsl",
+  "name": "NWSL",
+  "country": "United States",
+  "tier": null,
+  "women": true,
+  "ar": "الدوري الأمريكي للسيدات"
+ },
+ {
+  "code": "usa.usl.l1",
+  "name": "USL League One",
+  "country": "United States",
+  "tier": null,
+  "women": false,
+  "ar": "دوري USL الدرجة الأولى"
+ },
+ {
+  "code": "usa.usl.l1.cup",
+  "name": "USL Cup",
+  "country": "United States",
+  "tier": null,
+  "women": false,
+  "ar": "كأس USL"
+ },
+ {
+  "code": "uru.1",
+  "name": "Liga AUF Uruguaya",
+  "country": "Uruguay",
+  "tier": 1,
+  "women": false,
+  "ar": "الدوري الأوروغواياني"
+ }
+]

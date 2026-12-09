@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquila Stats · Player</title><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/v3.css?v=65"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"></head><body class="tight">
+<main id="m"></main>
+<script src="data/data.js"></script><script src="data/images.js"></script><script src="data/leagues/index.js"></script><script src="data/photos.js"></script><script src="js/teamcolors.js"></script><script src="js/store.js"></script><script src="js/ar.js"></script><script src="js/i18n.js"></script><script src="js/config.js"></script><script src="data/excluded.js"></script><script src="data/ar_clubs.js"></script><script src="js/common.js"></script>
+<script>
+AQ.layout("leagues.html");
+const AR=()=>AQ_I18N.lang()==="ar",T=AQ.t,E=AQ.esc,m=document.getElementById("m");
+const code=AQ.qs("c")||"esp.1",tid=AQ.qs("t")||"",aid=AQ.qs("a")||"";
+let L=null,SQ={},MD={},LGX={};(window.AQ_LEAGUE_INDEX||[]).forEach(l=>LGX[l.code]=l);
+const tOf=id=>(L&&L.teams||{})[id]||{};
+const nm=id=>{if(AQ.excludedClub(id))return AQ.t("unk.team");const t=tOf(id);return (AR()&&t.ar)||t.n||""};
+const crest=(id,s)=>{const t=tOf(id);const z=s||40;return t.c?`<img src="${t.c}" alt="" width="${z}" height="${z}" onerror="this.style.visibility='hidden'">`:""};
+const POSN={GK:"Goalkeeper",DF:"Defender",MF:"Midfielder",FW:"Forward"};
+function loadSeq(list,done){let i=0;const next=()=>{if(i>=list.length)return done();const s=document.createElement("script");s.src=list[i++];s.onload=next;s.onerror=next;document.head.appendChild(s)};next()}
+function sheets(){
+ const out=[];
+ Object.keys(MD||{}).forEach(id=>{const d=MD[id];(d.sides||[]).forEach(sd=>{if(sd.t!==tid)return;
+  const pl=(sd.xi||[]).find(x=>String(x.id)===String(aid));if(!pl)return;
+  const f=(L.fixtures||[]).find(x=>String(x.id)===String(id));if(!f||f.st!=="ft")return;
+  out.push({f,p:pl})})});
+ return out.sort((a,b)=>(b.f.d||"").localeCompare(a.f.d||""));
+}
+function summary(list,pos){
+ const n=k=>list.reduce((t,o)=>t+(o.p.s&&o.p.s[k]!=null?(+o.p.s[k]||0):0),0);
+ const has=k=>list.some(o=>o.p.s&&o.p.s[k]!=null);
+ const st=list.filter(o=>o.p.st).length;
+ // only the fields this feed actually carries for this player, keeper first
+ const cells=[[T("Appearances"),list.length],[T("Starts"),st]];
+ if(pos==="GK"&&has("saves"))cells.push([T("Saves"),n("saves")]);
+ if(has("goals"))cells.push([T("Goals"),n("goals")]);
+ if(has("assists"))cells.push([T("Assists"),n("assists")]);
+ if(has("yellowCards")||has("redCards"))cells.push([T("Cards"),n("yellowCards")+n("redCards")]);
+ if(cells.length<4&&has("foulsCommitted"))cells.push([T("Fouls"),n("foulsCommitted")]);
+ return `<div class="card"><h3 style="margin-top:0">${T("Season totals in this snapshot")}</h3>
+  <div class="tots">${cells.map(c=>`<div><b>${c[1]}</b><span>${E(c[0])}</span></div>`).join("")}</div>
+  <p class="qt" style="margin:8px 0 0">${T("Only the fields the feed carries for this player appear here.")}</p>
+  </div>`;
+}
+function apps(){
+ const list=sheets();
+ const pp=(SQ.players||[]).find(x=>String(x.id)===String(aid))||{};
+ if(!list.length)return `<div class="card"><h3 style="margin-top:0">${T("Recent matches")}</h3><p class="na">${T("No match sheet in this snapshot includes this player. Line-ups are only baked for matches around the last update.")}</p></div>`;
+ const hasF=k=>list.some(o=>o.p.s&&o.p.s[k]!=null);
+ const showG=hasF("goals"),showA=hasF("assists");
+ const num=(p,k)=>p.s&&p.s[k]!=null?p.s[k]:"–";
+ const cols=`<th class="n">${T("Started")}</th>${showG?`<th class="n">${T("Goals")}</th>`:""}${showA?`<th class="n">${T("Assists")}</th>`:""}`;
+ const cells=o=>`<td class="n">${o.p.st?T("Yes"):T("No")}</td>${showG?`<td class="n">${num(o.p,"goals")}</td>`:""}${showA?`<td class="n">${num(o.p,"assists")}</td>`:""}`;
+ const anyDash=showG||showA;
+ return summary(list,pp.pos||"")+`<div class="card"><h3 style="margin-top:0">${T("Recent matches")}</h3><div class="scroll"><table class="log">
+  <tr><th>${T("Date")}</th><th>${T("Opponent")}</th>${cols}</tr>
+  ${list.slice(0,10).map(o=>{const home=o.f.h===tid,opp=home?o.f.a:o.f.h;
+   return `<tr><td class="nowrap"><a class="nowrap" href="fixture.html?c=${code}&id=${o.f.id}">${new Date(o.f.d).toLocaleDateString(AQ_LOC(),{day:"numeric",month:"short"})}</a></td>
+   <td><span class="tn">${crest(opp,20)}<b><bdi>${E(nm(opp))}</bdi></b></span></td>${cells(o)}</tr>`}).join("")}</table></div>
+  ${anyDash?`<p class="qt" style="margin:8px 0 0">${T("A dash means the feed carries no value for that field in that match.")}</p>`:""}</div>`;
+}
+function render(){
+ const ps=(SQ.players||[]),p=ps.find(x=>String(x.id)===String(aid));
+ if(!p){m.innerHTML=`<div class="empty">${T("No data for this player yet.")}</div>`;return}
+ const lg=LGX[code]||{};
+ const bad=AQ.excludedPlayer(p.nat)||AQ.excludedPlayerId(p.id);
+ // AQ_PHOTOS holds an entry per player, not a path: read .src or every page
+ // falls back to the silhouette through onerror, which is what was happening.
+ const pho=bad?null:(((window.AQ_PHOTOS||{})[code+":"+aid]||{}).src||null);
+ m.innerHTML=`<div class="board"><div class="in"><div class="pl-hero">
+   <img class="ph big" src="${pho||"img/silhouette.svg"}" alt="" width="92" height="92" onerror="this.src='img/silhouette.svg'">
+   <div><h1>${E(AQ.pName(p.nat,(AR()&&p.ar)||p.n,p.id))}${p.num?`<span class="shirt">${p.num}</span>`:""}</h1>
+   <div class="meta">${p.pos?E(T(POSN[p.pos]||p.pos))+" · ":""}${bad?"":E(AR()?((window.AQ_AR_COUNTRY||{})[p.nat]||p.nat||""):(p.nat||""))}${p.age?(bad?"":" · ")+p.age:""}</div>
+   <div class="meta"><a href="club.html?c=${code}&t=${tid}">${crest(tid,22)} <bdi>${E(nm(tid))}</bdi></a> · <a href="leagues.html?l=${code}">${E((AR()&&lg.ar)||lg.name||code)}</a></div>${pho?"":`<div class="meta noph">${T("No free photo of this player yet.")}</div>`}</div></div></div></div>
+  ${apps()}
+  <p class="na">${T("From the free public feed, snapshotted at the last bake. No rating or market value is invented where the feed has none.")} · <bdi class="stamp nowrap">${E((L&&L.updated)||"")}</bdi></p>`;
+ AQ.title(AQ.pName(p.nat,(AR()&&p.ar)||p.n,p.id)+" · Aquila Stats");document.querySelectorAll("main .card").forEach(c=>c.classList.add("in"));
+}
+loadSeq(["data/leagues/"+code+".js","data/leagues/"+code+".sq.js","data/leagues/"+code+".md.js"],()=>{
+ L=(window.AQ_LEAGUES||{})[code];SQ=((window.AQ_SQUADS||{})[code]||{})[tid]||{};MD=(window.AQ_MD||{})[code]||{};
+ if(!L){m.innerHTML=`<div class="empty">${T("No data for this player yet.")}</div>`;return}
+ render()});
+</script><script src="js/digits.js"></script></body></html>

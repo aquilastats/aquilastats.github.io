@@ -1,0 +1,69 @@
+/* FotMob-metric presentation for the match list screens.
+   Geometry measured from FotMob at 390x844 CSS px: 56px header, 100px ad frame,
+   44px date card, 32px filter pills, 40px group band, 48px rows, 50px tab bar.
+   Colours sampled from the same capture: page #FAFAFA, surfaces #FFFFFF,
+   group band #F5F5F5, hairline #EFEFEF, text #222, secondary #6B7280. */
+
+html[data-theme="light"]{background:#FAFAFA}
+body.fm{background:#FAFAFA;color:#222}
+body.fm .top{background:#fff;border-bottom:1px solid #EFEFEF;height:56px}
+body.fm .top .in{height:56px;display:flex;align-items:center;gap:10px;padding:0 12px}
+body.fm .top .brand{order:1}
+body.fm .top #fmSearch{order:2;margin-inline-start:auto}
+body.fm .top .set{margin-inline-start:0}
+body.fm .top .set{order:3}
+body.fm .brand .wm{height:22px;width:auto;content:url("../img/wordmark-navy.png")}
+body.fm .top .favlink{display:none}
+body.fm .top .srch.open input{width:100%}
+body.fm .top .srch.open{display:block;position:absolute;inset-inline:8px;top:58px;z-index:40;background:#fff;padding:6px 8px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+body.fm .top nav.main{display:none}
+body.fm .top .set summary{color:#222}
+body.fm .fm-ic{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;color:#222;cursor:pointer}
+body.fm .fm-ic svg{width:21px;height:21px}
+
+/* Ad slot: same position and size as the banner FotMob serves, left empty. */
+body.fm .fm-ad{height:50px;background:#F5F5F5;margin:20px 12px 12px;border-radius:6px;display:block}
+
+body.fm .fm-date{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #EFEFEF;border-radius:12px;height:44px;margin:0 12px 8px;padding:0 4px}
+body.fm .fm-date button{border:0;background:none;font:inherit;color:#222;cursor:pointer}
+body.fm .fm-date .fm-nav{width:32px;height:32px;border-radius:50%;background:#F5F5F5;display:inline-flex;align-items:center;justify-content:center;font-size:17px;line-height:1;color:#222;margin:0 4px}
+body.fm .fm-today{font-size:17px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+body.fm .fm-today i{font-style:normal;font-size:11px;color:#6B7280}
+body.fm .fm-today .car{font-size:9px;color:#6B7280;margin-inline-start:-2px;line-height:1}
+
+body.fm .fm-filters{display:flex;align-items:center;gap:8px;padding:0 12px 10px}
+body.fm .fm-pill{height:32px;padding:0 14px;border-radius:16px;border:1px solid #E5E7EB;background:#fff;color:#222;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+body.fm .fm-pill.on{background:#F2F3F5;border-color:#D9DBDF}
+body.fm .fm-pill .dot{width:8px;height:8px;border-radius:50%;background:#9AA0A6;display:inline-block}
+body.fm .fm-filters .fm-ic{margin-inline-start:auto;border:1px solid #E5E7EB;border-radius:16px;width:32px;height:32px}
+
+body.fm .fm-card{margin:0 12px 10px;background:#fff;border:1px solid #EFEFEF;border-radius:12px;overflow:hidden}
+body.fm .fm-grp{background:#F5F5F5;height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:15px;font-weight:600;color:#222;border:0;width:100%;text-align:start;cursor:pointer}
+body.fm .fm-grp img{width:16px;height:16px;object-fit:contain}
+body.fm .fm-grp .ct{color:#6B7280;font-weight:600;font-size:13px;margin-inline-start:6px}
+body.fm .fm-grp .chev{margin-inline-start:auto;color:#6B7280;font-size:12px;transition:transform .15s}
+body.fm .fm-grp[aria-expanded="false"] .chev{transform:rotate(180deg)}
+body.fm .fm-grp .star{margin-inline-start:6px;border:0;background:none;font-size:14px;cursor:pointer;color:#9AA0A6;padding:0}
+body.fm .fm-grp .star.on{color:#F5A623}
+
+body.fm .fm-rows{background:#fff}
+body.fm .fm-row{display:grid;grid-template-columns:1fr 18px 50px 18px 1fr;align-items:center;gap:2px;height:48px;padding:0 3px;text-decoration:none;color:#222;border-bottom:1px solid #EFEFEF;font-size:13px}
+body.fm .fm-row:last-child{border-bottom:0}
+body.fm .fm-row .h{text-align:end;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+body.fm .fm-row .a{text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+body.fm .fm-row .t{text-align:center;color:#222;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:11px}
+body.fm .fm-row .t.ft{color:#222;font-size:12.5px}
+body.fm .fm-row .t.live{color:#0F7A4E}
+body.fm .fm-row .t.live{color:#E02424}
+body.fm .fm-row img{width:20px;height:20px;object-fit:contain}
+body.fm .fm-row.win .h,body.fm .fm-row.win .a{font-weight:700}
+body.fm .fm-empty{background:#fff;padding:18px 12px;color:#6B7280;font-size:14px}
+
+/* Bottom tabs: three, with FotMob's height, icon size and label treatment. */
+body.fm .tabbar{background:#fff;border-top:1px solid #EFEFEF;height:50px}
+body.fm .tabbar a{color:#9AA0A6;font-size:11px;gap:3px;padding:5px 0}
+body.fm .tabbar a.on{color:#111}
+body.fm .tabbar svg{width:22px;height:22px}
+body.fm .tabbar .ind{display:none}
+body.fm footer{display:none}
+body.fm .na{display:none}

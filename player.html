@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquila Stats · Player</title><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"></head><body>
+<main id="m"></main>
+<script src="data/data.js"></script><script src="data/images.js"></script><script src="js/teamcolors.js"></script><script src="js/store.js"></script><script src="js/ar.js"></script><script src="js/i18n.js"></script><script src="js/config.js"></script><script src="data/excluded.js"></script><script src="data/ar_clubs.js"></script><script src="js/common.js"></script><script src="js/live.js"></script>
+<script>
+AQ.layout("");
+const D=AQ.D,T=AQ.t,E=AQ.esc,p=AQ.P(+AQ.qs("id")),m=document.getElementById("m");
+const POS={GKP:"Goalkeeper",DEF:"Defender",MID:"Midfielder",FWD:"Forward"};
+const ST={a:"Available",d:"Doubtful",i:"Injured",s:"Suspended",u:"Unavailable",n:"Unavailable"};
+let log=null;
+function age(){if(!p.bd)return"";const b=new Date(p.bd),s=AQ.snap();let a=s.getUTCFullYear()-b.getUTCFullYear();if(s.getUTCMonth()<b.getUTCMonth()||(s.getUTCMonth()==b.getUTCMonth()&&s.getUTCDate()<b.getUTCDate()))a--;return a}
+function stat(l,v){return`<div class="kv"><b>${v}</b><small>${T(l)}</small></div>`}
+function logHtml(){
+ if(!log)return`<p class="small">${T("Loading match log")}...</p>`;
+ if(!log.length)return`<p class="na">${T("No appearances in the data yet.")}</p>`;
+ return`<div class="card scroll"><table><tr><th>${T("GW")}</th><th>${T("Match")}</th><th class="n">${T("Min")}</th><th class="n">${T("G")}</th><th class="n">${T("A")}</th><th class="n">${T("Cards")}</th><th class="n">${T("Points")}</th></tr>${log.map(r=>{const f=r.f,home=f.h==p.t,o=AQ.T(home?f.a:f.h);return`<tr><td>${f.gw}</td><td><a href="match.html?id=${f.id}">${home?"":"@ "}${E(AQ.cnm(o))} ${f.hs}-${f.as}</a></td><td class="n">${r.s.minutes}</td><td class="n">${r.s.goals_scored||"-"}</td><td class="n">${r.s.assists||"-"}</td><td class="n">${r.s.yellow_cards?"Y":""}${r.s.red_cards?"R":""}${!r.s.yellow_cards&&!r.s.red_cards?"-":""}</td><td class="n"><b>${r.s.total_points}</b></td></tr>`}).join("")}</table></div>`}
+// A keeper has no goals or expected goals, so the block follows the position.
+function statTiles(){
+ const gk=p.p==="GKP",df=p.p==="DEF",t=[stat("Starts",p.starts),stat("Min",p.m)];
+ if(gk){t.push(stat("Saves",p.sv),stat("Clean sheets",p.cs));}
+ else{t.push(stat("G",p.g),stat("A",p.a));if(df)t.push(stat("Clean sheets",p.cs));t.push(stat("xG",(+p.xg).toFixed(2)),stat("xA",(+p.xa).toFixed(2)));}
+ t.push(stat("Yellow",p.yc),stat("Red",p.rc));
+ return t.join("")}
+const fact=(lab,val)=>`<div class="fact"><b>${E(val)}</b><span>${E(T(lab))}</span></div>`;
+function render(){
+ const t=AQ.T(p.t),a=age(),pg=p.starts?(p.tp/Math.max(1,p.starts)).toFixed(1):"-";
+ const left=AQ.left(p);
+ AQ.title(AQ.plFull(p));
+ /* The pool records the move before it applies it, so this page can still be
+    reached by a player who has left. His record is real, so the page stays;
+    what changes is that it stops presenting him as a current player here, and
+    says where he went when the feed names the club. */
+ const moved=left===null?"":(left?`<p class="moved">${T("No longer at")} ${E(AQ.cnm(t))} · ${T("Joined")} ${E(left)}</p>`
+   :`<p class="moved">${T("No longer at")} ${E(AQ.cnm(t))}</p>`);
+ const gk=p.p==="GKP",df=p.p==="DEF";
+ m.innerHTML=`<div class="hero tint" style="--tc:${(window.AQ_TC||{})[t.id]||"transparent"}"><div class="hh">${AQ.photo(p,96)}<div><h1 style="display:block">${E(AQ.plFull(p))}</h1>${moved}<p>${left===null?`<a class="pl-link" style="color:inherit" href="team.html?id=${t.id}">${E(AQ.cnm(t))}</a> · `:""}${T(POS[p.p])}${p.sn&&left===null?" · #"+p.sn:""}${a!==""?" · "+a+" "+T("years"):""}</p>${AQ.hasPhoto(p.photo)?"":`<p class="noph">${T("No free photo of this player yet.")}</p>`}</div>${AQ.followBtn("player",p.id)}</div></div>
+ <div class="grid main2"><div>
+ <h2 style="margin-top:0">${T("Season stats")}</h2><div class="card"><div class="kvs">${statTiles()}</div>${gk?"":`<p class="small">${T("xG and xA are expected goals and assists from the free Fantasy Premier League feed.")}</p>`}</div>
+ <h2>${T("Match log")}</h2><div id="log">${logHtml()}</div><p class="note">${T("Points are fantasy points from the free public feed, not match ratings.")}</p></div>
+ <h2>${T("Availability")}</h2><div class="card"><p style="margin:0"><b>${T(ST[p.st]||"Available")}</b>${p.news?" · "+E(p.news):""}</p></div>
+ <h2>${T("Player details")}</h2><div class="card"><div class="facts">${fact("Position",T(POS[p.p]))}${fact("Date of birth",p.bd?new Date(p.bd).toLocaleDateString(AQ_LOC(),{day:"numeric",month:"short",year:"numeric"}):"-")}</div><p class="na" style="margin:8px 0 0">${T("Height, preferred foot, nationality and shirt number are not in the free feed we use, so they are left out rather than guessed.")}</p></div>
+ <h2>${T("Next fixtures")}</h2><div class="card" style="padding:0">${AQ.teamFixtures(t.id).filter(f=>!AQ.played(f)).slice(0,4).map(AQ.matchRow).join("")}</div>
+ </div></div>`}
+async function loadLog(){
+ const fx=AQ.teamFixtures(p.t).filter(AQ.played),gws=[...new Set(fx.map(f=>f.gw))];
+ await Promise.all(gws.map(AQ.loadGw));
+ log=fx.map(f=>({f,s:AQ.pstat(f.id,p.id)})).filter(r=>r.s&&r.s.minutes>0).reverse();
+ document.getElementById("log").innerHTML=logHtml()}
+if(!p){m.innerHTML=`<h1>${T("Player not found")}</h1><p><a href="index.html">${T("Back to matches")}</a></p>`}else{render();loadLog()}
+</script><script src="js/digits.js"></script></body></html>

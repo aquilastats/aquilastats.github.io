@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquila Stats</title><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#FFFFFF"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/v3.css?v=65"><link rel="stylesheet" href="css/light.css?v=4"><link rel="stylesheet" href="css/fm.css?v=8"><script src="js/boot.js"></script></head><body class="fm">
+<main id="m"></main>
+<script src="data/data.js"></script><script src="data/images.js"></script><script src="data/leagues/today.js"></script><script src="data/leagues/index.js"></script><script src="data/egypt_fifa.js"></script><script src="js/teamcolors.js"></script><script src="js/store.js"></script><script src="js/ar.js"></script><script src="js/i18n.js"></script><script src="js/config.js"></script><script src="data/excluded.js"></script><script src="data/ar_clubs.js"></script><script src="js/common.js"></script>
+<script>
+AQ.layout("index.html");AQ.title(AQ.t("brand"));
+const TD=window.AQ_TODAY||{leagues:[],fixtures:[],teams:{}};
+const AR=()=>AQ_I18N.lang()==="ar";
+const T=AQ.t,E=AQ.esc;
+const TN=id=>{const t=TD.teams[id]||{};return (AR()&&t.ar)||t.n||""};
+const CR=(id)=>{const t=TD.teams[id]||{};return t.c?`<img src="${t.c}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""};
+const LGM={};(TD.leagues||[]).forEach(l=>LGM[l.code]=l);
+// The five European leagues, the Egyptian league and the continental competitions:
+// what a reader gets before he has chosen anything of his own.
+const CORE=["eng.1","esp.1","ita.1","ger.1","fra.1","uefa.champions","uefa.europa","uefa.europa.conf","caf.champions","caf.confed","afc.champions","concacaf.leagues.cup"];
+const followed=()=>AQ_FAV.list("league").map(String);
+const scope=()=>{const f=followed();return f.length?f:CORE};
+const dayOf=iso=>AQ.localDay(new Date(iso));
+const TODAY=dayOf(new Date().toISOString());
+const DOW=k=>new Date(k+"T12:00:00").toLocaleDateString(AQ_LOC(),{weekday:"long"});
+const DMY=k=>new Date(k+"T12:00:00").toLocaleDateString(AQ_LOC(),{day:"numeric",month:"long"});
+const dayName=k=>{const t=new Date(TODAY+"T12:00:00"),d=new Date(k+"T12:00:00");const diff=Math.round((d-t)/86400000);
+ if(diff===0)return T("Today");if(diff===1)return T("Tomorrow");if(diff===-1)return T("Yesterday");return DOW(k)};
+let day=AQ.qs("d")||TODAY,filter=AQ.qs("f")||"all";
+if(!/^\d{4}-\d\d-\d\d$/.test(day))day=TODAY;
+const collapsed=AQ_STORE.get("fm.collapsed",[]);
+
+/* --- one row, FotMob geometry: name, crest, kickoff, crest, name --- */
+function fmtTime(f){
+ if(f.s==="live")return `<span class="t live">${f.m?f.m+"′":T("Live")}</span>`;
+ if(f.s==="ft")return `<span class="t ft">${f.hs??"-"}&nbsp;–&nbsp;${f.as??"-"}</span>`;
+ if(f.s==="pp")return `<span class="t">${T("Postponed")}</span>`;
+ const t=(f.d?new Date(f.d).toLocaleTimeString(AQ_LOC(),{hour:"numeric",minute:"2-digit",hour12:true}):T("TBC")).toUpperCase();
+ return `<span class="t">${E(t)}</span>`}
+function row(f){
+ const pl=f.s==="ft"||f.s==="live";
+ const hw=pl&&f.hs!=null&&f.hs>f.as,lw=pl&&f.as!=null&&f.as>f.hs;
+ const href=f.l==="pl"?`match.html?id=${f.i.slice(3)}`:`fixture.html?c=${f.l}&id=${f.i}`;
+ return`<a class="fm-row${hw?" win":""}" href="${href}">
+  <span class="h"><bdi>${E(TN(f.h))}</bdi></span>${CR(f.h)}
+  ${fmtTime(f)}
+  ${CR(f.a)}<span class="a"><bdi>${E(TN(f.a))}</bdi></span></a>`}
+/* --- Egyptian Premier League: its own dataset, same row shape --- */
+function egName(id){const D=window.AQ_EGY_FIFA,t=(D.teams||{})[id]||{};return (AR()&&t.ar)||t.n||""}
+function egRows(k){
+ const D=window.AQ_EGY_FIFA;if(!D||!D.matches)return[];
+ return D.matches.filter(m=>dayOf(m.d)===k).sort((a,b)=>a.d.localeCompare(b.d)||egName(a.h).localeCompare(egName(b.h),AQ_LOC())).map(m=>{
+  const played=m.hs!=null&&m.as!=null;
+  const t=played?`<span class="t ft">${m.hs}&nbsp;–&nbsp;${m.as}</span>`:`<span class="t">${E(new Date(m.d).toLocaleTimeString(AQ_LOC(),{hour:"numeric",minute:"2-digit",hour12:true}).toUpperCase())}</span>`;
+  return`<a class="fm-row" href="egypt.html"><span class="h"><bdi>${E(egName(m.h))}</bdi></span><span></span>${t}<span></span><span class="a"><bdi>${E(egName(m.a))}</bdi></span></a>`})}
+/* --- group header with the follow star and the collapse chevron --- */
+function grpHead(code,name,logo,isOpen,n){
+ const on=AQ_FAV.has("league",code);
+ return`<div class="fm-grp" data-grp="${code}">${logo?`<img src="${logo}" alt="" loading="lazy" onerror="this.remove()">`:""}<span class="nm">${E(name)}</span>${n?`<span class="ct">${n}</span>`:""}<span class="chev">▾</span></div>`}
+function groupHTML(items){
+ const by={};items.forEach(f=>{(by[f.l]=by[f.l]||[]).push(f)});
+ const codes=Object.keys(by).sort((a,b)=>{const la=by[a].some(f=>f.s==="live")?0:1,lb=by[b].some(f=>f.s==="live")?0:1;
+  return la!==lb?la-lb:(by[a][0].d||"").localeCompare(by[b][0].d||"")});
+ return codes.map(c=>{const L=LGM[c]||{};const open=!collapsed.includes(c);
+  const rows=by[c].slice().sort((a,b)=>(a.d||"").localeCompare(b.d||"")||TN(a.h).localeCompare(TN(b.h),AQ_LOC()));
+  return `<div class="fm-card">`+grpHead(c,(AR()&&L.ar)||L.name||c,L.logo,open,rows.length)+(open?`<div class="fm-rows">${rows.map(row).join("")}</div>`:"")+`</div>`}).join("")}
+function render(){
+ const sc=scope();
+ let items=(TD.fixtures||[]).filter(f=>f.d&&dayOf(f.d)===day&&sc.includes(f.l));
+ const eg=egRows(day);
+ if(filter==="live")items=items.filter(f=>f.s==="live");
+ const body=(items.length||eg.length)
+  ? groupHTML(items)+(eg.length?`<div class="fm-card">`+grpHead("",T("Egyptian Premier League"),"",true,eg.length)+`<div class="fm-rows">${eg.join("")}</div></div>`:"")
+  : `<div class="fm-empty">${T("No matches today in your competitions.")}</div>`;
+ m.innerHTML=`<div class="fm-date"><button class="fm-nav" data-day="-1" aria-label="${T("Previous")}">${AR()?"›":"‹"}</button>
+   <button class="fm-today">${E(dayName(day))}${day===TODAY?"":` <i>${E(DMY(day))}</i>`}<span class="car" aria-hidden="true">▾</span></button><input type="date" id="fmDay" value="${day}" aria-label="${T("Date")}" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">
+   <button class="fm-nav" data-day="1" aria-label="${T("Next")}">${AR()?"‹":"›"}</button></div>
+  <div class="fm-filters"><button class="fm-pill${filter==="live"?" on":""}" data-f="live"><i class="dot"></i>${T("Live")}</button>
+   <button class="fm-pill" data-f="time">${T("By time")}</button>
+   <button class="fm-ic" aria-label="${T("Filters")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg></button></div>
+  ${body}`;
+ // the ad frame sits directly under the header, the way FotMob's banner does
+ const hd=document.querySelector("header.top");
+ if(hd&&!document.querySelector(".fm-ad")){hd.insertAdjacentHTML("afterend",`<div class="fm-ad" aria-hidden="true"></div>`)}
+}
+m.addEventListener("change",e=>{if(e.target.id!=="fmDay")return;day=e.target.value;
+ history.replaceState(null,"",location.pathname+(day!==TODAY?"?d="+day:""));render()});
+document.addEventListener("click",e=>{
+ const st=e.target.closest("[data-follow]");
+ if(st){e.preventDefault();e.stopPropagation();AQ_FAV.toggle("league",st.dataset.follow);render();return}
+ const g=e.target.closest(".fm-grp");
+ if(g&&g.dataset.grp){const c=g.dataset.grp;const i=collapsed.indexOf(c);
+  if(i<0)collapsed.push(c);else collapsed.splice(i,1);
+  AQ_STORE.set("fm.collapsed",collapsed);render();return}
+ const td=e.target.closest(".fm-today");
+ if(td){const inp=document.getElementById("fmDay");if(inp){if(inp.showPicker){try{inp.showPicker()}catch(_){}}else{inp.focus()}}return}
+ const d=e.target.closest("[data-day]");
+ if(d){const n=+d.dataset.day;const x=new Date(day+"T12:00:00");x.setDate(x.getDate()+n);day=AQ.localDay(x);
+  history.replaceState(null,"",location.pathname+(day!==TODAY?"?d="+day:""));render();return}
+ const f=e.target.closest("[data-f]");
+ if(f){filter=(filter==="live")?"all":"live";render();return}
+});
+document.addEventListener("aq-fav",()=>render());
+render();
+</script><script src="js/digits.js"></script></body></html>

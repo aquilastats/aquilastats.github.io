@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquila Stats · Fixtures and results</title><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"></head><body>
+<main>
+<div class="hero hx" id="hero"></div>
+<div class="grid main2"><div>
+<div class="datebar" id="datebar" role="tablist"></div>
+<div class="filters" id="filters" role="tablist"></div>
+<div id="list"></div>
+</div><div>
+<h2 style="margin-top:0"><img class="plmark" src="img/pl-mark.png" alt="" aria-hidden="true"><span data-t="Table"></span></h2><div id="mini" class="card"></div>
+</div></div>
+<h2><span data-t="Top scorers"></span></h2><div id="scorers" class="card scorers"></div>
+</main>
+<script src="data/data.js"></script><script src="data/images.js"></script><script src="js/teamcolors.js"></script><script src="js/store.js"></script><script src="js/ar.js"></script><script src="js/i18n.js"></script><script src="js/config.js"></script><script src="data/excluded.js"></script><script src="data/ar_clubs.js"></script><script src="js/common.js"></script><script src="js/live.js"></script>
+<script>
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=AQ.t(e.dataset.t));AQ.layout("index.html");
+AQ.title(AQ.t("t.home"));
+const D=AQ.D,T=AQ.t,$=id=>document.getElementById(id);
+const days=[...new Set(D.fixtures.filter(f=>f.ko).map(f=>AQ.localDay(f.ko)))].sort();
+const addDays=(k,n)=>{const d=new Date(k+"T12:00:00");d.setDate(d.getDate()+n);return AQ.localDay(d)};
+const today=AQ.localDay(new Date());
+let day=AQ.qs("d")||today,filter=AQ.qs("f")||"all";
+if(!/^\d{4}-\d\d-\d\d$/.test(day))day=today;
+const fmt=(k,o)=>new Date(k+"T12:00:00").toLocaleDateString(AQ_LOC(),o);
+function bar(){
+ const set=[[addDays(today,-1),T("d.yesterday")],[today,T("d.today")],[addDays(today,1),T("d.tomorrow")]];
+ const inSet=set.some(x=>x[0]===day);
+ $("datebar").innerHTML=set.map(x=>`<button class="dbtn${x[0]===day?" on":""}" data-d="${x[0]}" role="tab" aria-selected="${x[0]===day}"><b>${x[1]}</b><span>${fmt(x[0],{day:"numeric",month:"short"})}</span></button>`).join("")
+  +`<label class="dbtn dpick${inSet?"":" on"}"><b>${inSet?T("d.pick"):fmt(day,{weekday:"short"})}</b><span>${inSet?"&#9662;":fmt(day,{day:"numeric",month:"short"})}</span><input type="date" id="dp" value="${day}" min="${days[0]||""}" max="${days[days.length-1]||""}" aria-label="${T("d.pick")}"></label>`;
+ $("dp").onchange=e=>{if(e.target.value){day=e.target.value;go()}};
+}
+const rank=f=>{const k=AQ.status(f).k,t=AQ_FAV.list("team"),fv=t.includes(f.h)||t.includes(f.a)?0:10;return fv+(k==="live"?0:k==="ft"?3:k==="pp"?4:1)};
+function dayFx(k){return D.fixtures.filter(f=>f.ko&&AQ.localDay(f.ko)===k).sort((a,b)=>rank(a)-rank(b)||a.ko.localeCompare(b.ko)||a.id-b.id)}
+function applyFilter(a){if(filter==="live")return a.filter(f=>AQ.status(f).k==="live");if(filter==="fav"){const t=AQ_FAV.list("team");return a.filter(f=>t.includes(f.h)||t.includes(f.a))}return a}
+function filt(a){
+ const all=dayFx(day),nLive=all.filter(f=>AQ.status(f).k==="live").length,t=AQ_FAV.list("team"),nFav=all.filter(f=>t.includes(f.h)||t.includes(f.a)).length;
+ $("filters").innerHTML=[["all",T("f.all"),all.length],["live",T("f.live"),nLive],["fav",T("f.fav"),nFav]].map(x=>`<button class="fbtn${x[0]===filter?" on":""}" data-f="${x[0]}" role="tab" aria-selected="${x[0]===filter}">${x[1]} <i>${x[2]}</i></button>`).join("");
+}
+function empty(){
+ const all=dayFx(day);let msg=filter==="live"?T("empty.live"):filter==="fav"?T("empty.fav"):T("empty.day");
+ let extra="";
+ if(!all.length){const nx=days.find(k=>k>day),pv=[...days].reverse().find(k=>k<day);
+  if(nx)extra+=`<button class="btn ghost" data-d="${nx}">${T("next.day",{d:fmt(nx,{weekday:"short",day:"numeric",month:"short"})})}</button> `;
+  if(pv)extra+=`<button class="btn ghost" data-d="${pv}">${T("prev.day",{d:fmt(pv,{weekday:"short",day:"numeric",month:"short"})})}</button>`}
+ return`<div class="card empty"><p>${msg}</p>${extra}</div>`;
+}
+function draw(){
+ bar();filt();
+ const fs=applyFilter(dayFx(day));
+ if(!fs.length){$("list").innerHTML=empty();AQ.swap($("list"));return}
+ const gws=[...new Set(fs.map(f=>f.gw))].filter(Boolean);
+ $("list").innerHTML=`<section class="comp"><header><img class="plmark" src="img/pl-mark.png" alt="" aria-hidden="true"><b>${T("pl")}</b><span>${gws.map(g=>T("gw",{n:g})).join(", ")}</span></header>`+fs.map(AQ.matchRow).join("")+"</section>";
+ AQ.swap($("list"));
+}
+function go(){const p=new URLSearchParams();if(day!==today)p.set("d",day);if(filter!=="all")p.set("f",filter);history.replaceState(null,"",location.pathname+(p.toString()?"?"+p:""));draw()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(b&&!b.classList.contains("dpick")){day=b.dataset.d;go();return}const f=e.target.closest("[data-f]");if(f){filter=f.dataset.f;go()}});
+document.addEventListener("aq-fav",()=>{filt();if(filter==="fav")draw()});
+
+function hero(){
+ const k=f=>AQ.status(f).k;
+ const live=D.fixtures.filter(f=>k(f)==="live");
+ const fav=AQ_FAV.list("team");
+ const up=D.fixtures.filter(f=>f.ko&&!f.fin).sort((a,b)=>(a.ko||"").localeCompare(b.ko||""));
+ const f=live[0]||up.find(x=>fav.includes(x.h)||fav.includes(x.a))||up[0]||D.fixtures.filter(AQ.played).slice(-1)[0];
+ const el=$("hero");
+ if(!f){el.style.display="none";return}
+ const h=AQ.T(f.h),a=AQ.T(f.a),st=AQ.status(f),pl=st.k==="ft"||st.k==="live";
+ const mid=pl?`<b>${f.hs} - ${f.as}</b>`:`<b>${AQ.timeLocal(f.ko)}</b>`;
+ const lab=st.k==="live"?T("st.live"):st.k==="ft"?T("st.ft"):fmt(AQ.localDay(f.ko),{weekday:"short",day:"numeric",month:"short"});
+ el.style.setProperty("--hc",(window.AQ_TC||{})[h.id]||"transparent");
+ el.style.setProperty("--ac",(window.AQ_TC||{})[a.id]||"transparent");
+ el.innerHTML=`<div class="hx-h"><h1><img class="plmark" src="img/pl-mark.png" alt="" aria-hidden="true">${T("Premier League")}</h1><span class="hx-gw">${f.gw?T("gw",{n:f.gw}):""}</span></div>`
+  +`<a class="hx-fx" href="match.html?id=${f.id}"><span class="hx-t">${AQ.badge(h.id,52)}<span>${AQ.esc(AQ.cnm(h))}</span></span><span class="hx-m">${mid}<small>${lab}</small></span><span class="hx-t">${AQ.badge(a.id,52)}<span>${AQ.esc(AQ.cnm(a))}</span></span></a>`
+  +`<p class="hx-up" id="updline"></p>`;
+}
+function upd(){$("updline").textContent=AQ.live.freshness()}
+hero();upd();setInterval(()=>{hero();upd();draw()},60000);
+AQ.live.start(()=>{hero();upd();draw()});
+draw();
+const tb=AQ.table();
+$("mini").innerHTML="<table><tr><th>#</th><th>"+T("Team")+"</th><th class='n'>"+T("P")+"</th><th class='n'>"+T("GD")+"</th><th class='n'>"+T("Pts")+"</th></tr>"+tb.map(r=>`<tr><td>${r.pos}</td><td><a class="tn" href="team.html?id=${r.id}">${AQ.badge(r.id,24)}${AQ.esc(AQ.cnm(AQ.T(r.id)))}</a></td><td class="n">${r.p}</td><td class="n">${r.gf-r.ga}</td><td class="n"><b>${r.pts}</b></td></tr>`).join("")+"</table>";
+$("scorers").innerHTML='<div class="sgrid">'+[...D.players].sort((a,b)=>b.g-a.g||b.a-a.a).slice(0,8).map(p=>`<a class="sp" href="player.html?id=${p.id}">${AQ.photo(p,46)}<span class="spn"><b>${AQ.esc(p.n)}</b><small>${AQ.esc(AQ.T(p.t).s)}</small></span><span class="spg"><b>${p.g}</b><small>${T("G")}</small></span></a>`).join("")+'</div>';
+</script><script src="js/digits.js"></script></body></html>

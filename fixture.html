@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquila Stats · Match</title><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/v3.css?v=65"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"></head><body>
+<main id="m"></main>
+<script src="data/data.js"></script><script src="data/images.js"></script><script src="data/leagues/index.js"></script><script src="js/teamcolors.js"></script><script src="js/store.js"></script><script src="js/ar.js"></script><script src="js/i18n.js"></script><script src="js/config.js"></script><script src="data/ar_clubs.js"></script>
+<script src="data/excluded.js"></script><script src="js/common.js"></script>
+<script>
+AQ.layout("matches.html");
+const AR=()=>AQ_I18N.lang()==="ar",T=AQ.t,E=AQ.esc,m=document.getElementById("m");
+const season=v=>{const t=(v||"").replace("–","-");return AR()?t.replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]):t};
+const code=AQ.qs("c")||"esp.1",eid=AQ.qs("id")||"";
+let L=null,D=null,LGX={};(window.AQ_LEAGUE_INDEX||[]).forEach(l=>LGX[l.code]=l);
+const tOf=id=>(L&&L.teams||{})[id]||{};
+const nm=id=>{if(AQ.excludedClub(id))return AQ.t("unk.team");const t=tOf(id);return (AR()&&t.ar)||t.n||""};
+const crest=(id,s)=>{const t=tOf(id);const z=s||40;return t.c?`<img src="${t.c}" alt="" width="${z}" height="${z}" decoding="async" onerror="this.style.visibility='hidden'">`:""};
+const STXT={ft:"Full time",live:"Live",pp:"Postponed",ns:"Not started",ab:"Abandoned"};
+function loadSeq(list,done){let i=0;const next=()=>{if(i>=list.length)return done();const s=document.createElement("script");s.src=list[i++];s.onload=next;s.onerror=next;document.head.appendChild(s)};next()}
+function head(f){
+ const pl=f.st==="ft"||f.st==="live";
+ const state=f.st==="live"?`<span class="state live"><i class="live-dot"></i>${f.min?f.min+"′":T("Live")}</span>`:`<span class="state">${T(STXT[f.st]||"Scheduled")}</span>`;
+ return `<div class="mh"><div class="mh-team"><a href="club.html?c=${code}&t=${f.h}">${crest(f.h,56)}<b><bdi>${E(nm(f.h))}</bdi></b></a></div>
+  <div class="mh-mid">${pl?`<div class="mh-score">${f.hs??"-"} – ${f.as??"-"}</div>`:`<div class="mh-ko">${f.d?new Date(f.d).toLocaleTimeString(AQ_LOC(),{hour:"2-digit",minute:"2-digit"}):T("TBC")}</div>`}
+   ${state}<div class="qt">${f.d?new Date(f.d).toLocaleDateString(AQ_LOC(),{weekday:"long",day:"numeric",month:"long"}):""}</div></div>
+  <div class="mh-team"><a href="club.html?c=${code}&t=${f.a}">${crest(f.a,56)}<b><bdi>${E(nm(f.a))}</bdi></b></a></div></div>
+  <div class="qt" style="text-align:center">${E((D&&D.v)||f.v||"")}${D&&D.att?` · ${Number(D.att).toLocaleString(AR()?"ar-EG":"en-GB")} ${T("attendance")}`:""}</div>`;
+}
+function goals(f){
+ const gs=(D&&D.goals)||[],cs=(D&&D.cards)||[];
+ if(!gs.length&&!cs.length)return "";
+ const home=String(f.h);
+ const num=x=>{const m=String(x).match(/^(\d+)/);return m?+m[1]:0};
+ const evs=[].concat(gs.map(x=>Object.assign({k:"g"},x)),cs.map(x=>Object.assign({k:"c"},x))).sort((a,b)=>num(a.m)-num(b.m));
+ const rows=evs.map(e=>{
+  const cls=e.k==="c"?("tl-r c"+(e.c==="y"?" cy":" cr")):"tl-r g";
+  if(e.k==="c")return `<div class="${cls}"><span class="tl-m">${E(e.m)}</span><span><span class="tl-e">${crest(e.t,18)}<b>${E(e.x?T("unk.player"):e.n)}</b></span><span class="tl-q">${e.c==="y"?T("yellow card"):T("red card")}</span></span></div>`;
+  const extra=[e.a?`${T("assist")} ${E(e.xa?T("unk.player"):e.a)}`:"",e.q?T(e.q):""].filter(Boolean).join(" · ");
+  return `<div class="${cls}"><span class="tl-m">${E(e.m)}</span><span><span class="tl-e">${crest(e.t,18)}<b>${E(e.x?T("unk.player"):e.n)}</b>${e.own?`<span class="qt">(${T("own goal")})</span>`:""}</span>${extra?`<span class="tl-q">${extra}</span>`:""}</span></div>`;
+ }).join("");
+ return `<div class="card"><h3 style="margin-top:0">${T("Goals and cards")}</h3><div class="tl">${rows}</div>
+  <p class="qt" style="margin:8px 0 0">${T("Minutes, scorers, assists and cards from the free public feed.")}</p></div>`;
+}
+function lineups(){
+ if(!D||!D.sides||!D.sides.length)return `<div class="card"><h3 style="margin-top:0">${T("Line-ups")}</h3><p class="na">${T("No line-ups in the feed for this match yet. They usually appear about an hour before kickoff.")}</p></div>`;
+ const side=s=>{const xi=(s.xi||[]).filter(p=>p.st),bench=(s.xi||[]).filter(p=>!p.st);
+  const row=p=>{const bad=AQ.excludedPlayer(p.nat)||AQ.excludedPlayerId(p.id)||p.x===1,who=E(AQ.pName(p.nat,(AR()&&p.ar)||p.n,p.id));
+   return `<tr><td class="n" style="width:34px">${p.num||""}</td><td>${bad?`<bdi>${who}</bdi>`:`<a href="p.html?c=${code}&t=${s.t}&a=${p.id}"><bdi>${who}</bdi></a>`}</td><td class="qt">${p.pos||""}</td></tr>`};
+  // split the eleven by the formation so the shape is readable, keeper first
+  const fm=(s.formation||"").split("-").map(n=>parseInt(n,10)).filter(n=>n>0);
+  let groups=[[xi]];
+  if(fm.length&&fm.reduce((a,b)=>a+b,0)+1===xi.length){let i=1;groups=[[xi[0]]];fm.forEach(n=>{groups.push(xi.slice(i,i+n));i+=n})}
+  const shape=groups.map(g=>`<table class="lgrp">${g.map(row).join("")}</table>`).join("");
+  return `<div class="card"><h3 style="margin-top:0"><a href="club.html?c=${code}&t=${s.t}">${crest(s.t,24)} <bdi>${E(nm(s.t))}</bdi></a> ${s.formation?`<span class="qt">${E(s.formation)}</span>`:""}</h3>
+   ${shape}${bench.length?`<div class="sq-h">${T("Substitutes")}</div><table>${bench.map(row).join("")}</table>`:""}
+   <p class="qt" style="margin:8px 0 0">${T("The eleven is the feed's own team sheet, with the starters marked. It usually appears about an hour before kickoff.")}</p></div>`};
+ return `<div class="grid g2">${D.sides.map(side).join("")}</div>`;
+}
+function stats(){
+ if(!D||!D.stats)return "";
+ const ids=D.sides?D.sides.map(s=>s.t):[];
+ if(ids.length<2)return "";
+ const a=D.stats[ids[0]]||{},b=D.stats[ids[1]]||{};
+ const LAB={possessionPct:["Possession","الاستحواذ"],shotsSummary:["Shots","التسديدات"],shotsOnTarget:["Shots on target","تسديدات على المرمى"],wonCorners:["Corners","الركنيات"],foulsCommitted:["Fouls","الأخطاء"],yellowCards:["Yellow cards","بطاقات صفراء"],redCards:["Red cards","بطاقات حمراء"],saves:["Saves","تصديات"],totalPasses:["Passes","التمريرات"],passPct:["Pass accuracy","دقة التمرير"],offsides:["Offsides","التسلل"]};
+ const keys=Object.keys(LAB).filter(k=>a[k]!=null||b[k]!=null);
+ const label=k=>{const l=LAB[k];return l?(AR()?l[1]:l[0]):k};
+ const rows=keys.filter(k=>a[k]!=null||b[k]!=null).map(k=>`<tr><td class="n">${E(a[k]??"-")}</td><td class="qt">${E(label(k))}</td><td class="n">${E(b[k]??"-")}</td></tr>`).join("");
+ if(!rows)return "";
+ return `<div class="card"><h3 style="margin-top:0">${T("Match stats")}</h3><table class="cmp"><tr class="qt"><th><bdi>${E(nm(ids[0]))}</bdi></th><th></th><th><bdi>${E(nm(ids[1]))}</bdi></th></tr>${rows}</table></div>`;
+}
+function render(f){
+ const lg=LGX[code]||{};
+ m.innerHTML=`<div class="board"><div class="in"><div class="qt"><a href="leagues.html?l=${code}">${E((AR()&&lg.ar)||lg.name||code)}</a> · ${T("Match")}</div>${head(f)}</div></div>
+  ${goals(f)}${stats()}${lineups()}
+  <p class="na">${T("Line-ups and stats from the free public feed, snapshotted at the last bake")} · <bdi class="stamp nowrap">${E((L&&L.updated)||"")}</bdi></p>`;
+ document.querySelectorAll("main .card").forEach(c=>c.classList.add("in"));
+ if(!document.getElementById("pinbar")){
+  const pb=document.createElement("div");pb.id="pinbar";pb.className="pinbar";
+  pb.innerHTML=`<span>${crest(f.h,22)}</span><b>${f.hs??"-"} – ${f.as??"-"}</b><span>${crest(f.a,22)}</span>`;
+  document.body.appendChild(pb);
+  const tick=()=>{const h=document.querySelector(".mh");if(h)pb.classList.toggle("on",h.getBoundingClientRect().bottom<8)};
+  addEventListener("scroll",tick,{passive:true});tick();
+ }
+ AQ.title(`${nm(f.h)} ${f.hs??""}–${f.as??""} ${nm(f.a)} · Aquila Stats`);
+}
+loadSeq(["data/leagues/"+code+".js","data/leagues/"+code+".md.js"],()=>{
+ L=(window.AQ_LEAGUES||{})[code];D=((window.AQ_MD||{})[code]||{})[eid]||null;
+ if(!L){m.innerHTML=`<div class="empty">${T("No data for this match yet.")}</div>`;return}
+ const f=(L.fixtures||[]).find(x=>String(x.id)===String(eid));
+ if(!f){m.innerHTML=`<div class="empty">${T("No data for this match yet.")}</div>`;return}
+ render(f)});
+</script><script src="js/digits.js"></script></body></html>

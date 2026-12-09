@@ -1,0 +1,365 @@
+/* Aquila v3: the board. Homepage and league pages. Loaded after style.css. */
+:root{--acc:#2E8B62;--acc2:#1F6B4A;--ink:#0B1F3A;--ink2:#16305A;--paper2:#EDE9DF;--dim:#7C8798}
+
+/* ---------- hero board ---------- */
+.board{background:linear-gradient(180deg,#0B1F3A 0%,#12294C 62%,#0B1F3A 100%);color:#F4F1EA;padding:22px 0 16px;margin:-20px 0 0;position:relative;overflow:hidden}
+.board:after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 15% 0%,rgba(46,139,98,.28),transparent 60%);pointer-events:none}
+.board .in{position:relative;z-index:1}
+.bd-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.bd-day{font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:rgba(244,241,234,.66)}
+.bd-count{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,241,234,.5)}
+.bd-title{font-size:clamp(30px,7vw,54px);font-weight:800;letter-spacing:.01em;line-height:1.02;text-transform:uppercase;margin:8px 0 2px}
+.bd-title small{display:block;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,241,234,.6);margin-top:8px}
+
+/* the featured match */
+.feat{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:16px 0 4px;padding:16px 14px;background:rgba(244,241,234,.06);border:1px solid rgba(244,241,234,.16)}
+.feat .side{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.feat .side img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+.feat .side b{font-size:14px;font-weight:700;letter-spacing:.02em}
+.feat .mid{text-align:center;min-width:96px}
+.feat .mid .sc{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.feat .mid .ko{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.feat .mid .tg{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,241,234,.6);margin-top:6px}
+
+/* competition chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:rgba(244,241,234,.86);border:1px solid rgba(244,241,234,.24);background:transparent;cursor:pointer}
+.chip img{width:15px;height:15px;object-fit:contain}
+.chip:hover{color:#fff;border-color:rgba(244,241,234,.5)}
+.chip.on{background:#F4F1EA;color:#0B1F3A;border-color:#F4F1EA}
+body.light .board{background:linear-gradient(180deg,#0B1F3A 0%,#16305A 100%)}
+
+/* ---------- day sections ---------- */
+.day-h{display:flex;align-items:baseline;gap:12px;margin:24px 0 10px;border-bottom:2px solid var(--line);padding-bottom:6px}
+.day-h h2{margin:0;border:0;padding:0;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.day-h span{font-size:12px;color:var(--mute);letter-spacing:.06em}
+.lg-h{display:flex;align-items:center;gap:8px;margin:16px 0 6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.lg-h img{width:16px;height:16px;object-fit:contain}
+.lg-h a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
+.lg-h a:hover{border-color:currentColor}
+
+.fxcard{display:grid;grid-template-columns:64px minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);padding:11px 13px;padding-inline-end:24px;margin-bottom:8px;transition:transform .16s ease,border-color .16s ease}
+.fxcard:hover{border-color:var(--navy);transform:translateY(-1px)}
+.fxcard .tm{display:flex;align-items:center;gap:9px;min-width:0}
+.fxcard .tm img{width:22px;height:22px;object-fit:contain;flex:0 0 auto}
+.fxcard .tm b{font-weight:700;font-size:14px;line-height:1.15;overflow-wrap:normal;word-break:normal;hyphens:none;min-width:0}
+.fxcard .tm.away{justify-content:flex-start}
+.fxcard .res{font-variant-numeric:tabular-nums;font-weight:800;font-size:16px;min-width:56px;text-align:center}
+.fxcard .ko{font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;color:var(--mute);min-width:56px;text-align:center}
+.fxcard .state{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:center;min-width:56px}
+.fxcard .state.live{color:#B03A2E;font-weight:800}
+.fxcard .win b{color:var(--win)}
+.fxcard .lose b{color:var(--mute)}
+[dir="rtl"] .fxcard .tm.away{justify-content:flex-start}
+[dir="rtl"] .fxcard .tm.home{justify-content:flex-end}
+
+/* ---------- layout with rail ---------- */
+.split{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(260px,.9fr);gap:22px;align-items:start}
+@media(max-width:920px){.split{grid-template-columns:1fr}}
+.rail .card{margin-bottom:14px}
+.rail h3{margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.mini{width:100%;border-collapse:collapse;font-size:13px}
+.mini td{padding:5px 4px;border-bottom:1px solid var(--line)}
+.mini tr:last-child td{border-bottom:0}
+.mini .pos{width:20px;color:var(--mute);font-variant-numeric:tabular-nums}
+.mini .tn{display:flex;align-items:center;gap:7px;min-width:0}
+.mini .tn img{width:16px;height:16px;object-fit:contain}
+.mini .tn b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .pts{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.mini .f5{display:flex;gap:2px}
+.mini .pill{min-width:14px;font-size:9px;padding:0 3px}
+
+/* ---------- league page ---------- */
+.lg-hero{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;padding:18px 0 10px}
+.lg-hero img.mark{width:64px;height:64px;object-fit:contain}
+.lg-hero h1{margin:0;font-size:clamp(24px,5vw,40px)}
+.lg-hero .meta{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.seg{display:flex;gap:20px;overflow-x:auto;border:0;border-bottom:1px solid var(--line);margin:8px 0 14px;padding:0;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{background:none;border:0;padding:10px 0 12px;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;cursor:pointer;color:var(--mute);white-space:nowrap;position:relative;flex:0 0 auto}
+.seg button.on{background:none;color:var(--navy)}
+.seg button.on::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:3px;background:var(--navy);border-radius:2px}
+}
+
+.qt{font-size:10.5px;letter-spacing:.04em;color:var(--mute);font-weight:400}
+.rowbar{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);margin:6px 0 10px}
+.rowbar select{font-size:12px;padding:5px 8px}
+.empty{padding:26px;text-align:center;color:var(--mute);border:1px dashed var(--line)}
+
+@media(max-width:480px){
+ .fxcard{grid-template-columns:52px minmax(0,1fr) auto minmax(0,1fr);padding:9px 10px;gap:7px}
+ .fxcard .tm b{font-size:12.5px}
+ .fxcard .res,.fxcard .ko,.fxcard .state{font-size:12px;min-width:46px}
+ .feat .side img{width:42px;height:42px}
+ .bd-title{font-size:34px}
+}
+
+/* team / match / player pages */
+.tm-hero,.pl-hero{display:flex;align-items:center;gap:16px;padding:6px 0 14px}
+.tm-hero img,.pl-hero img{object-fit:contain;filter:drop-shadow(0 3px 10px rgba(0,0,0,.35))}
+.tm-hero h1,.pl-hero h1{font-size:30px;margin:0;letter-spacing:.01em}
+.pl-hero{gap:18px}
+.pl-num{font-size:52px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;color:rgba(244,241,234,.35);min-width:64px;text-align:center}
+.form-h{margin:6px 0 4px}
+.form{display:flex;gap:6px}
+.form .fp{width:26px;height:26px;display:grid;place-items:center;font-size:11px;font-weight:800;text-decoration:none;border:1px solid rgba(244,241,234,.25);color:inherit}
+.form .fp.w{background:#1F6F45;border-color:#1F6F45;color:#fff}
+.form .fp.l{background:#8C2F27;border-color:#8C2F27;color:#fff}
+.form .fp.d{background:rgba(244,241,234,.16)}
+.pos-big{display:flex;align-items:center;gap:14px;margin:6px 0 10px}
+.pos-big .n{font-size:44px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.formline{font-size:12px;letter-spacing:.04em}
+.sq-h{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:14px 0 4px}
+table.sq td,table.cmp td{padding:7px 6px;border-bottom:1px solid var(--line)}
+.mh{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:8px 0 14px}
+.mh-team a{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:inherit;text-align:center}
+.mh-team b{font-size:15px;line-height:1.15}
+.mh-mid{text-align:center;min-width:120px}
+.mh-score{font-size:38px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.mh-ko{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+a.fxcard{text-decoration:none;color:inherit}
+table.cmp th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:center}
+@media(max-width:480px){
+ .tm-hero h1,.pl-hero h1{font-size:22px}
+ .pl-num{font-size:38px;min-width:46px}
+ .mh-score{font-size:30px}
+ .mh-team b{font-size:12.5px}
+}
+/* Cards must never wait on the scroll-reveal observer: a page whose cards are
+   injected after load can otherwise stay at opacity 0. Reveal stays for the
+   hero and day sections only. */
+main .card.rv{opacity:1;transform:none}
+.nowrap{white-space:nowrap}
+table.log td{vertical-align:middle;padding:9px 8px;border-bottom:1px solid var(--line)}
+table.log .tn{display:flex;align-items:center;gap:8px;min-width:0}
+table.log .tn b{font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.tots{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.tots>div{flex:1 1 84px;background:rgba(244,241,234,.06);border:1px solid rgba(244,241,234,.14);padding:10px 12px;text-align:center}
+.tots b{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.tots span{font-size:11px;letter-spacing:.06em;color:var(--mute)}
+.tots{display:grid;grid-template-columns:repeat(4,1fr)}
+@media(max-width:560px){.tots{grid-template-columns:repeat(2,1fr)}}
+/* A Latin name beside an Arabic club name: the order comes from the layout, not
+   from the script the name happens to be written in. */
+.sc-row{display:flex;align-items:center;gap:7px;min-width:0}
+.sc-row .sc-n{font-weight:700;font-size:14px;min-width:0}
+.sc-row .sc-c{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+table.log{min-width:420px}
+/* Phone widths: the row has to fit the card, not scroll sideways inside it. */
+@media(max-width:480px){
+ table.log{min-width:0;width:100%;table-layout:auto}
+ table.log th,table.log td{padding:8px 3px;font-size:12.5px}
+ table.log .tn{gap:5px}
+ table.log .tn b{font-size:12.5px;overflow-wrap:anywhere}
+ table.log td.nowrap,table.log a.nowrap{white-space:normal}
+}
+table.log td.nowrap,table.log a.nowrap{white-space:nowrap}
+.lg-hero .mark{width:auto;height:56px;object-fit:contain}
+/* Belt and braces: a card is never invisible, whatever the reveal observer does. */
+main .card{opacity:1!important;transform:none!important}
+body.tight main{padding-bottom:16px}
+.shirt{display:inline-block;margin-inline-start:10px;font-size:13px;font-weight:700;color:var(--mute);border:1px solid var(--line);padding:2px 7px;vertical-align:middle}
+h3 .cnt{float:inline-end;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--mute)}
+img.ph{width:28px;height:28px;border-radius:50%;object-fit:cover;background:#1b2530;flex:0 0 auto;vertical-align:middle}
+img.ph.big{width:92px;height:92px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+a.pl{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
+.card .formline{background:none;border:0;padding:0}
+table.sq a.pl span{display:flex;flex-direction:column;min-width:0}
+table.sq a.pl em{font-style:normal;font-size:11px;color:var(--mute);letter-spacing:.02em}
+table.sq a.pl b{font-size:13.5px;line-height:1.2;overflow-wrap:anywhere}
+table.sq{width:100%;table-layout:auto}
+table.sq td:first-child{width:100%}
+table.sq a.pl{min-width:0}
+table.sq a.pl b{overflow-wrap:normal;word-break:normal;hyphens:none}
+table.sq a.pl em{white-space:nowrap}
+/* squad row: name first, quiet meta line, shirt number at the end */
+.sqrow{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line)}
+.sqrow:last-of-type{border-bottom:0}
+.sqrow .sqp{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-width:0;text-decoration:none;color:inherit}
+.sqrow .who{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
+.sqrow .who b{display:block;font-size:13.5px;line-height:1.3;font-weight:700;color:inherit;overflow-wrap:break-word;text-align:start}
+.sqrow .who em{font-style:normal;font-size:11px;line-height:1.2;color:var(--mute);display:flex;gap:5px;align-items:center;flex-wrap:nowrap;unicode-bidi:isolate;justify-content:flex-start}
+.sqrow .num{flex:0 0 auto;margin-inline-start:auto;padding-inline-start:8px;font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px;min-width:20px;text-align:end}
+.sqrow img.ph{flex:0 0 auto}
+.sqrow .sqdot{color:var(--mute)}
+/* Egyptian league: fixture rows, possession, line-ups */
+.egrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.egrow:last-of-type{border-bottom:0}
+.egrow:hover{background:rgba(255,255,255,.03)}
+.egrow .d{color:var(--mute);font-size:12px;min-width:62px;white-space:nowrap}
+.egrow .t{font-weight:600;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.egrow .t.a{text-align:end}
+.egrow .sc{font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;min-width:46px;text-align:center;color:var(--mute)}
+.mv{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.mv .t{font-weight:700;font-size:16px}
+.mv .t.a{text-align:end}
+.mv .sc{font-weight:800;font-size:22px;font-variant-numeric:tabular-nums}
+.posline{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin:4px 0}
+.posbar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line)}
+.posbar i{background:#2E7D5B}
+.posbar b{background:#3E5A80}
+.lu{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:720px){.lu{grid-template-columns:1fr}}
+.lu h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;display:flex;gap:8px;align-items:baseline}
+.lu h4 em{font-style:normal;color:var(--mute);letter-spacing:0;text-transform:none;font-size:11px}
+.lu h4.sb{margin-top:12px;color:var(--mute);font-weight:600}
+.lu ul{list-style:none;margin:0;padding:0}
+.lu li{display:flex;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid var(--line);font-size:13px}
+.lu li:last-child{border-bottom:0}
+.lu li .n{color:var(--mute);min-width:22px;font-variant-numeric:tabular-nums;font-size:12px}
+.lu li .pn{min-width:0;overflow-wrap:break-word}
+.lu li .g{margin-inline-start:auto;color:var(--mute);font-size:11px;white-space:nowrap}
+.lu li .cap{font-style:normal;font-size:10px;border:1px solid var(--line);padding:0 3px;border-radius:2px;color:var(--mute)}
+.lu li .yc{color:#D8B44A;font-style:normal}
+.lg-hero>div{min-width:0}
+.lg-hero .mk{flex:0 0 auto;width:56px;height:56px;display:flex;align-items:center;justify-content:center}
+.lg-hero .mk img{max-width:100%;max-height:100%;object-fit:contain}
+.lg-hero h1{line-height:1.15}
+h3 .tz{font-style:normal;font-weight:600;font-size:10px;letter-spacing:.06em;color:var(--mute);text-transform:none}
+.pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px}
+.pstat{border:1px solid var(--line);padding:10px 12px}
+.pstat b{display:block;font-size:22px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.pstat span{font-size:11px;letter-spacing:.06em;color:var(--mute)}
+.lg-hero .mk.face{width:92px;height:92px}
+.lg-hero .mk.face img.pface{width:92px;height:92px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:#1b2530}
+.egrow .cr{width:18px;height:18px;object-fit:contain;vertical-align:-3px;margin-inline:6px}
+img.cr{width:20px;height:20px;object-fit:contain;vertical-align:-4px;margin-inline-end:8px}
+table.lt img.cr{width:24px;height:24px}
+.card table a{color:inherit}
+.card table a:hover{color:var(--mute)}
+.stamp{display:inline-block;direction:ltr;unicode-bidi:isolate}
+.lg-hero .stamp{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;text-transform:none}
+.fxcard .tm b{flex:1 1 auto}
+@media(max-width:430px){.lt th,.lt td{padding:6px 5px;font-size:13px}.lt th{font-weight:500}.lt .tn b{font-size:13px}}
+
+/* Home timeline: a match opens in place, and the league rail sticks under the top */
+.fxcard{position:relative}
+.fxcard .fxc{position:absolute;inset-inline-end:10px;top:15px;width:7px;height:7px;border-inline-end:2px solid var(--mute);border-bottom:2px solid var(--mute);rotate:45deg;transition:rotate .18s ease-out;pointer-events:none}
+.fxcard.open .fxc{rotate:-135deg}
+.fxp{display:none;grid-column:1/-1;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.fxcard.open .fxp{display:block}
+.fxpr{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12.5px;color:var(--mute);padding:3px 0}
+.fxpr b{color:var(--navy);font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.fxph{display:block;margin-top:8px;font-size:11.5px;color:var(--mute)}
+.fxnone{font-size:11.5px;color:var(--mute)}
+.form5{display:inline-flex;gap:4px}
+.form5 i{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:9.5px;font-weight:700;border-radius:3px;color:#fff}
+.form5 i.w{background:var(--win)}.form5 i.l{background:var(--loss)}.form5 i.d{background:var(--mute)}
+.chips-bar{position:sticky;top:0;z-index:60;background:#0B1F3A;border-bottom:1px solid rgba(244,241,234,.14);padding:2px 0 4px}
+.chips-bar .in{max-width:1100px;margin:auto;padding:0 16px}
+.chips-bar .chips{padding:6px 0 6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to left,transparent,#000 26px);mask-image:linear-gradient(to left,transparent,#000 26px)}
+.chips-bar .chips::-webkit-scrollbar{display:none}
+[dir="ltr"] .chips-bar .chips{-webkit-mask-image:linear-gradient(to right,transparent,#000 26px);mask-image:linear-gradient(to right,transparent,#000 26px)}
+.chips-bar .chips::-webkit-scrollbar{display:none}
+.fxcard .tm.away{padding-inline-end:26px}
+.tabbar .ind{position:absolute;top:0;height:2px;background:var(--acc);border-radius:2px;transition:transform .22s ease-out,width .22s ease-out}
+@media(prefers-reduced-motion:reduce){.fxcard .fxc,.tabbar .ind{transition:none}}
+.fxpr em{font-style:normal;font-size:11.5px;color:var(--mute);font-weight:500}
+.noph{margin:6px 0 0;font-size:12px;opacity:.75}
+@media(max-width:360px){.fxpr{flex-wrap:wrap}.fxpr b{flex:1 1 100%;justify-content:flex-start;margin-top:2px}}
+/* Motion pass: page to page, and a short rise the first time the board paints */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:aqFadeOut .18s ease-out both}
+::view-transition-new(root){animation:aqFadeIn .18s ease-out both}
+@keyframes aqFadeOut{to{opacity:0}}
+@keyframes aqFadeIn{from{opacity:0}}
+@keyframes aqRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fxcard{animation:aqRise .22s ease-out backwards;animation-delay:calc(var(--i,0)*16ms)}
+.fxcard:nth-child(n+11){animation-delay:112ms}
+@media(max-width:360px){.form5 i{width:14px;height:14px;font-size:9px}.fxpr b em{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){
+ .fxcard{animation:none}
+ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+
+/* light-on-dark league marks: ESPN ships a separate variant, use it per theme */
+.mk-d{display:none}
+html[data-theme=dark] .mk-d{display:block}
+html[data-theme=dark] .lg-h:has(.mk-d) .mk-l,html[data-theme=dark] .chip:has(.mk-d) .mk-l,html[data-theme=dark] .lg-hero:has(.mk-d) .mk-l{display:none}
+
+/* tabbar clearance: nothing hides under the fixed bar */
+@media(max-width:820px){main{padding-bottom:calc(78px + env(safe-area-inset-bottom))}}
+
+/* the chevron sits in a reserved gutter inside the away name itself */
+.fxcard .tm.away b{padding-inline-end:14px}
+@media(max-width:430px){.fxcard .tm.away b{padding-inline-end:12px}footer{padding-bottom:calc(74px + env(safe-area-inset-bottom))}}
+
+/* goal timeline and the pinned scoreboard on a match page */
+.tl{position:relative;margin:2px 0 2px 6px;padding-inline-start:16px}
+.tl:before{content:"";position:absolute;inset-block:4px;inset-inline-start:0;width:1px;background:var(--line)}
+.tl-r{position:relative;display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13.5px;min-width:0}
+.tl-r:before{content:"";position:absolute;inset-inline-start:-20px;top:50%;width:7px;height:7px;border-radius:50%;background:var(--acc);translate:0 -50%}
+.tl-r.a:before{background:var(--mute)}
+.tl-m{font-variant-numeric:tabular-nums;font-weight:800;min-width:40px;color:var(--mute)}
+.tl-e{display:flex;align-items:center;gap:7px;min-width:0}
+.pinbar{position:fixed;top:0;inset-inline:0;z-index:70;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--paper);border-bottom:1px solid var(--line);padding:7px 12px;transform:translateY(-110%);transition:transform .2s var(--ease);font-variant-numeric:tabular-nums}
+.pinbar.on{transform:none}
+.pinbar b{font-size:17px;font-weight:800}
+@media(prefers-reduced-motion:reduce){.pinbar{transition:none}}
+
+/* a hairline between the lines of a formation */
+table.lgrp+table.lgrp{border-top:1px solid var(--line);margin-top:2px;padding-top:2px}
+table.lgrp+table.lgrp tr:first-child td{padding-top:7px}
+
+.tl-r{grid-template-columns:40px 1fr;align-items:start}
+.tl-e{display:flex;align-items:center;gap:7px;min-width:0}
+.tl-q{display:block;font-size:12px;color:var(--mute);margin-top:1px}
+.tl-c{display:inline-block;width:8px;height:11px;border-radius:1px;background:#D9A62B}
+.tl-c.r{background:#B03A2E}
+
+/* the dot encodes the event, never the team: goals take the accent, cards take the card */
+.tl-r.g:before{background:var(--acc)}
+.tl-r.cy:before{background:#D9A62B}
+.tl-r.cr:before{background:#B03A2E}
+.tl-r.a:before{background:var(--acc)}
+
+/* the squad reads as a grid where there is room for one */
+@media(min-width:560px){
+ .sqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:6px 12px}
+ .sqgrid .who b{overflow-wrap:normal;word-break:normal;hyphens:none}
+ .sqgrid .sqrow{border-bottom:0;border:1px solid var(--line);border-radius:2px;padding:6px 9px;background:var(--card)}
+}
+
+/* initials stand in for a missing photo, tinted from the club colour */
+.ph.init{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--navy);font-size:10px;font-weight:800;letter-spacing:.02em;flex:0 0 auto}
+
+/* the competition rail groups by country: fifty chips in a row is not navigation */
+.lg-g{margin:10px 0 2px}
+.lg-g h4{margin:0 0 6px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.lg-g .chips{flex-wrap:wrap;overflow:visible}
+/* A country with one competition used to leave that chip hugging the edge of an
+   otherwise empty row; a lone chip now takes the row. */
+.lg-g .chips .chip:only-child{flex:1 1 100%;justify-content:center}
+
+/* Leagues: country list, then that country's competitions */
+.cwrap{background:var(--card,#0f2440);border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.crow{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.07);text-decoration:none;color:inherit;font-size:15px}
+.crow:last-child{border-bottom:0}
+.crow .cnm{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .cct{opacity:.55;font-size:13px}
+.crow .chev{opacity:.45;font-size:18px;line-height:1}
+.crow .mk-l,.crow .mk-d{width:22px;height:22px;object-fit:contain;flex:0 0 auto}
+
+/* Light theme keeps the navy hero, so text sitting on it must stay light. */
+html[data-theme="light"] .lg-hero,html[data-theme="light"] .lg-hero h1{color:#F4F7FB}
+html[data-theme="light"] .lg-hero .meta,html[data-theme="light"] .lg-hero .meta a{color:#BFD3F2}
+
+/* ---------- qualification places ----------
+   A bar on the row only where the public feed states what that place leads to.
+   Where it states nothing, no bar: an unstated place is not worth a guess. */
+.q-cl{--q:#1F6B4A}.q-el{--q:#3B6FB6}.q-conf{--q:#6A5AA8}.q-ko{--q:#2E8B62}
+.q-up{--q:#1F6B4A}.q-po{--q:#A86A00}.q-relpo{--q:#B45A2A}.q-rel{--q:#9B2C2C}
+/* The strip is a pseudo-element, not an inset box-shadow: a box-shadow stops at the
+   cell's padding box, so the 1px row border cut the column into one dash per row.
+   bottom:-1px carries it across that border, so consecutive rows of the same class
+   join into one run. inset-inline-start mirrors it for Arabic on its own. */
+.lt tr.qz>td.pos{position:relative}
+.lt tr.qz>td.pos::before{content:"";position:absolute;top:0;bottom:-1px;inset-inline-start:0;width:3px;background:var(--q)}
+.qleg{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 2px 0;font-size:11.5px;letter-spacing:.02em;color:var(--mute)}
+.qleg span{display:inline-flex;align-items:center;gap:6px}
+.qleg i{width:3px;height:12px;border-radius:1px;background:var(--q);display:block}
+
+/* team page: country under the club name */
+.hero .hcol{display:flex;flex-direction:column;gap:3px;min-width:0}
+.hero .hcty{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.66}

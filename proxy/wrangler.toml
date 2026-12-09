@@ -1,0 +1,7 @@
+name = "aquila-fpl-proxy"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+# CORS is locked to the Aquila site only (the worker also defaults to this in code).
+[vars]
+ALLOWED_ORIGIN = "https://aquilastats.github.io"

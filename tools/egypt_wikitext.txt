@@ -1,0 +1,808 @@
+{{Use dmy dates|date=December 2026}}
+{{Infobox football league season
+| image = Egyptian Premier League logo 2026.svg
+| competition = [[Egyptian Premier League]]
+| season = 2026–27
+| dates = 21 August 2026 –
+| winners =
+| relegated =
+| continentalcup1 = [[CAF Champions League]]
+| continentalcup1 qualifiers =
+| continentalcup2 = [[CAF Confederation Cup]]
+| continentalcup2 qualifiers =
+| matches = 90
+| total goals = 202
+| league topscorer = [[Mahmoud Mamdouh]] (8 goals)
+| best goal keeper =
+
+| biggest home win = [[Pyramids FC|Pyramids]] 4–1 [[Ceramica Cleopatra FC|Ceramica Cleopatra]]
+| biggest away win = [[Ghazl El Mahalla SC|Ghazl El Mahalla]] 0–3 [[Pyramids FC|Pyramids]]<br>[[Montakhab El Suez Petrojet SC|Montakhab El Suez Petrojet]] 0–3 [[Zamalek SC|Zamalek]]<br>[[Tala'ea El Gaish SC|Tala'ea El Gaish]] 1–4 [[Pyramids FC|Pyramids]]
+| highest scoring = [[Al Ahly SC|Al Ahly]] 3–3 [[El Qanah FC|El Qanah]]
+| highest attendance =
+| lowest attendance =
+
+| prevseason = [[2025–26 Egyptian Premier League|2025–26]]
+| nextseason = [[2027–28 Egyptian Premier League|2027–28]]
+| updated = 25 November 2026
+}}
+The '''2026–27 Egyptian Premier League''' season is the 68th edition of the [[Egyptian Premier League]], the top professional league for [[association football]] clubs in the [[Egyptian football league system]], since its establishment in 1948.
+
+==Format==
+The league consists of 20 teams in a single group and is played in two phases. In the first phase, teams face each other once in a single-leg tie, after which the league splits into two groups. Phase two features a championship group for the teams finishing first to sixth and a relegation group for teams placed seventh to twentieth. The first-place team in the championship group is crowned league champion and qualifies for the [[CAF Champions League]] alongside the runner-up, while the third-place team qualifies for the [[CAF Confederation Cup]]. Four of the teams in the relegation group get relegated to the [[Egyptian Second Division A]] at the end of the season.
+
+==Teams==
+{{Location map+|Egypt|width=450|float=right|caption=Locations of the 2026–27 Egyptian Premier League teams|places=
+{{location map~|Egypt|lat=30.050001|long=31.233333|label_size=80|label=[[Greater Cairo]]|mark=Blue pog.svg|position=bottom}}
+{{Location map~|Egypt|lat=30.967664|long=31.168495|label=[[Ghazl El Mahalla SC|Ghazl]]|position=bottom}}
+{{Location map~|Egypt|lat=27.360154|long=33.659431|label=[[El Gouna FC|El Gouna]]|position=right}}
+{{Location map~|Egypt|lat=31.208673|long=29.917367|label=[[Al Ittihad Alexandria Club|Al Ittihad]]|position=left}}
+{{Location map~|Egypt|lat=31.242483|long=32.290401|label=[[Al Masry SC|Al Masry]]|position=top}}
+{{Location map~|Egypt|lat=29.969031|long=32.513113|label=[[Montakhab El Suez Petrojet SC|Montakhab El Suez Petrojet]]|position=bottom}}
+{{location map~|Egypt|lat=31.215483|long=29.951406|label=[[Smouha SC|Smouha]]|position=top}}
+{{location map~|Egypt|lat=30.6|long=32.3|label=[[El Qanah FC|El Qanah]]|position=top}}
+{{location map~|Egypt|lat=27.189167|long=31.176389|label=[[Asyut Petroleum SC|Asyut Petroleum]]|position=top}}
+{{location map~|Egypt|lat=31.208673|long=29.917367|label=[[Abou Qir Fertilizers SC|Abou Qir Fertilizers]]|position=left}}
+
+<!--DISPLAY OF GREATER CAIRO TEAMS IN BOTTOM LEFT CORNER-->
+{{Location map~|Egypt|mark=TransparentPlaceholder.png|marksize=1|lat=26.5|long=25|label=<div style="font-size:80%;">{{nowrap|'''Greater Cairo teams'''}}<br />
+[[Al Ahly SC|Al Ahly]]<br />
+[[Ceramica Cleopatra FC|Ceramica Cleopatra]]<br />
+[[El Sharkia Enppi SC|El Sharkia Enppi]]<br />
+[[Modern Sport FC|Modern Sport]]<br />
+{{nowrap|[[Al Mokawloon Al Arab SC|Al Mokawloon Al Arab]]}}<br />
+{{nowrap|[[National Bank of Egypt SC|National Bank of Egypt]]}}<br />
+[[Pyramids FC|Pyramids]]<br />
+[[Tala'ea El Gaish SC|Tala'ea El Gaish]]<br />
+[[Wadi Degla SC|Wadi Degla]]<br />
+[[Zamalek SC|Zamalek]]<br />
+[[ZED FC|ZED]]
+</div>|position=right}}
+}}
+
+A total of three teams were promoted to the league from the [[2025–26 Egyptian Second Division A]]. The first team was champions [[El Qanah FC|El Qanah]], who were back in the Egyptian Premier League for the first time since the [[2013–14 Egyptian Premier League|2014 Season]]. They were joined by [[Asyut Petroleum SC|Asyut Petroleum]], who returned to the league after a seventeen-year absence by clinching the second promotion spot. [[Abou Qir Fertilizers SC|Abou Qir]] were the last team to earn promotion, who got promoted to the league for the first time in their history, after coming third.
+
+===Stadiums and locations===
+{| class="wikitable sortable" style=text-align:left
+|-
+! Team
+! Location
+! Stadium{{refn|group=note|name=stadiums|Main stadiums for the 2024–25 season are listed only.<ref>{{cite web |url=https://www.filgoal.com/articles/492298/ |title=ملاعب الدوري - 45 مباراة في استاد القاهرة! |trans-title=EPL venues - 45 matches to be played at Cairo Stadium! |language=Arabic |website=[[FilGoal]] |date=19 October 2024 |access-date=20 October 2024}}</ref> Clubs are allowed to play selected matches at alternative venues; whether due to unavailability, security concerns, or other reasons. For example, Al Ittihad, a team from [[Alexandria]], may play some home games at [[Borg El Arab Stadium]], instead of their regular home stadium, [[Alexandria Stadium]].}}
+! Capacity
+|-
+|{{sort|Abou|[[Abou Qir Fertilizers SC|Abou Qir]]}}
+|[[Abu Qir]]
+|[[Alexandria Stadium]]
+|19,676
+|-
+|{{sort|Ahly|[[Al Ahly SC|Al Ahly]]}}
+|[[Gezira (Cairo)|Gezira]]
+|[[Cairo International Stadium]]
+|75,000
+|-
+|{{sort|Al Mokawloon|[[Al Mokawloon Al Arab SC|Al Mokawloon Al Arab]]}}
+|Abageyah
+|[[Osman Ahmed Osman Stadium]]
+|35,000
+|-
+|{{sort|Asyut Petroleum|[[Asyut Petroleum SC|Asyut Petroleum]]}}
+|[[Asyut]]
+|[[Asiut University Stadium]]
+|16,000
+|-
+|[[Ceramica Cleopatra FC|Ceramica Cleopatra]]
+|[[6 October (city)|6th of October]]
+|[[Osman Ahmed Osman Stadium]]
+|35,000
+|-
+|[[El Sharkia Enppi SC|El Sharkia Enppi]]
+|[[Sharqia Governorate|Sharkia]]
+|[[Petrosport Stadium]]
+|16,000
+|-
+|[[El Qanah FC|El Qanah]]
+|{{sort|Ismailia|[[Ismailia]]}}
+|[[Suez Canal Stadium]]
+|22,000
+|-
+|[[Ghazl El Mahalla SC|Ghazl El Mahalla]]
+|{{sort|Mahalla|[[El Mahalla El Kubra]]}}
+|[[Ghazl El Mahalla Stadium]]
+|14,564
+|-
+|{{sort|Gouna|[[El Gouna FC|El Gouna]]}}
+|{{sort|Gouna|[[El Gouna]]}}
+|[[Khaled Bichara Stadium]]
+|12,000
+|-
+|{{sort|Ittihad|[[Al Ittihad Alexandria Club|Al Ittihad]]}}
+|[[Alexandria]]
+|[[Alexandria Stadium]]
+|19,676
+|-
+|{{sort|Masry|[[Al Masry SC|Al Masry]]}}
+|[[Port Said]] {{small|(Al Dawahy)}}
+|[[Suez Stadium]]
+|27,000
+|-
+|[[Modern Sport FC|Modern Sport]]
+|[[Mokattam]]
+|[[Cairo International Stadium]]
+|75,000
+|-
+|[[National Bank of Egypt SC|National Bank of Egypt]]
+|[[Agouza]]
+|[[Cairo International Stadium]]
+|75,000
+|-
+|[[Montakhab El Suez Petrojet SC|Montakhab El Suez Petrojet]]
+|[[Suez]] {{small|(Faisal)}}
+|[[Cairo Military Academy Stadium]]
+|28,500
+|-
+|[[Pyramids FC|Pyramids]]
+|[[New Cairo]]
+|[[30 June Stadium]]
+|30,000
+|-
+|[[Smouha SC|Smouha]]
+|[[Alexandria]]
+|[[Borg El Arab Stadium]]
+|86,000
+|-
+|[[Tala'ea El Gaish SC|Tala'ea El Gaish]]
+|{{sort|Waili|Al Waili}}
+|[[Gehaz El Reyada Stadium]]
+|20,000
+|-
+|{{sort|Wadi Degla|[[Wadi Degla SC]]}}
+|Zahraa El Maadi
+|[[Petrosport Stadium]]
+|16,000
+|-
+|[[Zamalek SC|Zamalek]]
+|[[Mit Okba]]
+|[[Cairo International Stadium]]
+|75,000
+|-
+|[[ZED FC|ZED]]
+|[[Sheikh Zayed City]]
+|[[Cairo International Stadium]]
+|75,000
+|}
+
+===Managerial changes===
+{{Unreferenced section|date=September 2024}}
+{| class="wikitable sortable"
+|-
+!Team
+!Outgoing manager
+!Manner of<br />departure
+!Date of vacancy
+!Position in table
+!Incoming manager
+!Date of<br />appointment
+|}
+
+==Regular season==
+<onlyinclude>{{#invoke:Sports table|main|style=WDL
+|section=Regular season
+|source=[https://www.soccerway.com/egypt/premier-league/ Soccerway] (regular season)
+|update=26 November 2026
+|team_order = PYR, ZAM, AHL, CER, ITH, MOK, MOD, NBE, MAS, SMO, ZED, SEI, GMH, MSP, TGS, WAD, QAN, ASY, ABO, GOU
+
+|result1=CPO |result2=CPO |result3=CPO |result4=CPO |result5=CPO |result6=CPO
+|result7=RPO |result8=RPO |result9=RPO |result10=RPO |result11=RPO |result12=RPO |result13=RPO |result14=RPO |result15=RPO |result16=RPO |result17=RPO |result18=RPO |result19=RPO |result20=RPO
+
+|win_ABO=1 |draw_ABO=2 |loss_ABO=6 |gf_ABO=3  |ga_ABO=12
+|win_AHL=6 |draw_AHL=2 |loss_AHL=1 |gf_AHL=15 |ga_AHL=8
+|win_ASY=1 |draw_ASY=3 |loss_ASY=5 |gf_ASY=4  |ga_ASY=10
+|win_CER=6 |draw_CER=0 |loss_CER=3 |gf_CER=15 |ga_CER=9
+|win_SEI=3 |draw_SEI=1 |loss_SEI=5 |gf_SEI=12 |ga_SEI=16
+|win_GMH=3 |draw_GMH=1 |loss_GMH=5 |gf_GMH=6  |ga_GMH=11
+|win_GOU=0 |draw_GOU=3 |loss_GOU=6 |gf_GOU=6  |ga_GOU=13
+|win_ITH=4 |draw_ITH=3 |loss_ITH=2 |gf_ITH=10 |ga_ITH=7
+|win_MAS=3 |draw_MAS=3 |loss_MAS=3 |gf_MAS=10 |ga_MAS=10
+|win_MOD=4 |draw_MOD=2 |loss_MOD=3 |gf_MOD=12 |ga_MOD=10
+|win_MOK=4 |draw_MOK=2 |loss_MOK=3 |gf_MOK=13 |ga_MOK=9
+|win_NBE=3 |draw_NBE=3 |loss_NBE=3 |gf_NBE=10 |ga_NBE=10
+|win_MSP=2 |draw_MSP=3 |loss_MSP=4 |gf_MSP=11 |ga_MSP=15
+|win_PYR=9 |draw_PYR=0 |loss_PYR=0 |gf_PYR=21 |ga_PYR=4
+|win_QAN=1 |draw_QAN=5 |loss_QAN=3 |gf_QAN=11 |ga_QAN=14
+|win_SMO=3 |draw_SMO=3 |loss_SMO=3 |gf_SMO=6  |ga_SMO=6
+|win_TGS=2 |draw_TGS=3 |loss_TGS=4 |gf_TGS=6  |ga_TGS=12
+|win_WAD=1 |draw_WAD=5 |loss_WAD=3 |gf_WAD=9  |ga_WAD=11
+|win_ZAM=7 |draw_ZAM=1 |loss_ZAM=1 |gf_ZAM=13 |ga_ZAM=5
+|win_ZED=3 |draw_ZED=3 |loss_ZED=3 |gf_ZED=9  |ga_ZED=10
+
+|name_ABO=[[Abou Qir Fertilizers SC|Abou Qir]]
+|name_AHL=[[Al Ahly SC|Al Ahly]]
+|name_ASY=[[Asyut Petroleum SC|Asyut Petroleum]]
+|name_CER=[[Ceramica Cleopatra FC|Ceramica Cleopatra]]
+|name_SEI=[[El Sharkia Enppi SC|El Sharkia Enppi]]
+|name_GMH=[[Ghazl El Mahalla SC|Ghazl El Mahalla]]
+|name_GOU=[[El Gouna FC|El Gouna]]
+|name_ITH=[[Al Ittihad Alexandria Club|Al Ittihad]]
+|name_MAS=[[Al Masry SC|Al Masry]]
+|name_MOD=[[Modern Sport FC|Modern Sport]]
+|name_MOK=[[Al Mokawloon Al Arab SC|Al Mokawloon Al Arab]]
+|name_NBE=[[National Bank of Egypt SC|National Bank of Egypt]]
+|name_MSP=[[Montakhab El Suez Petrojet SC|Montakhab El Suez Petrojet]]
+|name_PYR=[[Pyramids FC|Pyramids]]
+|name_QAN=[[El Qanah FC|El Qanah]]
+|name_SMO=[[Smouha SC|Smouha]]
+|name_TGS=[[Tala'ea El Gaish SC|Tala'ea El Gaish]]
+|name_WAD=[[Wadi Degla SC|Wadi Degla]]
+|name_ZAM=[[Zamalek SC|Zamalek]]
+|name_ZED=[[ZED FC|ZED]]
+
+|show_limit=5
+|class_rules=1) Points; 2) Goal difference; 3) Goals scored.
+
+|res_col_header={{nowrap|Qualification or relegation}}
+|col_CPO=green1 |text_CPO=Qualification for the [[2026–27 Egyptian Premier League#Championship play-offs|championship play-offs]]
+|col_RPO=red1 |text_RPO=Qualification for the [[2026–27 Egyptian Premier League#Relegation play-offs|relegation play-offs]]
+}}</onlyinclude>
+
+==Regular season results==
+{{#invoke:sports results|main
+| source = [https://int.soccerway.com/national/egypt/premier-league/2025-2026/regular-season/8c15dc6b-d6ab-4d33-b288aaf27fafba/tables/ Soccerway]{{dead link|date=November 2026|bot=medic}}{{cbignore|bot=medic}}
+| update = 17 September 2026
+| a_note = yes
+| matches_style = FBR
+| solid_cell = grey
+
+|team1=ABO |team2=AHL |team3=ASY |team4=CER |team5=SEI |team6=GMH |team7=GOU |team8=ITH |team9=MAS |team10=MOD |team11=MOK |team12=NBE |team13=MSP |team14=PYR |team15=QAN |team16=SMO |team17=TGS |team18=WDG |team19=ZAM |team20=ZED
+
+|name_ABO=[[Abou Qir Fertilizers SC|Abou Qir]]
+|name_AHL=[[Al Ahly SC|Al Ahly]]
+|name_ASY=[[Asyut Petroleum SC|Asyut Petroleum]]
+|name_CER=[[Ceramica Cleopatra FC|Ceramica Cleopatra]]
+|name_SEI=[[El Sharkia Enppi SC|El Sharkia Enppi]]
+|name_GMH=[[Ghazl El Mahalla SC|Ghazl El Mahalla]]
+|name_GOU=[[El Gouna FC|El Gouna]]
+|name_ITH=[[Al Ittihad Alexandria Club|Al Ittihad]]
+|name_MAS=[[Al Masry SC|Al Masry]]
+|name_MOD=[[Modern Sport FC|Modern Sport]]
+|name_MOK=[[Al Mokawloon Al Arab SC|Al Mokawloon Al Arab]]
+|name_NBE=[[National Bank of Egypt SC|National Bank of Egypt]]
+|name_MSP=[[Montakhab El Suez Petrojet SC|Montakhab El Suez Petrojet]]
+|name_PYR=[[Pyramids FC|Pyramids]]
+|name_QAN=[[El Qanah FC|El Qanah]]
+|name_SMO=[[Smouha SC|Smouha]]
+|name_TGS=[[Tala'ea El Gaish SC|Tala'ea El Gaish]]
+|name_WDG=[[Wadi Degla SC|Wadi Degla]]
+|name_ZAM=[[Zamalek SC|Zamalek]]
+|name_ZED=[[ZED FC|ZED]]
+
+<!-- Matches -->
+|match_ABO_AHL=
+|match_ABO_ASY=
+|match_ABO_CER=
+|match_ABO_SEI=
+|match_ABO_GMH=
+|match_ABO_GOU=
+|match_ABO_ITH=0-2
+|match_ABO_MAS=
+|match_ABO_MOD=
+|match_ABO_MOK=
+|match_ABO_NBE=1-0
+|match_ABO_MSP=
+|match_ABO_PYR=null
+|match_ABO_QAN=
+|match_ABO_SMO=
+|match_ABO_TGS=
+|match_ABO_WDG=
+|match_ABO_ZAM=
+|match_ABO_ZED=
+
+|match_AHL_CER=
+|match_AHL_SEI=3-2
+|match_AHL_GMH=
+|match_AHL_GOU=
+|match_AHL_QAN=
+|match_AHL_ITH=
+|match_AHL_ABO=2-0
+|match_AHL_MAS=
+|match_AHL_MOD=
+|match_AHL_MOK=
+|match_AHL_NBE=
+|match_AHL_MSP=
+|match_AHL_ASY=
+|match_AHL_PYR=
+|match_AHL_SMO=1-0
+|match_AHL_TGS=
+|match_AHL_WDG=
+|match_AHL_ZAM=[[Cairo derby|a]]
+|match_AHL_ZED=null
+
+|match_ASY_AHL=
+|match_ASY_CER=
+|match_ASY_SEI=
+|match_ASY_GMH=
+|match_ASY_GOU=
+|match_ASY_QAN=
+|match_ASY_ITH=null
+|match_ASY_ABO=
+|match_ASY_MAS=
+|match_ASY_MOD=0-2
+|match_ASY_MOK=
+|match_ASY_NBE=0-1
+|match_ASY_MSP=1-1
+|match_ASY_PYR=
+|match_ASY_SMO=null
+|match_ASY_TGS=
+|match_ASY_WDG=
+|match_ASY_ZAM=
+|match_ASY_ZED=
+
+|match_CER_AHL=
+|match_CER_SEI=
+|match_CER_GMH=
+|match_CER_GOU=
+|match_CER_QAN=1-2
+|match_CER_ITH=null
+|match_CER_ABO=
+|match_CER_MAS=
+|match_CER_MOD=2-0
+|match_CER_MOK=
+|match_CER_NBE=2-0
+|match_CER_MSP=
+|match_CER_ASY=
+|match_CER_PYR=
+|match_CER_SMO=
+|match_CER_TGS=
+|match_CER_WDG=
+|match_CER_ZAM=
+|match_CER_ZED=
+
+|match_SEI_AHL=null
+|match_SEI_CER=
+|match_SEI_GMH=null
+|match_SEI_GOU=
+|match_SEI_QAN=
+|match_SEI_ITH=
+|match_SEI_ABO=
+|match_SEI_MAS=
+|match_SEI_MOD=
+|match_SEI_MOK=
+|match_SEI_NBE=
+|match_SEI_MSP=
+|match_SEI_ASY=
+|match_SEI_PYR=1-2
+|match_SEI_SMO=
+|match_SEI_TGS=
+|match_SEI_WDG=1-3
+|match_SEI_ZAM=
+|match_SEI_ZED=2-1
+
+|match_GMH_AHL=
+|match_GMH_CER=
+|match_GMH_SEI=0-0
+|match_GMH_GOU=
+|match_GMH_QAN=
+|match_GMH_ITH=
+|match_GMH_ABO=
+|match_GMH_MAS=
+|match_GMH_MOD=null
+|match_GMH_MOK=
+|match_GMH_NBE=null
+|match_GMH_MSP=
+|match_GMH_ASY=
+|match_GMH_PYR=0-3
+|match_GMH_SMO=
+|match_GMH_TGS=
+|match_GMH_WDG=
+|match_GMH_ZAM=0-1
+|match_GMH_ZED=
+
+|match_GOU_AHL=
+|match_GOU_CER=
+|match_GOU_SEI=
+|match_GOU_GMH=
+|match_GOU_QAN=null
+|match_GOU_ITH=
+|match_GOU_ABO=
+|match_GOU_MAS=
+|match_GOU_MOD=1-1
+|match_GOU_MOK=0-1
+|match_GOU_NBE=
+|match_GOU_MSP=1-2
+|match_GOU_ASY=
+|match_GOU_PYR=
+|match_GOU_SMO=
+|match_GOU_TGS=
+|match_GOU_WDG=
+|match_GOU_ZAM=
+|match_GOU_ZED=
+
+|match_ITH_AHL=
+|match_ITH_CER=1-3
+|match_ITH_SEI=
+|match_ITH_GMH=
+|match_ITH_GOU=
+|match_ITH_QAN=
+|match_ITH_ABO=null
+|match_ITH_MAS=
+|match_ITH_MOD=0-2
+|match_ITH_MOK=
+|match_ITH_NBE=
+|match_ITH_MSP=
+|match_ITH_ASY=1-0
+|match_ITH_PYR=
+|match_ITH_SMO=
+|match_ITH_TGS=
+|match_ITH_WDG=
+|match_ITH_ZAM=null
+|match_ITH_ZED=
+
+|match_MAS_AHL=
+|match_MAS_CER=
+|match_MAS_SEI=
+|match_MAS_GMH=
+|match_MAS_GOU=
+|match_MAS_QAN=
+|match_MAS_ITH=0-2
+|match_MAS_ABO=
+|match_MAS_MOD=
+|match_MAS_MOK=null
+|match_MAS_NBE=
+|match_MAS_MSP=null
+|match_MAS_ASY=
+|match_MAS_PYR=0-1
+|match_MAS_SMO=1-0
+|match_MAS_TGS=
+|match_MAS_WDG=
+|match_MAS_ZAM=
+|match_MAS_ZED=
+
+|match_MOD_AHL=
+|match_MOD_CER=null
+|match_MOD_SEI=
+|match_MOD_GMH=2-0
+|match_MOD_GOU=null
+|match_MOD_QAN=
+|match_MOD_ITH=
+|match_MOD_ABO=
+|match_MOD_MAS=
+|match_MOD_MOK=
+|match_MOD_NBE=
+|match_MOD_MSP=
+|match_MOD_ASY=
+|match_MOD_PYR=
+|match_MOD_SMO=
+|match_MOD_TGS=
+|match_MOD_WDG=2-1
+|match_MOD_ZAM=
+|match_MOD_ZED=
+
+|match_MOK_AHL=1-1
+|match_MOK_CER=
+|match_MOK_SEI=
+|match_MOK_GMH=
+|match_MOK_GOU=null
+|match_MOK_QAN=
+|match_MOK_ITH=
+|match_MOK_ABO=
+|match_MOK_MAS=2-3
+|match_MOK_MOD=
+|match_MOK_NBE=
+|match_MOK_MSP=
+|match_MOK_ASY=
+|match_MOK_PYR=
+|match_MOK_SMO=
+|match_MOK_TGS=null
+|match_MOK_WDG=
+|match_MOK_ZAM=
+|match_MOK_ZED=
+
+|match_NBE_AHL=
+|match_NBE_CER=
+|match_NBE_SEI=
+|match_NBE_GMH=3-1
+|match_NBE_GOU=
+|match_NBE_QAN=
+|match_NBE_ITH=
+|match_NBE_ABO=null
+|match_NBE_MAS=
+|match_NBE_MOD=
+|match_NBE_MOK=
+|match_NBE_MSP=
+|match_NBE_ASY=null
+|match_NBE_PYR=
+|match_NBE_SMO=
+|match_NBE_TGS=
+|match_NBE_WDG=
+|match_NBE_ZAM=0-3
+|match_NBE_ZED=
+
+|match_MSP_AHL=
+|match_MSP_CER=
+|match_MSP_SEI=
+|match_MSP_GMH=
+|match_MSP_GOU=
+|match_MSP_QAN=
+|match_MSP_ITH=
+|match_MSP_ABO=
+|match_MSP_MAS=2-1
+|match_MSP_MOD=
+|match_MSP_MOK=
+|match_MSP_NBE=
+|match_MSP_ASY=null
+|match_MSP_PYR=
+|match_MSP_SMO=
+|match_MSP_TGS=2-3
+|match_MSP_WDG=
+|match_MSP_ZAM=null
+|match_MSP_ZED=
+
+|match_PYR_AHL=
+|match_PYR_CER=
+|match_PYR_SEI=
+|match_PYR_GMH=null
+|match_PYR_GOU=1-0
+|match_PYR_QAN=
+|match_PYR_ITH=
+|match_PYR_ABO=2-0
+|match_PYR_MAS=null
+|match_PYR_MOD=
+|match_PYR_MOK=
+|match_PYR_NBE=
+|match_PYR_MSP=
+|match_PYR_ASY=
+|match_PYR_SMO=
+|match_PYR_TGS=
+|match_PYR_WDG=
+|match_PYR_ZAM=
+|match_PYR_ZED=
+
+|match_QAN_AHL=
+|match_QAN_CER=null
+|match_QAN_SEI=
+|match_QAN_GMH=
+|match_QAN_GOU=1-1
+|match_QAN_ITH=
+|match_QAN_ABO=
+|match_QAN_MAS=
+|match_QAN_MOD=
+|match_QAN_MOK=
+|match_QAN_NBE=
+|match_QAN_MSP=
+|match_QAN_ASY=
+|match_QAN_PYR=
+|match_QAN_SMO=
+|match_QAN_TGS=1-1
+|match_QAN_WDG=null
+|match_QAN_ZAM=
+|match_QAN_ZED=
+
+|match_SMO_AHL=null
+|match_SMO_CER=0-2
+|match_SMO_SEI=
+|match_SMO_GMH=
+|match_SMO_GOU=
+|match_SMO_QAN=
+|match_SMO_ITH=
+|match_SMO_ABO=
+|match_SMO_MAS=null
+|match_SMO_MOD=
+|match_SMO_MOK=
+|match_SMO_NBE=
+|match_SMO_MSP=
+|match_SMO_ASY=0-0
+|match_SMO_PYR=
+|match_SMO_TGS=
+|match_SMO_WDG=
+|match_SMO_ZAM=
+|match_SMO_ZED=
+
+|match_TGS_AHL=
+|match_TGS_CER=
+|match_TGS_SEI=
+|match_TGS_GMH=
+|match_TGS_GOU=
+|match_TGS_QAN=null
+|match_TGS_ITH=
+|match_TGS_ABO=
+|match_TGS_MAS=
+|match_TGS_MOD=
+|match_TGS_MOK=1-0
+|match_TGS_NBE=
+|match_TGS_MSP=null
+|match_TGS_ASY=
+|match_TGS_PYR=
+|match_TGS_SMO=0-1
+|match_TGS_WDG=
+|match_TGS_ZAM=
+|match_TGS_ZED=0-1
+
+|match_WDG_AHL=
+|match_WDG_CER=
+|match_WDG_SEI=null
+|match_WDG_GMH=
+|match_WDG_GOU=
+|match_WDG_QAN=0-0
+|match_WDG_ITH=
+|match_WDG_ABO=
+|match_WDG_MAS=
+|match_WDG_MOD=
+|match_WDG_MOK=0-2
+|match_WDG_NBE=
+|match_WDG_MSP=
+|match_WDG_ASY=
+|match_WDG_PYR=
+|match_WDG_SMO=
+|match_WDG_TGS=
+|match_WDG_ZAM=
+|match_WDG_ZED=0-0
+
+|match_ZAM_AHL=[[Cairo derby|a]]
+|match_ZAM_CER=
+|match_ZAM_SEI=
+|match_ZAM_GMH=
+|match_ZAM_GOU=
+|match_ZAM_QAN=
+|match_ZAM_ITH=0-0
+|match_ZAM_ABO=2-0
+|match_ZAM_MAS=
+|match_ZAM_MOD=
+|match_ZAM_MOK=
+|match_ZAM_NBE=
+|match_ZAM_MSP=2-1
+|match_ZAM_ASY=
+|match_ZAM_PYR=
+|match_ZAM_SMO=
+|match_ZAM_TGS=
+|match_ZAM_WDG=
+|match_ZAM_ZED=
+
+|match_ZED_AHL=0-2
+|match_ZED_CER=
+|match_ZED_SEI=
+|match_ZED_GMH=
+|match_ZED_GOU=
+|match_ZED_QAN=2-1
+|match_ZED_ITH=
+|match_ZED_ABO=
+|match_ZED_MAS=
+|match_ZED_MOD=
+|match_ZED_MOK=
+|match_ZED_NBE=null
+|match_ZED_MSP=
+|match_ZED_ASY=
+|match_ZED_PYR=
+|match_ZED_SMO=
+|match_ZED_TGS=null
+|match_ZED_WDG=null
+|match_ZED_ZAM=
+}}
+
+==Number of teams by governorate==
+{| class="wikitable" style="text-align:center"
+|-
+! Number of teams
+! [[Governorates of Egypt|Governorate]]
+! Team(s)
+|-
+|6
+|align=left|{{flagicon image|Flag of Cairo.png}} [[Cairo Governorate|Cairo]]
+|[[Al Ahly SC|Al Ahly]], [[Al Mokawloon Al Arab SC|Al Mokawloon Al Arab]], [[Modern Sport FC|Modern Sport]], [[Pyramids FC|Pyramids]], [[Tala'ea El Gaish SC|Tala'ea El Gaish]] and [[Wadi Degla SC|Wadi Degla]]
+|-
+|4
+|align=left|{{flagicon image|Flag of Giza Governorate.png}} [[Giza Governorate|Giza]]
+|[[Ceramica Cleopatra FC|Ceramica Cleopatra]], [[National Bank of Egypt SC|National Bank of Egypt]], [[Zamalek SC|Zamalek]] and [[ZED FC|ZED]]
+|-
+|3
+|align=left|{{flagicon image|Flag of Alexandria.svg}} [[Alexandria Governorate|Alexandria]]
+|[[Abou Qir Fertilizers SC|Abou Qir]], [[Al Ittihad Alexandria Club|Al Ittihad]], and [[Smouha SC|Smouha]]
+|-
+|rowspan=7|1
+|align=left|{{flagicon image|Governadorat d'Ismailiya.png}} [[Ismailia Governorate|Ismailia]]
+|[[El Qanah FC|El Qanah]]
+|-
+|align=left|{{flagicon image|Flag of Gharbia Governorate.png}} [[Gharbia Governorate|Gharbia]]
+|[[Ghazl El Mahalla SC|Ghazl El Mahalla]]
+|-
+|align=left|{{flagicon image|Flag of Port Said Governorate.PNG}} [[Port Said Governorate|Port Said]]
+|[[Al Masry SC|Al Masry]]
+|-
+|align=left|{{flagicon image|Red sea governorate flag.png}} [[Red Sea Governorate|Red Sea]]
+|[[El Gouna FC|El Gouna]]
+|-
+|align=left|{{flagicon image|Flag of Suez Governorate.svg}} [[Suez Governorate|Suez]]
+|[[Montakhab El Suez Petrojet SC|Montakhab El Suez Petrojet]]
+|-
+|align=left|{{flagicon image|Flag of Asyut Governorate.png}} [[Asyut Governorate|Asyut]]
+|[[Asyut Petroleum SC|Asyut Petroleum]]
+|-
+|align=left|{{flagicon image|Flag Of Sharkia Governorate.svg}} [[Sharqia Governorate|Sharqia]]
+|[[El Sharkia Enppi SC|El Sharkia Enppi]]
+|}
+
+==Statistics==
+===Top scorers===
+{| class="wikitable" style="text-align:center"
+|-
+!Rank
+!Player
+!Club
+!Goals
+|-
+|1
+|align=left|{{flagicon|EGY}} [[Mahmoud Mamdouh]]
+|align=left|[[Modern Sport FC|Modern Sport]]
+|8
+|-
+|2
+|align=left|{{flagicon|EGY}} [[Salah Mohsen]]
+|align=left|[[Al Masry SC|Al Masry]]
+|6
+|-
+|rowspan=3|3
+|align=left|{{flagicon|EGY}} [[Hossam Hassan (footballer, born 1993)|Hossam Hassan]]
+|align=left|[[Al Ittihad Alexandria Club|Al Ittihad Alexandria]]
+|rowspan=3|4
+|-
+|align=left|{{flagicon|MTN}} [[Idrissa Thiam]]
+|align=left|[[Al Mokawloon Al Arab SC|Al Mokawloon Al Arab]]
+|-
+|align=left|{{flagicon|GHA}} [[Mawuli Wayo]]
+|align=left|[[El Qanah FC|El Qanah]]
+|-
+|rowspan=5|6
+|align=left|{{flagicon|EGY}} [[Zizo]]
+|align=left|[[Al Ahly SC|Al Ahly]]
+|rowspan=5|3
+|-
+|align=left|{{flagicon|EGY}} [[Mohamed Reda (footballer)|Mohamed Reda]]
+|align=left|[[Ceramica Cleopatra FC|Ceramica Cleopatra]]
+|-
+|align=left|{{flagicon|EGY}} [[Mostafa El Badry]]
+|align=left|[[Montakhab El Suez Petrojet SC|Petrojet]]
+|-
+|align=left|{{flagicon|EGY}} [[Ahmed Sherif]]
+|align=left|[[Zamalek SC|Zamalek]]
+|-
+|align=left|{{flagicon|EGY}} [[Mostafa Ziko]]
+|align=left|[[Pyramids FC|Pyramids]]
+|}
+
+===Discipline===
+====Player====
+* Most yellow cards: '''2'''
+**Various
+
+* Most red cards: '''1'''
+**Various
+
+====Club====
+* Most yellow cards: '''10'''
+**Wadi Degla
+
+* Fewest yellow cards: '''3'''
+**Montakhab El Suez Petrojet and ZED
+
+* Most red cards: '''2'''
+**Tala'ea El Gaish
+
+* Fewest red cards: '''0'''
+**Various
+
+==Notes==
+<references group="note" />
+
+==See also==
+*[[2026–27 Egyptian Second Division A]]
+*[[2026–27 Egyptian Second Division B]]
+*[[2026–27 Egypt Cup]]
+
+==References==
+{{reflist}}
+
+{{Egyptian Premier League}}
+{{2026–27 in Egyptian football}}
+{{2026–27 in African football (CAF)}}
+
+{{DEFAULTSORT:Egyptian Premier League, 2026-27}}
+[[Category:Egyptian Premier League seasons|2]]
+[[Category:2026–27 in African association football leagues|Egypt]]
+[[Category:Current association football seasons|Egypt]]

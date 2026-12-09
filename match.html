@@ -1,0 +1,179 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquila Stats · Match</title><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"></head><body>
+<main id="m"></main>
+<script src="data/data.js"></script><script src="data/images.js"></script><script src="js/teamcolors.js"></script><script src="js/teamcolors2.js"></script><script src="js/store.js"></script><script src="js/ar.js"></script><script src="js/i18n.js"></script><script src="js/config.js"></script><script src="data/excluded.js"></script><script src="data/ar_clubs.js"></script><script src="js/common.js"></script><script src="js/live.js"></script>
+<script>
+AQ.layout("");
+const D=AQ.D,T=AQ.t,E=AQ.esc,m=document.getElementById("m");
+const f=AQ.fixture(AQ.qs("id"));
+let tab=AQ.qs("tab")||"summary";
+const TABS=[["summary","Summary"],["lineups","Lineups"],["table","Table"],["stats","Stats"],["h2h","Head-to-Head"]];
+const nm=id=>{const p=AQ.P(id);return p?`<a class="pl-link" href="player.html?id=${p.id}">${E(p.n)}</a>`:"?"};
+const NA=t=>`<p class="na">${T(t)}</p>`;
+const tint0=id=>(window.AQ_TC||{})[id]||"#3F5E8C";
+const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const dist=(a,b)=>{const x=rgb(a),y=rgb(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])};
+const lum=c=>{const x=rgb(c);return(.2126*x[0]+.7152*x[1]+.0722*x[2])/255};
+const lift=c=>lum(c)<.2?"color-mix(in srgb,"+c+" 62%,#ffffff)":c;
+// Two clubs with a similar main colour: the away side uses its second badge colour, then the home side, so each bar stays its own club
+const PAIR=(()=>{if(!f)return{};let h=tint0(f.h),a=tint0(f.a);const s2=id=>(window.AQ_TC2||{})[id]||"";
+ if(dist(h,a)<130){const a2=s2(f.a),h2=s2(f.h);if(a2&&dist(h,a2)>=130)a=a2;else if(h2&&dist(h2,a)>=130)h=h2;else if(a2&&h2&&dist(h2,a2)>=130){h=h2;a=a2}}
+ const o={};o[f.h]=lift(h);o[f.a]=lift(a);return o})();
+const tint=id=>PAIR[id]||tint0(id);
+// Each Latin run and each figure goes in its own LTR isolate, so Arabic word order
+// cannot pull a number away from the club it belongs to.
+const iso=s=>`<bdi dir="ltr">${s}</bdi>`;
+function stl(k,s){return((f.st||{})[k]||{h:[],a:[]})[s]}
+function sumSt(k,s){return stl(k,s).reduce((x,y)=>x+y[1],0)}
+// ---- parts ----
+// Scorers inside the score block, the way a reader expects to see them: one line
+// per team, name and how many. Goal minutes are not in the free data.
+function scorers(side){
+ const g=stl("goals_scored",side),n=g.reduce((x,y)=>x+y[1],0);
+ if(!n)return"";
+ const who=g.map(x=>{const p=AQ.P(x[0]);return E(p?p.n:"?")+(x[1]>1?" \u00d7"+x[1]:"")}).join(", ");
+ return`<small class="scr">${who}</small>`}
+function head(h,a,s){
+ const pl=s.k==="ft"||s.k==="live";
+ return`<div class="score" style="--hc:${tint(h.id)};--ac:${tint(a.id)}"><div class="t"><div class="bgbox">${AQ.badge(h.id,84)}</div><a href="team.html?id=${h.id}">${E(AQ.cnm(h))}</a><small>${AQ.formHtml(AQ.form(h.id))}</small>${scorers("h")}</div>
+ <div><div class="s${pl?"":" up"}">${pl?(f.hs==null?"-":f.hs)+" - "+(f.as==null?"-":f.as):f.ko?AQ.timeLocal(f.ko):"v"}</div><span class="stt big ${s.k}"${s.note?` title="${E(s.note)}"`:""}>${s.k==="live"?"<i></i>":""}${E(s.label)}</span><small>${f.ko?new Date(f.ko).toLocaleDateString(AQ_LOC(),{weekday:"long",day:"numeric",month:"long"}):T("Date to be confirmed")}</small><small>${f.gw?T("Gameweek {n}",{n:f.gw}):""}</small></div>
+ <div class="t"><div class="bgbox">${AQ.badge(a.id,84)}</div><a href="team.html?id=${a.id}">${E(AQ.cnm(a))}</a><small>${AQ.formHtml(AQ.form(a.id))}</small>${scorers("a")}</div></div>`}
+function events(h,a){
+ const rows=[];
+ [["h",h],["a",a]].forEach(([s,t])=>{
+  const g=stl("goals_scored",s),as=stl("assists",s),ng=g.reduce((x,y)=>x+y[1],0),na=as.reduce((x,y)=>x+y[1],0);
+  const paired=ng===1&&na===1;
+  g.forEach(x=>{for(let i=0;i<x[1];i++)rows.push({s,o:1,ic:"goal",txt:nm(x[0])+(paired?` <span class="sub">${T("assist")}: ${nm(as[0][0])}</span>`:"")})});
+  stl("own_goals",s).forEach(x=>rows.push({s,o:1,ic:"og",txt:nm(x[0])+" <span class='sub'>"+T("own goal")+"</span>"}));
+  stl("penalties_missed",s).forEach(x=>rows.push({s,o:2,ic:"pm",txt:nm(x[0])+" <span class='sub'>"+T("penalty missed")+"</span>"}));
+  stl("penalties_saved",s).forEach(x=>rows.push({s,o:2,ic:"ps",txt:nm(x[0])+" <span class='sub'>"+T("penalty saved")+"</span>"}));
+  stl("yellow_cards",s).forEach(x=>rows.push({s,o:3,ic:"yc",txt:nm(x[0])}));
+  stl("red_cards",s).forEach(x=>rows.push({s,o:3,ic:"rc",txt:nm(x[0])}));
+  if(!paired&&na)rows.push({s,o:2,ic:"as",txt:T("assists")+": "+as.map(x=>nm(x[0])+(x[1]>1?" ×"+x[1]:"")).join(", ")});
+ });
+ rows.sort((x,y)=>x.o-y.o);
+ return rows.length?`<div class="ev">${rows.map(r=>`<div class="evr ${r.s}"><span class="ei ${r.ic}"></span><span class="et">${r.txt}</span></div>`).join("")}</div>`:`<p class="na">${T("No goals or cards in this match.")}</p>`}
+function lastFive(t){
+ const l=AQ.teamFixtures(t.id).filter(AQ.played).filter(x=>x.id!==f.id).slice(-5).reverse();
+ const pts=l.reduce((s,x)=>s+(AQ.result(x,t.id)==="W"?3:AQ.result(x,t.id)==="D"?1:0),0);
+ return`<div><h3>${E(AQ.cnm(t))} <span class="l5p">${l.length?pts+" "+T("Pts"):""}</span></h3><div class="card" style="padding:0">`+(l.map(x=>{const home=x.h==t.id,o=AQ.T(home?x.a:x.h),r=AQ.result(x,t.id);return`<a class="l5" href="match.html?id=${x.id}">${pill(r)}<span class="o">${AQ.badge(o.id,20)}${E(AQ.cnm(o))} <small>(${home?T("H"):T("A")})</small></span><b>${x.hs} - ${x.as}</b></a>`}).join("")||`<div style="padding:12px">${T("No results yet.")}</div>`)+"</div></div>"}
+function pill(r){return`<span class="pill ${r}">${AQ.t(r)}</span>`}
+function missingInfo(){return NA("Venue, referee, attendance and the minute of each event are not in the free data.")}
+
+// ---- Analysis: what the numbers say, built only from fields the snapshot has ----
+function reading(h,a,s){
+ const P=AQ.fxPlayers(f.id),sum=(tid,k)=>P.filter(x=>x.p.t==tid).reduce((x,y)=>x+(+y.s[k]||0),0);
+ const hc=tint(h.id),ac=tint(a.id),hs=f.hs||0,as=f.as||0;
+ let rows="";
+ if(P.length){
+  const hx=sum(h.id,"expected_goals"),ax=sum(a.id,"expected_goals");
+  rows+=AQ.sbar("Goals",hs,as);
+  rows+=AQ.sbar("Expected goals",hx,ax,{fmt:v=>(+v).toFixed(2)});
+  rows+=AQ.sbar("Expected assists",sum(h.id,"expected_assists"),sum(a.id,"expected_assists"),{fmt:v=>(+v).toFixed(2)});
+  rows+=AQ.sbar("Saves",sum(h.id,"saves"),sum(a.id,"saves"));
+  rows+=AQ.sbar("FPL bonus points",sum(h.id,"bonus"),sum(a.id,"bonus"));
+  var line=`<p class="mrt">${T("xgline",{h:iso(E(AQ.cnm(h))),hg:iso(hs),hx:iso(hx.toFixed(2)+" xG"),a:iso(E(AQ.cnm(a))),ag:iso(as),ax:iso(ax.toFixed(2)+" xG")})}</p>`;
+ }else{
+  rows+=AQ.sbar("Goals",hs,as)+AQ.sbar("Assists",sumSt("assists","h"),sumSt("assists","a"))+AQ.sbar("Yellow cards",sumSt("yellow_cards","h"),sumSt("yellow_cards","a"))+AQ.sbar("Saves",sumSt("saves","h"),sumSt("saves","a"));
+  line="";
+ }
+ return`<h2>${T("Match reading")}</h2><div class="card sbs" style="--hc:${hc};--ac:${ac}"><div class="sbt"><b>${E(AQ.cnm(h))}</b><span>${T("Goals against the chances")}</span><b>${E(AQ.cnm(a))}</b></div>${line}${rows}<p class="na">${T("xG and xA are expected goals and assists from the free Fantasy Premier League feed.")}</p><p class="na">${T("FPL points are a fantasy score, not a match rating.")}</p></div>`;
+}
+function compare(h,a){
+ const hm=AQ.metrics(h.id),am=AQ.metrics(a.id),hc=tint(h.id),ac=tint(a.id);
+ const n=v=>(+v||0),dec=v=>(+v||0).toFixed(2);
+ const pos=v=>v?21-v:0;
+ return`<h2>${T("Season comparison")}</h2><div class="card sbs" style="--hc:${hc};--ac:${ac}">
+ <div class="sbt"><b>${E(AQ.cnm(h))}</b><span>${T("Premier League")}</span><b>${E(AQ.cnm(a))}</b></div>
+ ${AQ.sbar("League position",hm.pos||"-",am.pos||"-",{hn:pos(hm.pos),an:pos(am.pos)})}
+ ${AQ.sbar("Points",hm.pts,am.pts)}
+ ${AQ.sbar("Goals per game",dec(hm.gpg),dec(am.gpg))}
+ ${AQ.sbar("Conceded per game",dec(hm.cpg),dec(am.cpg))}
+ ${AQ.sbar("xG per game",dec(hm.xgpg),dec(am.xgpg))}
+ ${AQ.sbar("Form points (last 5)",hm.formPts,am.formPts)}
+ ${AQ.sbar("Clean sheets",hm.cs,am.cs)}
+ ${AQ.sbar("FPL difficulty",f.hd||"-",f.ad||"-",{hn:6-(f.hd||0),an:6-(f.ad||0)})}
+ </div>
+ <div class="grid g2"><div><h3>${E(AQ.cnm(h))}</h3><div class="formline">${AQ.formHtml(hm.form)} <span class="small">${T("Points from last five")}: <b>${hm.formPts}</b></span></div></div>
+ <div><h3>${E(AQ.cnm(a))}</h3><div class="formline">${AQ.formHtml(am.form)} <span class="small">${T("Points from last five")}: <b>${am.formPts}</b></span></div></div></div>
+ <p class="na">${T("The free data covers the current Premier League season only, so there is no season selector.")}</p>`;
+}
+function summary(h,a,s){
+ if(s.k==="ft"||s.k==="live"){
+  let o=reading(h,a,s);
+  o+=`<h2>${T("Events")}</h2><div class="card">${events(h,a)}<p class="na">${T("Substitutions and the minute of each event are not in the free data. Goals and cards are listed by team, not in time order.")}</p></div>`;
+  const top=AQ.fxPlayers(f.id).filter(x=>x.s.total_points>=1).sort((x,y)=>y.s.total_points-x.s.total_points||y.s.bps-x.s.bps).slice(0,5);
+  if(top.length)o+=`<h2>${T("Top FPL points")}</h2><div class="card"><table>${top.map(x=>`<tr><td><span class="pn">${AQ.photo(x.p,28)}${nm(x.p.id)} <span class="small">${AQ.T(x.p.t).s}</span></span></td><td class="n"><b>${x.s.total_points}</b></td></tr>`).join("")}</table><p class="na">${T("FPL points are a fantasy score, not a match rating.")}</p></div>`;
+  else{const g=AQ._gw[f.gw];if(g&&g.missing)o+=NA("Per-player data for this gameweek is not available from the FPL API right now, so FPL points are not shown.")}
+  o+=`<h2>${T("Last five")}</h2><div class="grid g2">${lastFive(h)}${lastFive(a)}</div>`;
+  return o;
+ }
+ let o=compare(h,a);
+ o+=`<h2>${T("Match info")}</h2><div class="card">${T("Kickoff")}: ${f.ko?AQ.fmtDate(f.ko,true):T("To be confirmed")} (${T("your local time")}). ${T("FPL difficulty")}: ${E(h.s)} ${f.hd}/5, ${E(a.s)} ${f.ad}/5.</div>`;
+ o+=`<h2>${T("Last five")}</h2><div class="grid g2">${lastFive(h)}${lastFive(a)}</div>`;
+ o+=`<h2>${T("Match details")}</h2><div class="card">${missingInfo()}</div>`;
+ return o}
+function posOf(p){return{GKP:"gk",DEF:"def",MID:"mid",FWD:"fwd"}[p.p]}
+function actual(t){
+ const all=AQ.fxPlayers(f.id).filter(x=>x.p.t==t.id);
+ if(!all.length)return null;
+ const st=all.filter(x=>x.s.starts),bn=all.filter(x=>!x.s.starts).sort((x,y)=>y.s.minutes-x.s.minutes);
+ if(st.length<11&&st.length===0)return null;
+ const g={gk:[],def:[],mid:[],fwd:[]};st.forEach(x=>g[posOf(x.p)].push(x.p));
+ const sid={};all.forEach(x=>sid[x.p.id]=x.s);
+ g.xtra=p=>{const s=sid[p.id];let ic="";if(s.goals_scored)ic+=`<em class="gi">${s.goals_scored>1?s.goals_scored+"× ":""}${T("G")}</em>`;if(s.assists)ic+=`<em class="gi">${T("A")}</em>`;if(s.yellow_cards)ic+='<em class="cy"></em>';if(s.red_cards)ic+='<em class="cr"></em>';return`<div class="pts">${s.total_points} ${T("pts")}</div>${ic?`<div class="ics">${ic}</div>`:""}`};
+ g.formation=[g.def.length,g.mid.length,g.fwd.length].join("-");g.bench=bn;g.sid=sid;return g}
+function lineups(h,a,s){
+ let o="";
+ const side=t=>{
+  const act=(s.k==="ft"||s.k==="live")?actual(t):null;
+  if(act)return`<div><h3>${E(AQ.cnm(t))}</h3>${AQ.pitchHtml(act)}<p class="small"><b>${T("Bench and substitutes who played")}:</b> ${act.bench.map(x=>E(x.p.n)+" ("+x.s.minutes+"')").join(", ")||"-"}</p></div>`;
+  const x=AQ.xi(t.id);
+  return`<div><h3>${E(AQ.cnm(t))} <span class="tag">${T("expected")}</span></h3>${AQ.pitchHtml(x)}<p class="small"><b>${T("Bench")}:</b> ${x.bench.map(p=>E(p.n)).join(", ")}</p></div>`};
+ const done=(s.k==="ft"||s.k==="live")&&(actual(h)||actual(a));
+ if(done){o+=`<div class="note">${T("Starting players are from the FPL data (who started). Players are grouped by FPL position line; the real tactical shape is not in the data. Points are FPL fantasy points, not match ratings.")}</div>`;if((s.k==="ft")&&!actual(h)&&!actual(a))o="";}
+ else o+=`<div class="note">${T("Expected lineups: estimated from each club's recent starts and availability, not an official team sheet.")}</div>`;
+ if(!done&&(s.k==="ft"||s.k==="live"))o+=NA("Detailed player data for this match is not in the snapshot, so the expected lineup is shown.");
+ o+=`<div class="grid g2">${side(h)}${side(a)}</div>`;
+ return o}
+function statsTab(h,a,s){
+ if(s.k!=="ft"&&s.k!=="live")return`<div class="card">${NA("Match stats appear after kickoff.")}</div>`;
+ const P=AQ.fxPlayers(f.id),sum=(tid,k)=>P.filter(x=>x.p.t==tid).reduce((x,y)=>x+(+y.s[k]||0),0);
+ const hc=tint(h.id),ac=tint(a.id);
+ let o=`<div class="card sbs" style="--hc:${hc};--ac:${ac}"><div class="sbt"><b>${E(AQ.cnm(h))}</b><span>${T("Match facts")}</span><b>${E(AQ.cnm(a))}</b></div>`;
+ o+=AQ.sbar("Goals",f.hs||0,f.as||0);
+ if(P.length){
+  o+=`<div class="sbh">${T("Chance quality")}</div>`+AQ.sbar("Expected goals",sum(h.id,"expected_goals"),sum(a.id,"expected_goals"),{fmt:v=>(+v).toFixed(2)})
+   +AQ.sbar("Expected assists",sum(h.id,"expected_assists"),sum(a.id,"expected_assists"),{fmt:v=>(+v).toFixed(2)})+`<p class="na">${T("xG and xA are expected goals and assists from the free Fantasy Premier League feed.")}</p>`;
+  o+=`<div class="sbh">${T("Attack")}</div>`+AQ.sbar("Assists",sumSt("assists","h"),sumSt("assists","a"))+AQ.sbar("Tackles",sum(h.id,"tackles"),sum(a.id,"tackles"));
+  o+=`<div class="sbh">${T("Defence")}</div>`+AQ.sbar("Saves",sum(h.id,"saves"),sum(a.id,"saves"))+AQ.sbar("Recoveries",sum(h.id,"recoveries"),sum(a.id,"recoveries"))+AQ.sbar("Clearances, blocks, interceptions",sum(h.id,"clearances_blocks_interceptions"),sum(a.id,"clearances_blocks_interceptions"));
+  o+=`<div class="sbh">${T("Discipline")}</div>`+AQ.sbar("Yellow cards",sumSt("yellow_cards","h"),sumSt("yellow_cards","a"))+AQ.sbar("Red cards",sumSt("red_cards","h"),sumSt("red_cards","a"));
+  o+=`<div class="sbh">${T("Fantasy")}</div>`+AQ.sbar("FPL bonus points",sum(h.id,"bonus"),sum(a.id,"bonus"))+AQ.sbar("BPS",sum(h.id,"bps"),sum(a.id,"bps"));
+ }else{
+  o+=AQ.sbar("Assists",sumSt("assists","h"),sumSt("assists","a"))+AQ.sbar("Yellow cards",sumSt("yellow_cards","h"),sumSt("yellow_cards","a"))+AQ.sbar("Red cards",sumSt("red_cards","h"),sumSt("red_cards","a"))+AQ.sbar("Saves",sumSt("saves","h"),sumSt("saves","a"));
+  o+=NA("More detailed player stats for this match are not in the snapshot.");
+ }
+ o+=`<p class="na">${T("Not in the free data: possession, shots on and off target, corners, offsides, fouls, passes and pass accuracy.")}</p></div>`;
+ return o}
+function h2h(h,a){
+ const r=AQ.h2h(h.id,a.id);
+ const strip=`<div class="h2hr"><div><b>${r.w}</b><small>${E(AQ.cnm(h))} ${T("Wins")}</small></div><div><b>${r.d}</b><small>${T("Draws")}</small></div><div><b>${r.l}</b><small>${E(AQ.cnm(a))} ${T("Wins")}</small></div></div>`;
+ return strip+`<h2>${T("Meetings this season")}</h2><div class="card" style="padding:0">${r.list.map(x=>`<div class="small" style="padding:6px 8px 0">${AQ.fmtDate(x.ko)} · ${T("Gameweek {n}",{n:x.gw})}</div>`+AQ.matchRow(x)).join("")||`<div style="padding:14px">${T("No meetings yet this season.")}</div>`}</div>
+ <p class="na">${T("The free data covers the current Premier League season only, so older meetings are not listed.")}</p>`}
+function tableTab(h,a){
+ const tb=AQ.table();
+ return`<div class="card"><table><tr><th>#</th><th>${T("Team")}</th><th class="n">${T("P")}</th><th class="n">${T("W")}</th><th class="n">${T("D")}</th><th class="n">${T("L")}</th><th class="n">${T("GD")}</th><th class="n">${T("Pts")}</th></tr>${tb.map(r=>`<tr class="${r.id==h.id||r.id==a.id?"hl":""}"><td>${r.pos}</td><td><a class="tn" href="team.html?id=${r.id}">${AQ.badge(r.id,22)}${E(AQ.T(r.id).n)}</a></td><td class="n">${r.p}</td><td class="n">${r.w}</td><td class="n">${r.d}</td><td class="n">${r.l}</td><td class="n">${r.gf-r.ga}</td><td class="n"><b>${r.pts}</b></td></tr>`).join("")}</table></div>`}
+// ---- render ----
+function render(){
+ const h=AQ.T(f.h),a=AQ.T(f.a),s=AQ.status(f);
+ AQ.title(h.n+" v "+a.n);
+ const body={summary,lineups,stats:statsTab,h2h:(x,y)=>h2h(x,y),table:tableTab}[tab]||summary;
+ m.innerHTML=head(h,a,s)+`<div class="mtabs" role="tablist">${TABS.map(x=>`<button class="mtab${x[0]===tab?" on":""}" role="tab" aria-selected="${x[0]===tab}" data-tab="${x[0]}">${T(x[1])}</button>`).join("")}</div><div id="tabbody">${body(h,a,s)}</div>`;
+}
+if(!f){m.innerHTML=`<h1>${T("Match not found")}</h1><p><a href="index.html">${T("Back to matches")}</a></p>`}else{
+ document.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;tab=b.dataset.tab;const p=new URLSearchParams(location.search);p.set("tab",tab);history.replaceState(null,"",location.pathname+"?"+p);render();AQ.swap(document.getElementById("tabbody"))});
+ render();
+ AQ.loadGw(f.gw).then(()=>render());
+ AQ.live.start(()=>render());
+
+}
+</script><script src="js/digits.js"></script></body></html>

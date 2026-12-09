@@ -1,0 +1,168 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquila Stats · Egyptian Premier League</title><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/v3.css?v=65"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"></head><body>
+<main id="m"></main>
+<script src="data/data.js"></script><script src="data/images.js"></script><script src="data/leagues/index.js"></script><script src="js/teamcolors.js"></script><script src="js/store.js"></script><script src="js/ar.js"></script><script src="js/i18n.js"></script><script src="js/config.js"></script><script src="data/excluded.js"></script><script src="data/ar_clubs.js"></script><script src="js/common.js"></script>
+<script src="data/egypt_fifa.js"></script>
+<script src="data/egypt_stats.js"></script>
+<script src="data/photos.js"></script>
+
+<script>
+AQ.layout("leagues.html");
+const AR=()=>AQ_I18N.lang()==="ar",T=AQ.t,E=AQ.esc,m=document.getElementById("m");
+const Q=new URLSearchParams(location.search),MID=Q.get("m");
+const dg=s=>AR()?String(s).replace(/[0-9]/g,d=>"\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[+d]):String(s);
+const dstr=iso=>{try{return new Date(iso).toLocaleDateString(AR()?"ar-EG":"en-GB",{day:"numeric",month:"short",timeZone:"UTC"})}catch(e){return (iso||"").slice(0,10)}};
+const tstr=iso=>{try{return new Date(iso).toLocaleTimeString(AR()?"ar-EG":"en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Cairo"})}catch(e){return ""}};
+const season=v=>{const t=String(v||"").replace("\u2013","-");return AR()?dg(t):t};
+const tn=(F,id)=>{const t=(F.teams||{})[id]||{};return (AR()&&t.ar)||t.n||""};
+const nm=r=>(AR()&&r.ar)||r.n;
+
+function hero(F,title,meta){
+ return `<div class="board"><div class="in"><div class="lg-hero">
+  <span class="mk"><img class="mark" src="img/leagues/egypt.png" alt="" onerror="this.remove()"></span>
+  <div><h1>${E(title)}</h1><div class="meta">${meta}</div></div></div>
+  <div class="chips"><a class="chip on" href="leagues.html">${T("Other competitions")}</a></div></div></div>`;
+}
+function srcCard(F,extra){
+ return `<div class="card"><h3 style="margin-top:0">${T("About this page")}</h3>
+  <p class="na">${T("Fixtures, results and line-ups come from FIFA's public data feed. The table and the season totals are computed from those results. The feed carries no event timeline and no shot or expected-goals data for this league.")}</p>
+  ${extra||""}
+  <p class="na">${T("From the free public feed")} · ${E(F.src||"FIFA")}</p></div>`;
+}
+function egRow(F,r,done){
+ const hs=r.hs==null?0:r.hs, as=r.as==null?0:r.as;
+ return `<a class="egrow" href="egypt.html?m=${encodeURIComponent(r.id)}">
+  <span class="d">${E(dstr(r.d))}</span>
+  <span class="t h">${E(tn(F,r.h))}</span>
+  <span class="sc">${done?`${dg(hs)} - ${dg(as)}`:E(tstr(r.d))}</span>
+  <span class="t a">${E(tn(F,r.a))}</span></a>`;
+}
+function tableCard(){
+ const S=window.AQ_EGY_STATS,tb=(S&&S.table)||[];
+ if(!tb.length)return "";
+ const H=AR()?["#","الفريق","لعب","ف","ت","خ","له","عليه","الفارق","نقاط"]:["#","Team","P","W","D","L","GF","GA","GD","Pts"];
+ return `<div class="card"><h3 style="margin-top:0">${T("Table")}<span class="cnt">${dg(tb[0].p)} ${T("played")}</span></h3>
+  <div class="scroll"><table class="lt"><tr>${H.map((h,i)=>`<th${i>1?' class="n"':""}>${E(h)}</th>`).join("")}</tr>
+  ${tb.map(r=>`<tr><td class="pos">${dg(r.r)}</td><td><b>${E(AR()&&r.ar?r.ar:r.n)}</b></td>
+   <td class="n">${dg(r.p)}</td><td class="n">${dg(r.w)}</td><td class="n">${dg(r.d)}</td><td class="n">${dg(r.l)}</td>
+   <td class="n">${dg(r.gf)}</td><td class="n">${dg(r.ga)}</td><td class="n">${dg(r.gd)}</td><td class="n"><b>${dg(r.pts)}</b></td></tr>`).join("")}
+  </table></div><p class="na">${T("Computed from the FIFA results in this bake.")}</p></div>`;
+}
+function boardCard(S,key,title,field,unit){
+ const ids=(S.leaders[key]||[]).slice(0,10);
+ const ps=ids.map(id=>(S.players||[]).find(p=>p.id===id)).filter(Boolean);
+ if(!ps.length)return "";
+ return `<div class="card"><h3 style="margin-top:0">${T(title)}<span class="cnt">${T(unit)}</span></h3><table>
+  ${ps.map((p,i)=>`<tr><td class="pos">${dg(i+1)}</td><td><b><a href="egypt.html?p=${encodeURIComponent(p.id)}">${E(p.n)}</a></b></td>
+   <td class="qt">${E(AR()&&p.car?p.car:p.cn)}</td><td class="n"><b>${dg(p[field])}</b></td></tr>`).join("")}
+  </table></div>`;
+}
+function leaderCard(){
+ const S=window.AQ_EGY_STATS;if(!S||!S.leaders)return "";
+ return boardCard(S,"goals","Top scorers","g","Goals")+
+  boardCard(S,"apps","Most appearances","ap","Appearances")+
+  boardCard(S,"minutes","Most minutes","min","Minutes")+
+  `<div class="card"><p class="na">${T("Goals, appearances and minutes only. The free feed has no assists, shots or expected goals for this league.")}</p></div>`;
+}
+function renderLeague(F){
+ const ms=(F.matches||[]).slice();
+ const next=ms.filter(x=>x.st!==0).slice(0,8);
+ const past=ms.filter(x=>x.st===0).reverse().slice(0,16);
+ m.innerHTML=hero(F,AR()?"الدوري المصري":(F.name||"Egyptian Premier League"),
+   `${T("Results and fixtures")} <bdi class="nowrap">· ${E(season(F.season))}</bdi>`)+
+  `<div class="card"><h3 style="margin-top:0">${T("Next matches")} <em class="tz">${T("Cairo time")}</em><span class="cnt">${dg(next.length)}</span></h3>
+   ${next.map(r=>egRow(F,r,false)).join("")||`<p class="na">${T("No fixtures ahead in this snapshot.")}</p>`}</div>
+  <div class="card"><h3 style="margin-top:0">${T("Recent results")}<span class="cnt">${dg(ms.filter(x=>x.st===0).length)} ${T("played")}</span></h3>
+   ${past.map(r=>egRow(F,r,true)).join("")||`<p class="na">${T("No results yet this season.")}</p>`}</div>`+
+  tableCard()+leaderCard()+
+  srcCard(F);
+ AQ.title(((AR()?"الدوري المصري":(F.name||"Egyptian Premier League")))+" · Aquila Stats");
+}
+function luList(side,goals,cards){
+ const rows=p=>`<li><span class="n" dir="ltr">${p.num||""}</span><span class="pn">${E(p.n)}${p.cap?' <em class="cap">C</em>':""}</span>
+   <span class="g">${goals.filter(g=>g.p===p.id).map(g=>"\u26bd "+E(dg(String(g.min||"").replace("'","")))).join(" ")}${cards.filter(c=>c.p===p.id).map(c=>'<em class="yc">\u25ac</em>').join("")}</span></li>`;
+ const st=(side.players||[]).filter(p=>p.st===1), sb=(side.players||[]).filter(p=>p.st!==1);
+ return {starters:st.sort((a,b)=>(a.pos||9)-(b.pos||9)||(a.num||99)-(b.num||99)), subs:sb, html:st.map(rows).join("")};
+}
+function renderMatch(F,id){
+ if(!window.AQ_EGY_LU){const sc=document.createElement("script");sc.src="data/egypt_lineups.js";
+  sc.onload=()=>renderMatch(F,id);sc.onerror=()=>{window.AQ_EGY_LU={};renderMatch(F,id)};document.head.appendChild(sc);return}
+ const r=(F.matches||[]).find(x=>x.id===id);
+ if(!r){m.innerHTML=`<div class="empty">${T("No data for this match yet.")}</div>`;return}
+ const L=(window.AQ_EGY_LU||{})[id];
+ const hs=r.hs==null?0:r.hs, as=r.as==null?0:r.as;
+ const done=r.st===0;
+ const meta=[dstr(r.d),L&&L.stad?L.stad:r.stad,L&&L.att?T("attendance")+" "+dg(L.att):""].filter(Boolean).join(" · ");
+ let body="";
+ if(L){
+  const hg=(L.h.goals||[]), ag=(L.a.goals||[]), hc=(L.h.cards||[]), ac=(L.a.cards||[]);
+  const H=luList(L.h,hg,hc), A=luList(L.a,ag,ac);
+  const known=new Set([...(L.h.players||[]),...(L.a.players||[])].map(p=>p.id));
+  const extra=gs=>gs.filter(g=>!known.has(g.p)).map(g=>E(dg(String(g.min||"").replace("'",""))));
+  const hx=extra(hg), ax=extra(ag);
+  const extraLine=(hx.length||ax.length)?`<p class="na">${T("Goals in the feed from players the sheet does not list")}: ${[...hx.map(m=>E(tn(F,r.h))+" "+m),...ax.map(m=>E(tn(F,r.a))+" "+m)].join(" \u00b7 ")}</p>`:"";
+  const pos=(L.pos&&L.pos[0]!=null)?`<div class="posline"><span>${E(tn(F,r.h))} ${dg(Math.round(L.pos[0]))}%</span><span>${E(tn(F,r.a))} ${dg(Math.round(L.pos[1]))}%</span></div><div class="posbar"><i style="width:${L.pos[0]}%"></i><b style="width:${L.pos[1]}%"></b></div>`:"";
+  body=`<div class="card"><h3 style="margin-top:0">${T("Match stats")}</h3>${pos}
+    <p class="na">${T("Ball possession as FIFA records it. No shots, no expected goals and no event timeline in this feed.")}</p></div>
+   <div class="card"><h3 style="margin-top:0">${T("Line-ups")}</h3>
+    ${extraLine}<div class="lu"><div><h4>${E(tn(F,r.h))}<em>${E(dg(L.h.tactics||""))}</em></h4><ul>${H.html}</ul>
+      <h4 class="sb">${T("Substitutes")}</h4><ul>${H.subs.map(p=>`<li><span class="n" dir="ltr">${p.num||""}</span><span class="pn">${E(p.n)}</span><span class="g">${hg.filter(g=>g.p===p.id).map(g=>"\u26bd "+E(dg(String(g.min||"").replace("'","")))).join(" ")}</span></li>`).join("")}</ul>
+      <p class="na">${T("Coach")}: ${E(L.h.coach||"—")}</p></div>
+     <div><h4>${E(tn(F,r.a))}<em>${E(dg(L.a.tactics||""))}</em></h4><ul>${A.html}</ul>
+      <h4 class="sb">${T("Substitutes")}</h4><ul>${A.subs.map(p=>`<li><span class="n" dir="ltr">${p.num||""}</span><span class="pn">${E(p.n)}</span><span class="g">${ag.filter(g=>g.p===p.id).map(g=>"\u26bd "+E(dg(String(g.min||"").replace("'","")))).join(" ")}</span></li>`).join("")}</ul>
+      <p class="na">${T("Coach")}: ${E(L.a.coach||"—")}</p></div></div></div>`;
+ } else {
+  body=`<div class="card"><p class="na">${T("No line-ups in the feed for this match yet. They usually appear about an hour before kickoff.")}</p></div>`;
+ }
+ m.innerHTML=hero(F,`${tn(F,r.h)} ${done?dg(hs)+" - "+dg(as):""} ${tn(F,r.a)}`,E(meta))+
+  `<div class="card"><div class="mv"><div class="t">${E(tn(F,r.h))}</div><div class="sc">${done?`${dg(hs)} - ${dg(as)}`:E(tstr(r.d))}</div><div class="t a">${E(tn(F,r.a))}</div></div>
+   <p class="na">${done?T("Full time"):T("Not started")} · ${E(dstr(r.d))}</p></div>`+body+srcCard(F);
+ AQ.title(`${tn(F,r.h)} - ${tn(F,r.a)} · Aquila Stats`);
+}
+const POS={0:"Goalkeeper",1:"Defender",2:"Midfielder",3:"Forward",6:"Forward"};
+function renderPlayer(F,pid){
+ const S=window.AQ_EGY_STATS||{},p=(S.players||[]).find(x=>x.id===pid);
+ if(!p){m.innerHTML=`<div class="empty">${T("No data for this player yet.")}</div>`;return}
+ const club=AR()&&p.car?p.car:p.cn;
+ const stat=(v,k)=>`<div class="pstat"><b dir="auto">${dg(v)}</b><span>${T(k)}</span></div>`;
+ const ph=(window.AQ_PHOTOS_BYNAME||{})[String(p.n||"").trim().toLowerCase()];
+ const face=ph?`<img class="ph big pface" src="${E(ph.src)}" alt="">`:"";
+ const credit=ph?`<p class="na" data-nodigits>${T("Photo")}: ${E(ph.by?ph.by+" · ":"")}${ph.lic?E(ph.lic)+" · ":""}Wikimedia Commons</p>`:"";
+ m.innerHTML=`<div class="board"><div class="in"><div class="lg-hero">
+   ${face?`<span class="mk face">${face}</span>`:`<span class="mk"><img class="mark" src="img/leagues/egypt.png" alt="" onerror="this.remove()"></span>`}
+   <div><h1>${E(p.n)}</h1><div class="meta">${E(club)}${p.num!=null?" · #"+dg(p.num):""}${p.pos!=null&&POS[p.pos]?" · "+T(POS[p.pos]):""}</div></div></div>
+   <div class="chips"><a class="chip on" href="egypt.html">${T("Other competitions")}</a></div></div></div>`+
+  `<div class="card"><h3 style="margin-top:0">${T("Season totals in this snapshot")}</h3>
+   <div class="pstats">${stat(p.ap,"Appearances")}${stat(p.st,"Starts")}${stat(p.min,"Minutes")}${stat(p.g,"Goals")}${stat(p.y,"Yellow cards")}${stat(p.r,"Red cards")}</div>
+   <p class="na">${T("Appearances, starts, goals and cards come from the FIFA match sheets. Minutes are worked out from substitutions against 90 minutes a match, so stoppage time is not counted. The free feed has no assists, shots, passes or expected goals for this league, and none are shown.")}</p>${credit}</div>
+  `+
+  srcCard(F);
+ AQ.title(p.n+" · Aquila Stats");
+}
+function renderWiki(){
+ const D=window.AQ_EGYPT;
+ if(!D){m.innerHTML=`<div class="empty">${T("This competition has no data yet.")}</div>`;return}
+ const clubAr=c=>{const r=(D.rows||[]).find(x=>x.n===c);return (AR()&&r&&r.ar)||c};
+ m.innerHTML=hero(D,(AR()&&D.ar)||D.name,`${T("Table")} <bdi class="nowrap">· ${E(season(D.season))}</bdi>`)+
+  `<div class="card scroll"><table class="lt">
+   <tr>${(AR()?["#","الفريق","لعب","ف","ت","خ","له","عليه","الفارق","نقاط"]:["#","Team","P","W","D","L","GF","GA","GD","Pts"]).map((h,i)=>`<th${i>1?' class="n"':""}>${E(h)}</th>`).join("")}</tr>
+   ${D.rows.map(r=>`<tr><td class="pos">${dg(r.r)}</td><td><b><bdi>${E(nm(r))}</bdi></b></td>
+    <td class="n">${dg(r.p)}</td><td class="n">${dg(r.w)}</td><td class="n">${dg(r.d)}</td><td class="n">${dg(r.l)}</td>
+    <td class="n">${dg(r.gf)}</td><td class="n">${dg(r.ga)}</td><td class="n">${dg(r.gd)}</td><td class="n"><b>${dg(r.pts)}</b></td></tr>`).join("")}
+   </table></div>
+  ${(D.scorers||[]).length?`<div class="card"><h3 style="margin-top:0">${T("Top scorers")}</h3><table>
+   ${D.scorers.map((p,i)=>`<tr><td class="pos">${dg(i+1)}</td><td><b>${E(p.n)}</b></td><td class="qt">${E(clubAr(p.c))}</td><td class="n"><b>${dg(p.v)}</b></td></tr>`).join("")}
+   </table></div>`:""}
+  <div class="card"><h3 style="margin-top:0">${T("About this page")}</h3>
+   <p class="na">${T("The FIFA feed could not be reached at the last bake, so this page falls back to the table copied from the English Wikipedia article and edited by hand. No fixtures and no live scores.")}</p>
+   <p class="na">${T("Wikipedia last updated")} <bdi class="stamp nowrap">${E(D.updated||"")}</bdi>${D.source?" · "+E(D.source):""}</p></div>`;
+ AQ.title(((AR()&&D.ar)||D.name)+" · Aquila Stats");
+}
+function render(){
+ const F=window.AQ_EGY_FIFA;
+ const PID=Q.get("p");
+ if(F&&(F.matches||[]).length){PID?renderPlayer(F,PID):(MID?renderMatch(F,MID):renderLeague(F));}
+ else renderWiki();
+ document.querySelectorAll("main .card").forEach(c=>c.classList.add("in"));
+}
+render();
+</script><script src="js/digits.js"></script></body></html>
