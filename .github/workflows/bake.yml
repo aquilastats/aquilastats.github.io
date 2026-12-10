@@ -1,6 +1,8 @@
 name: Bake league data
 
 on:
+  push:
+    branches: [main]        # any commit is a reason to refresh; the job skips its own bake commits
   schedule:
     # Honest cadence. GitHub coalesces and delays frequent schedules: asking for
     # every 15 minutes here produced gaps of three hours and more. The file now
@@ -23,6 +25,8 @@ concurrency:
 
 jobs:
   bake:
+    # the bake commits its own output, so a push of that output must not start another bake
+    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Bake:')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
