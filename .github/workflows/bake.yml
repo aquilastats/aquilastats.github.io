@@ -2,8 +2,12 @@ name: Bake league data
 
 on:
   schedule:
+    # Honest cadence. GitHub coalesces and delays frequent schedules: asking for
+    # every 15 minutes here produced gaps of three hours and more. The file now
+    # claims what it can keep, and tools/ci_fallback.py covers the gaps from the
+    # machine that owns this checkout, never pushing over a fresh commit.
+    - cron: "0 */2 * * *"    # live refresh: scores and today's digest
     - cron: "17 */6 * * *"   # full bake: fixtures, tables, crests
-    - cron: "*/15 * * * *"   # live refresh: scores and today's digest only
   workflow_dispatch:
     inputs:
       mode:
