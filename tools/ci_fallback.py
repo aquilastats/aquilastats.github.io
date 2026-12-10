@@ -144,9 +144,11 @@ def stage(name, cmd, timeout, expect=None):
 
 
 def part1():
-    rc = stage("update_data", ["python3", "tools/update_data.py"], 180, expect="wrote")
-    if rc:
-        return rc
+    return stage("update_data", ["python3", "tools/update_data.py"], 100, expect="wrote")
+
+
+def leagues():
+    # the bake is the one stage that needs the whole window, so it runs alone
     return stage("bake_leagues", ["python3", "tools/bake_leagues.py", "--mode=live"], 110,
                  expect="done:")
 
@@ -196,7 +198,8 @@ def commit():
 
 if __name__ == "__main__":
     stage_name = sys.argv[1] if len(sys.argv) > 1 else "--guard"
-    fn = {"--guard": guard, "--part1": part1, "--part2": part2, "--commit": commit}.get(stage_name)
+    fn = {"--guard": guard, "--part1": part1, "--leagues": leagues, "--part2": part2,
+          "--commit": commit}.get(stage_name)
     if not fn:
         print(__doc__)
         sys.exit(2)
