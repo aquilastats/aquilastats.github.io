@@ -85,7 +85,10 @@ def match_window():
     near = None
     for f in fixtures:
         try:
-            ko = datetime.datetime.strptime(f["d"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc)
+            # the digest carries both "2026-12-10T12:30Z" and "2026-12-12T15:00:00Z"
+            ko = datetime.datetime.fromisoformat(f["d"].replace("Z", "+00:00"))
+            if ko.tzinfo is None:
+                ko = ko.replace(tzinfo=datetime.timezone.utc)
         except Exception:
             continue
         if ko - datetime.timedelta(minutes=MATCH_LEAD_MIN) <= now_ <= ko + datetime.timedelta(minutes=MATCH_TAIL_MIN):
@@ -116,6 +119,18 @@ def guard(match_only=False):
     except ValueError:
         log("SKIP unparsable commit date %r on %s" % (ci, h[:7]))
         return 4
+    # Bake from the tree the world actually has, not from whatever this checkout
+    # last saw: a stale base is what makes a push get rejected.
+    dirty = sh(["git", "status", "--porcelain"], timeout=60).stdout.strip()
+    if dirty:
+        log("SKIP working tree has %d uncommitted path(s), so it cannot fast-forward to origin/main"
+            % len(dirty.splitlines()))
+        return 4
+    ff = sh(["git", "merge", "--ff-only", "origin/main"], timeout=120)
+    if ff.returncode != 0:
+        log("SKIP cannot fast-forward to origin/main: %s" % (ff.stderr or ff.stdout).strip()[:200])
+        return 4
+
     age = (now() - when).total_seconds() / 60.0
     workflow = "github-actions" in ae
     kind = "workflow bake" if (workflow and subj.startswith("Bake:")) else ("local bake" if subj.startswith("Bake:") else "non-bake commit")
