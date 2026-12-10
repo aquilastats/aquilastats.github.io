@@ -132,7 +132,8 @@ def guard(match_only=False):
         return 4
 
     age = (now() - when).total_seconds() / 60.0
-    workflow = "github-actions" in ae
+    # the workflow commits as "Aquila bake <bake@users.noreply.github.com>"
+    workflow = ("github-actions" in ae) or ("bake@" in ae) or (an == "Aquila bake")
     kind = "workflow bake" if (workflow and subj.startswith("Bake:")) else ("local bake" if subj.startswith("Bake:") else "non-bake commit")
 
     floor = MIN_AGE_MIN
