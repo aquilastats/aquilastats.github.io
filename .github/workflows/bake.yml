@@ -44,6 +44,12 @@ jobs:
       - name: Seed the Arabic-name cache from the published data (local, never committed)
         run: python3 tools/bake_ar_names.py --seed-from-published
 
+      # The Premier League dataset behind data/data.js and its header stamp.
+      # No `|| true` on purpose: if this step cannot run on the runner, the job
+      # must fail loudly instead of quietly serving a stale PL header.
+      - name: Refresh the Premier League dataset and header stamp
+        run: python3 tools/update_data.py
+
       - name: Bake leagues
         run: python3 tools/bake_leagues.py --mode=${{ steps.mode.outputs.mode }}
 
