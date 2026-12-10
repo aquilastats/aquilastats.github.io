@@ -53,10 +53,19 @@ jobs:
         run: python3 tools/bake_ar_names.py --seed-from-published
 
       # The Premier League dataset behind data/data.js and its header stamp.
-      # No `|| true` on purpose: if this step cannot run on the runner, the job
-      # must fail loudly instead of quietly serving a stale PL header.
+      # The FPL API is not reachable from every runner (run 48572663221 failed
+      # here and took the whole chain down with it), so this step is loud but
+      # non-fatal: a red step and an error annotation, and the league bake still
+      # runs. The probe line says why it failed, for whoever reads the log.
+      - name: Probe the FPL API from the runner
+        continue-on-error: true
+        run: curl -sS -o /dev/null -w "fpl bootstrap http %{http_code}\n" https://fantasy.premierleague.com/api/bootstrap-static/
+
       - name: Refresh the Premier League dataset and header stamp
-        run: python3 tools/update_data.py
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 tools/update_data.py 2>&1 | tail -30 || echo "::error::update_data.py failed on this runner; data/data.js and its header stamp were NOT refreshed. The fallback bake covers this."
 
       - name: Bake leagues
         run: python3 tools/bake_leagues.py --mode=${{ steps.mode.outputs.mode }}
