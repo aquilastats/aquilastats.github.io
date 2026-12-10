@@ -9,12 +9,22 @@ ambiguous it skips, and every skip is written to the log with its reason, so a
 stale site can be explained later instead of guessed at.
 
 Stages are separate so each one fits inside a short command window:
-  --guard    decide whether this wake should bake at all
-  --part1    refresh the PL dataset, then bake the leagues
-  --part2    names, extras, search index, exclusions, FPL squads, preflight
-  --commit   bump the cache version, commit, push (never forced)
+  --guard        decide whether this wake should bake at all
+  --part1        refresh the PL dataset
+  --leagues      bake every competition
+  --part2        names, extras, search index, exclusions, FPL squads, preflight
+  --commit       bump the cache version, commit, push (never forced)
+  --chain        guard, then the whole chain, then one commit
+  --chain-match  the same, but only inside a match window
 
-Exit codes: 0 done, 3 retry this stage, 4 stopped by the guard.
+The leagues bake now takes longer than a short command window, so the chain is
+meant to run detached with AQ_LEAGUES_TIMEOUT (default 240 s). It commits only
+when the league files, index.js and today.js were all written in the same run:
+a stamp that moves while the pages it labels are a run behind is worse than a
+stamp a few minutes later.
+
+Exit codes: 0 done, 3 retry this stage, 4 stopped by the guard, 5 chain aborted
+with nothing committed.
 """
 import datetime
 import json
@@ -34,6 +44,10 @@ MATCH_LEAD_MIN = 30
 MATCH_TAIL_MIN = 150
 SSH = os.path.expanduser("~/.ssh/aquila_pages2")
 GIT_ENV = dict(os.environ, GIT_SSH_COMMAND="ssh -i %s -o IdentitiesOnly=yes -o StrictHostKeyChecking=no" % SSH)
+LEAGUES_TIMEOUT = int(os.environ.get("AQ_LEAGUES_TIMEOUT", "240"))
+CHAIN_STATE = os.environ.get("AQ_CHAIN_STATE", "/downloads/aq-chain-state.json")
+CHAIN_RESULT = os.environ.get("AQ_CHAIN_RESULT", "/downloads/aq-chain-result.json")
+LOCK = os.environ.get("AQ_CHAIN_LOCK", "/downloads/aq-chain.lock")
 
 
 def now():
@@ -214,14 +228,109 @@ def stage(name, cmd, timeout, expect=None):
     return 0
 
 
+def read_chain_state():
+    try:
+        with open(CHAIN_STATE, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def write_chain_state(st):
+    with open(CHAIN_STATE, "w", encoding="utf-8") as f:
+        json.dump(st, f, indent=1)
+
+
+def chain_complete():
+    """Were the league files, index and today written by this same run?
+
+    The commit is the one step that makes a stamp visible, so it is the step
+    that checks. A run that fetched every competition but died before the index
+    and the digest were rewritten must leave the previous commit live.
+    """
+    st = read_chain_state()
+    started, ok_at = st.get("chain_started"), st.get("leagues_ok")
+    if not started or not ok_at:
+        return False, "no finished bake in this run (chain_started=%s, leagues_ok=%s)" % (started, ok_at)
+    try:
+        t0 = datetime.datetime.fromisoformat(started)
+        t1 = datetime.datetime.fromisoformat(ok_at)
+    except ValueError:
+        return False, "unreadable chain state"
+    if t1 < t0:
+        return False, "the bake finished before this run started"
+    age = (now() - t1).total_seconds() / 60.0
+    if age > 60:
+        return False, "the bake finished %.0f min ago" % age
+    for rel in ("data/leagues/index.js", "data/leagues/today.js"):
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            return False, "%s is missing" % rel
+        wrote = datetime.datetime.fromtimestamp(os.path.getmtime(path), datetime.timezone.utc)
+        if wrote < t0:
+            return False, "%s was not written by this run (%.0f min older)" % (
+                rel, (t0 - wrote).total_seconds() / 60.0)
+    return True, "league files, index and today written in the same run"
+
+
+def acquire_lock():
+    try:
+        with open(LOCK, encoding="utf-8") as f:
+            held = json.load(f)
+        pid = int(held.get("pid") or 0)
+        started = datetime.datetime.fromisoformat(held["started"])
+        alive = False
+        if pid:
+            try:
+                os.kill(pid, 0)
+                alive = True
+            except OSError:
+                alive = False
+        if alive and (now() - started).total_seconds() < 45 * 60:
+            log("chain: another chain is running (pid %d since %s), leaving it alone"
+                % (pid, held["started"]))
+            return None
+        log("chain: taking over a stale lock (pid %d since %s)" % (pid, held.get("started")))
+    except FileNotFoundError:
+        pass
+    except Exception as e:
+        log("chain: unreadable lock (%s), replacing it" % str(e)[:120])
+    # a chain that died can leave bake output in the tree; the guard cannot
+    # fast-forward over that, so drop the partial run before judging freshness.
+    # Only the paths the bake writes, so a hand edit to a tool is never lost.
+    dirty = sh(["git", "status", "--porcelain", "--", "data", "sw.js"], timeout=60).stdout.strip()
+    if dirty:
+        log("chain: discarding %d uncommitted bake path(s) left by an earlier run"
+            % len(dirty.splitlines()))
+        sh(["git", "checkout", "--", "data", "sw.js"], timeout=120)
+    with open(LOCK, "w", encoding="utf-8") as f:
+        json.dump({"pid": os.getpid(), "started": now().isoformat()}, f)
+    return LOCK
+
+
+def release_lock():
+    try:
+        with open(LOCK, encoding="utf-8") as f:
+            if int(json.load(f).get("pid") or 0) != os.getpid():
+                return
+        os.remove(LOCK)
+    except Exception:
+        pass
+
+
 def part1():
     return stage("update_data", ["python3", "tools/update_data.py"], 100, expect="wrote")
 
 
 def leagues():
     # the bake is the one stage that needs the whole window, so it runs alone
-    return stage("bake_leagues", ["python3", "tools/bake_leagues.py", "--mode=live"], 110,
-                 expect="done:")
+    rc = stage("bake_leagues", ["python3", "tools/bake_leagues.py", "--mode=live"],
+               LEAGUES_TIMEOUT, expect="done:")
+    if rc == 0:
+        st = read_chain_state()
+        st["leagues_ok"] = now().isoformat()
+        write_chain_state(st)
+    return rc
 
 
 def part2():
@@ -244,6 +353,10 @@ def part2():
 
 
 def commit():
+    ok, why = chain_complete()
+    if not ok:
+        log("commit REFUSED: %s; the previous commit stays live" % why)
+        return 5
     r = sh(["git", "status", "--porcelain"], timeout=60)
     if not r.stdout.strip():
         log("commit: nothing changed, no push")
@@ -267,8 +380,68 @@ def commit():
     return 0
 
 
+def chain_attempt():
+    rc = part1()
+    if rc:
+        return "update_data", rc
+    rc = leagues()
+    if rc:
+        return "bake_leagues", rc
+    ok, why = chain_complete()
+    if not ok:
+        log("chain: %s" % why)
+        return "index/today", 3
+    rc = part2()
+    if rc:
+        return "part2", rc
+    return None, 0
+
+
+def chain(match_only=False):
+    if acquire_lock() is None:
+        return 4
+    result = {"started": now().isoformat(), "match_only": match_only}
+    try:
+        rc = guard(match_only)
+        if rc:
+            result.update(status="skipped", reason="guard exit %d" % rc)
+            return rc
+        write_chain_state({"chain_started": now().isoformat()})
+        failure, rc = None, 0
+        for attempt in (1, 2):
+            if attempt == 2:
+                log("chain: retrying the whole chain once")
+            failure, rc = chain_attempt()
+            if not failure:
+                break
+            log("chain: attempt %d failed at %s (rc=%d)" % (attempt, failure, rc))
+        if failure:
+            log("chain: ABORTED at %s, nothing committed, the previous commit stays live" % failure)
+            result.update(status="aborted", reason="%s rc=%d" % (failure, rc))
+            return 5
+        rc = commit()
+        if rc:
+            result.update(status="aborted", reason="commit rc=%d" % rc)
+            return 5 if rc != 3 else 3
+        result.update(status="committed",
+                      sha=sh(["git", "rev-parse", "--short", "HEAD"]).stdout.strip())
+        return 0
+    finally:
+        result["finished"] = now().isoformat()
+        try:
+            with open(CHAIN_RESULT, "w", encoding="utf-8") as f:
+                json.dump(result, f, indent=1)
+        except Exception as e:
+            log("chain: could not write the result file: %s" % e)
+        release_lock()
+
+
 if __name__ == "__main__":
     stage_name = sys.argv[1] if len(sys.argv) > 1 else "--guard"
+    if stage_name == "--chain":
+        sys.exit(chain(False))
+    if stage_name == "--chain-match":
+        sys.exit(chain(True))
     fn = {"--guard": guard, "--match-guard": lambda: guard(match_only=True), "--part1": part1,
           "--leagues": leagues, "--part2": part2, "--commit": commit}.get(stage_name)
     if not fn:
