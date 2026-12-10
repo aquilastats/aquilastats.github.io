@@ -114,7 +114,7 @@ def match_window():
     return False, "nearest kickoff %s is %.0f min away" % (near.isoformat(), (near - now_).total_seconds() / 60.0)
 
 
-def guard(match_only=False):
+def guard(match_only=False, force=False):
     r = sh(["git", "fetch", "origin", "--quiet"], timeout=120)
     if r.returncode != 0:
         log("SKIP fetch failed, cannot judge freshness: %s" % (r.stderr or "").strip()[:200])
@@ -181,7 +181,7 @@ def guard(match_only=False):
             % (h[:7], kind, age))
         return 4
 
-    if age < floor and kind == "workflow bake":
+    if not force and age < floor and kind == "workflow bake":
         log("SKIP newest commit %s is a %s %.0f min old, under the %d min floor"
             % (h[:7], kind, age, floor))
         return 4
@@ -197,10 +197,14 @@ def guard(match_only=False):
     except Exception as e:
         log("SKIP cannot read the data stamp on origin/main (%s), so freshness is unknown" % str(e)[:120])
         return 4
-    if data_age < floor:
+    if not force and data_age < floor:
         log("SKIP newest commit %s is a %s %.0f min old but the data stamp %s is only %.0f min old"
             % (h[:7], kind, age, stamp, data_age))
         return 4
+    if force:
+        log("PUSH forced: the age floors are waived, the workflow is idle, newest commit %s "
+            "is a %s %.0f min old and the data stamp %s is %.0f min old"
+            % (h[:7], kind, age, stamp, data_age))
 
     json.dump({"at": now().isoformat(), "base": h, "kind": kind, "age_min": round(age, 1),
                "stamp": stamp, "data_age_min": round(data_age, 1)}, open(STATE, "w"))
@@ -397,12 +401,12 @@ def chain_attempt():
     return None, 0
 
 
-def chain(match_only=False):
+def chain(match_only=False, force=False):
     if acquire_lock() is None:
         return 4
-    result = {"started": now().isoformat(), "match_only": match_only}
+    result = {"started": now().isoformat(), "match_only": match_only, "forced": force}
     try:
-        rc = guard(match_only)
+        rc = guard(match_only, force=force)
         if rc:
             result.update(status="skipped", reason="guard exit %d" % rc)
             return rc
@@ -442,6 +446,10 @@ if __name__ == "__main__":
         sys.exit(chain(False))
     if stage_name == "--chain-match":
         sys.exit(chain(True))
+    if stage_name == "--chain-force":
+        # waives the age floors only; still waits for an idle workflow and still
+        # commits only a whole chain. Used when a run failed and left the stamp stale.
+        sys.exit(chain(False, force=True))
     fn = {"--guard": guard, "--match-guard": lambda: guard(match_only=True), "--part1": part1,
           "--leagues": leagues, "--part2": part2, "--commit": commit}.get(stage_name)
     if not fn:
