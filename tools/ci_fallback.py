@@ -40,7 +40,7 @@ STATE = os.environ.get("AQ_FALLBACK_STATE", "/downloads/aq-fallback-state.json")
 REPO = "aquilastats/aquilastats.github.io"
 MIN_AGE_MIN = 120
 MATCH_AGE_MIN = 25
-MATCH_LEAD_MIN = 45
+MATCH_LEAD_MIN = 70
 MATCH_TAIL_MIN = 150
 SSH = os.path.expanduser("~/.ssh/aquila_pages2")
 GIT_ENV = dict(os.environ, GIT_SSH_COMMAND="ssh -i %s -o IdentitiesOnly=yes -o StrictHostKeyChecking=no" % SSH)
