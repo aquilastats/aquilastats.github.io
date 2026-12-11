@@ -102,11 +102,23 @@ jobs:
       - name: Preflight, every script must parse
         run: python3 tools/preflight.py
 
+      # A real HTML page per competition and per club, plus sitemap.xml and robots.txt, so a
+      # search engine sees the table and the results instead of an empty page.
+      - name: Build the static league and club pages
+        run: python3 tools/build_static.py
+
+      # One stylesheet, and a cache version taken from the files themselves, so a phone can
+      # never be left on an old copy of the site after a deploy.
+      - name: Build the stylesheet bundle and stamp the cache version
+        run: |
+          python3 tools/bundle_css.py
+          python3 tools/stamp_version.py
+
       - name: Commit if changed
         run: |
           git config user.name "Aquila bake"
           git config user.email "bake@users.noreply.github.com"
-          git add data/ img/crests img/leagues img/photos tools/excluded_ids.json tools/squad_cache.json tools/egypt_wikitext.txt tools/photos_cache.json
+          git add data/ img/crests img/leagues img/photos league club sitemap.xml robots.txt css/site.css sw.js *.html tools/excluded_ids.json tools/squad_cache.json tools/egypt_wikitext.txt tools/photos_cache.json
           if git diff --cached --quiet; then
             echo "no changes"
           else
