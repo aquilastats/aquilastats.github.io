@@ -560,3 +560,10 @@ html[data-theme=dark] .moved{color:#c9d4e6}
 .score .dt{opacity:.75}
 .score .bdg.ini{color:var(--navy);font-weight:800;font-size:calc(var(--s,26px)*.36);letter-spacing:.02em;line-height:1}
 @media(max-width:560px){.score{grid-template-columns:1fr auto 1fr;gap:8px;padding:18px 8px}.score .s{font-size:34px}.score .s.ko{font-size:30px}.score .t{font-size:17px}}
+
+/* ---- first paint: an empty <main> shows a quiet skeleton instead of white ---- */
+main:empty::after{content:"";display:block;width:min(760px,92%);height:200px;margin:28px auto;border-radius:14px;
+ background:linear-gradient(90deg,var(--line) 25%,color-mix(in srgb,var(--line) 40%,transparent) 37%,var(--line) 63%);
+ background-size:400% 100%;animation:aq-shimmer 1.3s linear infinite}
+@keyframes aq-shimmer{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){main:empty::after{animation:none;background:var(--line)}}

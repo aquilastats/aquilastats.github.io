@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>weigh2</title><body><pre id="o">pending</pre>
+<script>
+const f=document.createElement("iframe");f.style.cssText="width:1200px;height:900px;border:0";f.src="index.html";
+document.body.appendChild(f);
+f.onload=()=>setTimeout(()=>{
+ const res=f.contentWindow.performance.getEntriesByType("resource").map(r=>({n:r.name.split("/").slice(-2).join("/"),t:r.initiatorType,s:r.transferSize||r.encodedBodySize||0}));
+ res.sort((a,b)=>b.s-a.s);
+ document.getElementById("o").textContent=res.slice(0,12).map(r=>r.s+" B  "+r.t+"  "+r.n).join("\n");
+},3500);
+</script>
