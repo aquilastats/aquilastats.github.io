@@ -1,0 +1,101 @@
+name: Deploy the site from Actions
+
+# NOT ACTIVE YET. This workflow only runs when you start it by hand, because
+# switching the site to it needs one setting changed in the repository first:
+# Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+# Until that is switched, a run of this workflow stops with an error and the
+# live site keeps being served from the main branch exactly as it is today.
+# DEPLOY.md has the whole switch, its trade-offs, and how to undo it.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Resolve the withheld names from the feed (local, never committed)
+        run: python3 tools/resolve_excluded_names.py
+
+      - name: Seed the Arabic-name cache from the published data (local, never committed)
+        run: python3 tools/bake_ar_names.py --seed-from-published
+
+      - name: Probe the FPL API from the runner
+        continue-on-error: true
+        run: curl -sS -o /dev/null -w "fpl bootstrap http %{http_code}\n" https://fantasy.premierleague.com/api/bootstrap-static/
+
+      - name: Refresh the Premier League dataset and header stamp
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 tools/update_data.py 2>&1 | tail -30 || echo "::error::update_data.py failed on this runner; the fallback bake covers this."
+
+      - name: Bake leagues
+        run: python3 tools/bake_leagues.py --mode=live
+
+      - name: Bake squads and match details
+        run: python3 tools/bake_extras.py --what=all
+
+      - name: Apply the owner's club and player exclusions
+        run: python3 tools/build_exclusions.py
+
+      - name: Merge the FPL pool onto the ESPN roster
+        run: python3 tools/bake_pl_squads.py
+
+      - name: Bake the Egyptian table
+        run: python3 tools/bake_egypt.py || true
+
+      - name: Bake the Egyptian league from FIFA
+        run: python3 tools/bake_egypt_fifa.py || true
+
+      - name: Aggregate Egyptian season totals
+        run: python3 tools/bake_egypt_stats.py || true
+
+      - name: Rebuild the search index
+        run: python3 tools/bake_search_extra.py || true
+
+      - name: Player photos
+        run: |
+          python3 tools/bake_photos.py --phase=map || true
+          python3 tools/bake_photos.py --phase=credit || true
+          python3 tools/bake_photos.py --phase=download || true
+          python3 tools/photos_js.py || true
+
+      - name: Preflight, every script must parse
+        run: python3 tools/preflight.py
+
+      - name: Build the stylesheet bundle and stamp the cache version
+        run: |
+          python3 tools/bundle_css.py
+          python3 tools/stamp_version.py
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
