@@ -365,12 +365,12 @@ def commit():
     if not r.stdout.strip():
         log("commit: nothing changed, no push")
         return 0
-    sw = os.path.join(ROOT, "sw.js")
-    s = open(sw, encoding="utf-8").read()
-    m = re.search(r'aq-v(\d+)', s)
-    if m:
-        s = s.replace(m.group(0), "aq-v%d" % (int(m.group(1)) + 1), 1)
-        open(sw, "w", encoding="utf-8").write(s)
+    # The cache version is generated from the files themselves now (tools/stamp_version.py),
+    # and the stylesheet is one bundle (tools/bundle_css.py). Both are cheap and must run
+    # before the commit so a phone cannot stay on an old copy of the shell.
+    stage("static_pages", ["python3", "tools/build_static.py"], 120)
+    stage("css_bundle", ["python3", "tools/bundle_css.py"], 60)
+    stage("stamp_version", ["python3", "tools/stamp_version.py"], 60)
     stamp = now().strftime("%Y-%m-%dT%H:%MZ")
     sh(["git", "add", "-A"], timeout=120, check=True)
     sh(["git", "-c", "user.email=agent@instinct.local", "-c", "user.name=Aquila site",
