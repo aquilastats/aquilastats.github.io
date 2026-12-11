@@ -1,0 +1,96 @@
+/* Aquila Stats - accessibility layer.
+   Loaded last on every page. Focus rings, touch targets, readable minimum sizes,
+   and contrast fixes for the small muted labels. */
+
+/* ---------- keyboard focus: visible on every interactive thing ---------- */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible,
+tr.click:focus-visible,
+.pl:focus-visible,
+.fm-grp:focus-visible{
+  outline:3px solid currentColor;
+  outline-offset:2px;
+  border-radius:3px;
+}
+/* the rows and pitch markers open a panel in place, so they must not look like plain text */
+tr.click:focus-visible,
+.pl:focus-visible{background:#EAE6DB}
+html[data-theme="light"] tr.click:focus-visible,
+html[data-theme="light"] .pl:focus-visible{background:#EFEFEF}
+
+/* ---------- the league group header is a real button ---------- */
+body.fm button.fm-grp{
+  appearance:none;
+  font-family:inherit;
+  font-size:15px;
+  text-align:start;
+  cursor:pointer;
+  width:100%;
+}
+body.fm button.fm-grp:focus-visible{outline-offset:-3px}
+
+/* ---------- readable minimum sizes ----------
+   Body copy and anything you actually read: 14px and up.
+   Micro labels (badges, eyebrow headings, pitch shirts): 12px floor. */
+.note,.na,.small,#updline,.fresh,.legend,.evr .sub,.dbtn span,
+.favrow,.qr a,.sg b,.fxc,.comp>header span{font-size:14px}
+td{font-size:14.5px}
+th{font-size:12.5px}
+.tag,.badge,.pill,.f5 .pill,.stt,.stt.big,.sc.up{font-size:12px}
+.spn small,.spg small,.pc small{font-size:12.5px}
+h2{font-size:14px}
+h3{font-size:13.5px}
+footer{font-size:13px}
+body.fm .fm-row .t{font-size:14.5px}
+body.fm .fm-row .t.ft{font-size:13.5px}
+body.fm .fm-today i{font-size:12.5px}
+body.fm .fm-today .car{font-size:11px}
+body.fm .fm-grp .ct{font-size:13.5px}
+body.fm .fm-grp .chev{font-size:13px}
+body.fm .tabbar a{font-size:12.5px}
+.pitch .pl{font-size:12.5px}
+.pitch .pl .pts{font-size:12px}
+.pitch .pl .gi{font-size:11.5px}
+@media(max-width:560px){.pitch .pl{font-size:12px}}
+/* Arabic sits a touch larger, and never smaller than its Latin counterpart */
+html[dir="rtl"] body{line-height:1.8}
+html[dir="rtl"] .note,html[dir="rtl"] .na,html[dir="rtl"] .small,html[dir="rtl"] .legend,
+html[dir="rtl"] .fresh,html[dir="rtl"] #updline{font-size:15px}
+html[dir="rtl"] td{font-size:15px}
+html[dir="rtl"] th{font-size:13px}
+html[dir="rtl"] body.fm .fm-row .t{font-size:15px}
+
+/* ---------- touch targets: 44px minimum on small screens ---------- */
+@media(max-width:640px){
+  body.fm .fm-pill{height:44px;padding:0 16px}
+  body.fm .fm-ic{width:44px;height:44px}
+  body.fm .fm-grp{height:48px}
+  body.fm .fm-today{min-height:44px}
+  body.fm .tabbar a{padding:8px 0}
+  .star{min-width:44px;min-height:44px}
+  .mtab{min-height:48px}
+  .top .set summary,.top .favlink{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .btn,button.btn{min-height:44px}
+  nav.main a{padding:12px}
+  .fbtn{min-height:44px}
+}
+
+/* ---------- contrast: the small muted greys were below 3:1 ---------- */
+body.fm .tabbar a{color:#6B7280}
+body.fm .star{color:#8A8474}
+body.fm .fm-grp .star{color:#8A8474}
+.pl .gi{background:#5B6678}
+
+/* table headers inside comparison tables and small chips were still 10-11px */
+table.cmp th{font-size:12.5px}
+html[dir="rtl"] table.cmp th{font-size:13px}
+.fxcard .state{font-size:11.5px}
+.chip{font-size:12.5px}
+#log th{font-size:12.5px}
+html[dir="rtl"] #log th{font-size:13px}
+#log table{font-size:14px}

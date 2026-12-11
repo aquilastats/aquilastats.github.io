@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><title>probe2</title><body><pre id="o"></pre>
+<script>
+const out=[];
+function go(){
+ const f=document.createElement("iframe"); f.style.cssText="width:390px;height:900px;border:0";
+ f.src="index.html"; document.body.appendChild(f);
+ f.onload=()=>setTimeout(()=>{
+  const d=f.contentDocument, w=f.contentWindow;
+  const b=d.querySelector(".fm-grp");
+  const before=b.getAttribute("aria-expanded"), rows=d.querySelectorAll(".fm-rows").length;
+  b.click();
+  setTimeout(()=>{
+   const b2=d.querySelector(".fm-grp");
+   out.push("grp click: aria "+before+" -> "+b2.getAttribute("aria-expanded")+", rows "+rows+" -> "+d.querySelectorAll(".fm-rows").length);
+   const pill=d.querySelector(".fm-pill"), ic=d.querySelector(".fm-ic"), grp=d.querySelector(".fm-grp");
+   const h=el=>el?Math.round(el.getBoundingClientRect().height)+"px":"-";
+   out.push("mobile heights: pill "+h(pill)+", icon "+h(ic)+", grp "+h(grp));
+   // keyboard on a clickable table row, tested on the table page in a second frame
+   const f2=document.createElement("iframe"); f2.style.cssText="width:1000px;height:800px;border:0";
+   f2.src="table.html"; document.body.appendChild(f2);
+   f2.onload=()=>setTimeout(()=>{
+     const d2=f2.contentDocument;
+     const row=d2.querySelector("tr.click");
+     if(!row){out.push("no tr.click on table.html");}
+     else{
+       out.push("row tabindex "+row.getAttribute("tabindex")+" role-expanded "+row.getAttribute("aria-expanded"));
+       row.focus(); row.dispatchEvent(new f2.contentWindow.KeyboardEvent("keydown",{key:"Enter",bubbles:true}));
+       setTimeout(()=>{
+         out.push("after Enter: detail rows "+d2.querySelectorAll("tr.detail").length+", aria "+row.getAttribute("aria-expanded"));
+         document.getElementById("o").textContent=out.join("\n");
+       },400);
+     }
+   },2500);
+  },600);
+ },2500);
+}
+go();
+</script>
