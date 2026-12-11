@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquila Stats · Leagues</title><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/v3.css?v=65"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"><link rel="stylesheet" href="css/pagehead.css?v=1"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Competitions: tables, fixtures and squads · Aquila Stats</title><meta name="description" content="Tables, fixtures, results, squads and top scorers for 77 competitions in 41 countries, 10 of them women's competitions."><link rel="canonical" href="https://aquilastats.github.io/leagues.html"><meta property="og:title" content="Competitions: tables, fixtures and squads · Aquila Stats"><meta property="og:description" content="Tables, fixtures, results, squads and top scorers for 77 competitions in 41 countries, 10 of them women's competitions."><meta property="og:image" content="https://aquilastats.github.io/img/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Aquila Stats: the eagle and the wordmark on navy"><meta property="og:type" content="website"><meta property="og:url" content="https://aquilastats.github.io/leagues.html"><meta property="og:site_name" content="Aquila Stats"><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/v3.css?v=65"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"><link rel="stylesheet" href="css/pagehead.css?v=1"></head><body><noscript><div style="max-width:640px;margin:24px auto;padding:16px 18px;border-radius:12px;background:#F4F1EA;color:#0B1F3A;border:1px solid #D6D1C4;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"><p style="margin:0 0 10px"><b>This site needs JavaScript.</b> Tables, fixtures, results and squads are built in your browser from a data snapshot, so without it the page stays empty. <a href="about.html" style="color:#0B1F3A">About the data</a> explains where the numbers come from.</p><p lang="ar" dir="rtl" style="margin:0">يحتاج هذا الموقع إلى تشغيل JavaScript. الجداول والمباريات والنتائج تُبنى داخل المتصفح من نسخة بيانات، ولا يظهر شيء بدونها.</p></div></noscript>
 <main id="m"></main>
 <script src="data/data.js"></script><script src="data/images.js"></script><script src="data/leagues/index.js"></script><script src="js/teamcolors.js"></script><script src="js/store.js"></script><script src="js/ar.js"></script><script src="js/i18n.js"></script><script src="js/config.js"></script><script src="data/ar_clubs.js"></script>
 <script src="data/excluded.js"></script><script src="js/common.js"></script>
@@ -28,14 +28,14 @@ function countryMap(){
 function renderCountries(){
  const g=countryMap();
  const keys=Object.keys(g).sort((a,b)=>cname(a).localeCompare(cname(b),AR()?"ar":"en"));
- AQ.title(T("Leagues")+" · Aquila Stats");
+ AQ.title(T("Leagues"));
  m.innerHTML=`<div class="board solid"><div class="in"><div class="pagehead"><div><h1>${T("Leagues")}</h1><div class="meta">${keys.length} ${T("countries")}</div></div></div></div></div>
   <div class="in"><div class="cwrap">${keys.map(k=>`<a class="crow" href="?c=${encodeURIComponent(k)}"><span class="cnm">${E(cname(k))}</span><span class="cct">${g[k].length}</span><span class="chev">\u203a</span></a>`).join("")}</div></div>`;
 }
 function renderCountry(c){
  const g=countryMap();
  const list=(g[c]||[]).slice().sort((a,b)=>((a.tier||9)-(b.tier||9))||(((AR()&&a.ar)||a.name).localeCompare((AR()&&b.ar)||b.name,AR()?"ar":"en")));
- AQ.title(cname(c)+" · Aquila Stats");
+ AQ.title(cname(c));
  m.innerHTML=`<div class="board solid"><div class="in"><div class="pagehead"><div><h1>${E(cname(c))}</h1><div class="meta"><a href="leagues.html">${T("All countries")}</a></div></div></div></div></div>
   <div class="in"><div class="cwrap">${list.length?list.map(l=>`<a class="crow" href="${l.code==="egypt"?"egypt.html":"?l="+l.code}">${l.logo?`<img class="mk-l" src="${l.logo}" alt="" loading="lazy" onerror="this.remove()">`:""}<span class="cnm">${E((AR()&&l.ar)||l.name)}</span><span class="cct">${E(season(l.season)||"")}</span><span class="chev">\u203a</span></a>`).join(""):`<div class="crow">${T("None.")}</div>`}</div></div>`;
 }
@@ -204,12 +204,12 @@ function load(){
  if(country&&!codeParam){renderCountry(country);return}
  if(code==="egypt"){location.replace("egypt.html");return}
  if(code==="pl"){
-  L=plData();AQ.title(T("Premier League")+" · Aquila Stats");render();
+  L=plData();AQ.title(T("Premier League"));render();
   if(tab==="table"&&!PLQ)plNotes().then(map=>{if(map&&tab==="table"){L=plData();render()}});
   return}
  const s=document.createElement("script");s.src="data/leagues/"+code+".js";
  s.onload=()=>{L=(window.AQ_LEAGUES||{})[code];if(!L){m.innerHTML=`<div class="empty">${T("This competition has no data yet.")}</div>`;return}
-  AQ.title(((AR()&&L.ar)||L.name)+" · Aquila Stats");render()};
+  AQ.title(((AR()&&L.ar)||L.name));render()};
  s.onerror=()=>{m.innerHTML=`<div class="empty">${T("This competition has no data yet.")}</div>`};
  document.head.appendChild(s)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;tab=b.dataset.tab;

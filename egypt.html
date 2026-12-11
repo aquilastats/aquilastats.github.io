@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aquila Stats · Egyptian Premier League</title><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/v3.css?v=65"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"><link rel="stylesheet" href="css/pagehead.css?v=1"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Egyptian Premier League table and scorers · Aquila Stats</title><meta name="description" content="The Egyptian Premier League table, top scorers and this season's results, kept up to date from public sources."><link rel="canonical" href="https://aquilastats.github.io/egypt.html"><meta property="og:title" content="Egyptian Premier League table and scorers · Aquila Stats"><meta property="og:description" content="The Egyptian Premier League table, top scorers and this season's results, kept up to date from public sources."><meta property="og:image" content="https://aquilastats.github.io/img/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Aquila Stats: the eagle and the wordmark on navy"><meta property="og:type" content="website"><meta property="og:url" content="https://aquilastats.github.io/egypt.html"><meta property="og:site_name" content="Aquila Stats"><link rel="icon" href="img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B1F3A"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/v3.css?v=65"><script src="js/boot.js"></script><link rel="stylesheet" href="css/light.css?v=4"><link rel="stylesheet" href="css/pagehead.css?v=1"></head><body><noscript><div style="max-width:640px;margin:24px auto;padding:16px 18px;border-radius:12px;background:#F4F1EA;color:#0B1F3A;border:1px solid #D6D1C4;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"><p style="margin:0 0 10px"><b>This site needs JavaScript.</b> Tables, fixtures, results and squads are built in your browser from a data snapshot, so without it the page stays empty. <a href="about.html" style="color:#0B1F3A">About the data</a> explains where the numbers come from.</p><p lang="ar" dir="rtl" style="margin:0">يحتاج هذا الموقع إلى تشغيل JavaScript. الجداول والمباريات والنتائج تُبنى داخل المتصفح من نسخة بيانات، ولا يظهر شيء بدونها.</p></div></noscript>
 <main id="m"></main>
 <script src="data/data.js"></script><script src="data/images.js"></script><script src="data/leagues/index.js"></script><script src="js/teamcolors.js"></script><script src="js/store.js"></script><script src="js/ar.js"></script><script src="js/i18n.js"></script><script src="js/config.js"></script><script src="data/excluded.js"></script><script src="data/ar_clubs.js"></script><script src="js/common.js"></script>
 <script src="data/egypt_fifa.js"></script>
@@ -75,7 +75,7 @@ function renderLeague(F){
    ${past.map(r=>egRow(F,r,true)).join("")||`<p class="na">${T("No results yet this season.")}</p>`}</div>`+
   tableCard()+leaderCard()+
   srcCard(F);
- AQ.title(((AR()?"الدوري المصري":(F.name||"Egyptian Premier League")))+" · Aquila Stats");
+ AQ.title(((AR()?"الدوري المصري":(F.name||"Egyptian Premier League"))));
 }
 function luList(side,goals,cards){
  const rows=p=>`<li><span class="n" dir="ltr">${p.num||""}</span><span class="pn">${E(p.n)}${p.cap?' <em class="cap">C</em>':""}</span>
@@ -116,7 +116,7 @@ function renderMatch(F,id){
  m.innerHTML=hero(F,`${tn(F,r.h)} ${done?dg(hs)+" - "+dg(as):""} ${tn(F,r.a)}`,E(meta))+
   `<div class="card"><div class="mv"><div class="t">${E(tn(F,r.h))}</div><div class="sc">${done?`${dg(hs)} - ${dg(as)}`:E(tstr(r.d))}</div><div class="t a">${E(tn(F,r.a))}</div></div>
    <p class="na">${done?T("Full time"):T("Not started")} · ${E(dstr(r.d))}</p></div>`+body+srcCard(F);
- AQ.title(`${tn(F,r.h)} - ${tn(F,r.a)} · Aquila Stats`);
+ AQ.title(`${tn(F,r.h)} - ${tn(F,r.a)}`);
 }
 const POS={0:"Goalkeeper",1:"Defender",2:"Midfielder",3:"Forward",6:"Forward"};
 function renderPlayer(F,pid){
@@ -136,7 +136,7 @@ function renderPlayer(F,pid){
    <p class="na">${T("Appearances, starts, goals and cards come from the FIFA match sheets. Minutes are worked out from substitutions against 90 minutes a match, so stoppage time is not counted. The free feed has no assists, shots, passes or expected goals for this league, and none are shown.")}</p>${credit}</div>
   `+
   srcCard(F);
- AQ.title(p.n+" · Aquila Stats");
+ AQ.title(p.n);
 }
 function renderWiki(){
  const D=window.AQ_EGYPT;
@@ -155,7 +155,7 @@ function renderWiki(){
   <div class="card"><h3 style="margin-top:0">${T("About this page")}</h3>
    <p class="na">${T("The FIFA feed could not be reached at the last bake, so this page falls back to the table copied from the English Wikipedia article and edited by hand. No fixtures and no live scores.")}</p>
    <p class="na">${T("Wikipedia last updated")} <bdi class="stamp nowrap">${E(D.updated||"")}</bdi>${D.source?" · "+E(D.source):""}</p></div>`;
- AQ.title(((AR()&&D.ar)||D.name)+" · Aquila Stats");
+ AQ.title(((AR()&&D.ar)||D.name));
 }
 function render(){
  const F=window.AQ_EGY_FIFA;

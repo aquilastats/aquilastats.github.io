@@ -22,7 +22,6 @@ body.fm .fm-ic{width:36px;height:36px;display:inline-flex;align-items:center;jus
 body.fm .fm-ic svg{width:21px;height:21px}
 
 /* Ad slot: same position and size as the banner FotMob serves, left empty. */
-body.fm .fm-ad{height:50px;background:#F5F5F5;margin:20px 12px 12px;border-radius:6px;display:block}
 
 body.fm .fm-date{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #EFEFEF;border-radius:12px;height:44px;margin:0 12px 8px;padding:0 4px}
 body.fm .fm-date button{border:0;background:none;font:inherit;color:#222;cursor:pointer}
