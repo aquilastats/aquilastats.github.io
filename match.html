@@ -33,10 +33,27 @@ function scorers(side){
  const who=g.map(x=>{const p=AQ.P(x[0]);return E(p?p.n:"?")+(x[1]>1?" \u00d7"+x[1]:"")}).join(", ");
  return`<small class="scr">${who}</small>`}
 function head(h,a,s){
- const pl=s.k==="ft"||s.k==="live";
- return`<div class="score" style="--hc:${tint(h.id)};--ac:${tint(a.id)}"><div class="t"><div class="bgbox">${AQ.badge(h.id,84)}</div><a href="team.html?id=${h.id}">${E(AQ.cnm(h))}</a><small>${AQ.formHtml(AQ.form(h.id))}</small>${scorers("h")}</div>
- <div><div class="s${pl?"":" up"}">${pl?(f.hs==null?"-":f.hs)+" - "+(f.as==null?"-":f.as):f.ko?AQ.timeLocal(f.ko):"v"}</div><span class="stt big ${s.k}"${s.note?` title="${E(s.note)}"`:""}>${s.k==="live"?"<i></i>":""}${E(s.label)}</span><small>${f.ko?new Date(f.ko).toLocaleDateString(AQ_LOC(),{weekday:"long",day:"numeric",month:"long"}):T("Date to be confirmed")}</small><small>${f.gw?T("Gameweek {n}",{n:f.gw}):""}</small></div>
- <div class="t"><div class="bgbox">${AQ.badge(a.id,84)}</div><a href="team.html?id=${a.id}">${E(AQ.cnm(a))}</a><small>${AQ.formHtml(AQ.form(a.id))}</small>${scorers("a")}</div></div>`}
+ const st=hstat(s),played=s.k==="ft"||s.k==="live";
+ const comp=T("pl")+(f.gw?" \u00b7 "+T("gw",{n:f.gw}):"");
+ const day=f.ko?new Date(f.ko).toLocaleDateString(AQ_LOC(),{weekday:"long",day:"numeric",month:"long"}):T("Date to be confirmed");
+ // A kickoff that has not happened yet reads as a time in Cairo, not a device time:
+ // the reader is usually in Cairo and the fixture list is written in UTC.
+ const mid=played
+  ?`<div class="s">${f.hs==null?"-":f.hs} - ${f.as==null?"-":f.as}</div>`
+  :`<div class="s ko">${f.ko?koCairo(f.ko):T("TBC")}</div><small class="tz">${T("Cairo time")}</small>`;
+ return`<div class="score" style="--hc:${tint(h.id)};--ac:${tint(a.id)}"><div class="t"><div class="bgbox">${crest(h.id,84)}</div><a href="team.html?id=${h.id}">${E(AQ.cnm(h))}</a><small>${AQ.formHtml(AQ.form(h.id))}</small>${scorers("h")}</div>
+ <div class="mid">${mid}<span class="stt big ${st.k}"${st.note?` title="${E(st.note)}"`:""}>${st.k==="live"?"<i></i>":""}${E(st.label)}</span><small class="mcomp">${E(comp)}</small><small class="dt">${day}</small></div>
+ <div class="t"><div class="bgbox">${crest(a.id,84)}</div><a href="team.html?id=${a.id}">${E(AQ.cnm(a))}</a><small>${AQ.formHtml(AQ.form(a.id))}</small>${scorers("a")}</div></div>`}
+function koCairo(iso){try{return new Date(iso).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Africa/Cairo"})}catch(e){return AQ.timeLocal(iso)}}
+// A club with no crest keeps its box and shows its initials instead of an empty square.
+function crest(tid,size){
+ const b=AQ.badge(tid,size);
+ if(b.indexOf("<img")>=0)return b;
+ const t=AQ.T(tid)||{},w=(t.n||"?").trim().split(/\s+/);
+ const ini=t.s||((w[0]||"")[0]+(w.length>1?w[w.length-1][0]:"")).toUpperCase();
+ return`<span class="bdg ini" style="--s:${size}px" aria-hidden="true">${E(ini)}</span>`}
+// The snapshot marks the 45th minute as played while the teams are still in the tunnel.
+function hstat(s){return s.k==="live"&&f.min===45?{k:"live",label:T("Half time"),note:s.note}:s}
 function events(h,a){
  const rows=[];
  [["h",h],["a",a]].forEach(([s,t])=>{
