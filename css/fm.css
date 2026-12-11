@@ -1,5 +1,5 @@
-/* FotMob-metric presentation for the match list screens.
-   Geometry measured from FotMob at 390x844 CSS px: 56px header, 100px ad frame,
+/* The match-list presentation: a compact card per competition with a sticky date bar.
+   Geometry fixed at 390x844 CSS px for the phone layout: 56px header, 100px banner slot,
    44px date card, 32px filter pills, 40px group band, 48px rows, 50px tab bar.
    Colours sampled from the same capture: page #FAFAFA, surfaces #FFFFFF,
    group band #F5F5F5, hairline #EFEFEF, text #222, secondary #6B7280. */
@@ -21,7 +21,7 @@ body.fm .top .set summary{color:#222}
 body.fm .fm-ic{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;color:#222;cursor:pointer}
 body.fm .fm-ic svg{width:21px;height:21px}
 
-/* Ad slot: same position and size as the banner FotMob serves, left empty. */
+/* Banner slot under the header, kept for layout rhythm and left empty. */
 
 body.fm .fm-date{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #EFEFEF;border-radius:12px;height:44px;margin:0 12px 8px;padding:0 4px}
 body.fm .fm-date button{border:0;background:none;font:inherit;color:#222;cursor:pointer}
@@ -58,7 +58,7 @@ body.fm .fm-row img{width:20px;height:20px;object-fit:contain}
 body.fm .fm-row.win .h,body.fm .fm-row.win .a{font-weight:700}
 body.fm .fm-empty{background:#fff;padding:18px 12px;color:#6B7280;font-size:14px}
 
-/* Bottom tabs: three, with FotMob's height, icon size and label treatment. */
+/* Bottom tabs: three, with a fixed height, icon size and label treatment. */
 body.fm .tabbar{background:#fff;border-top:1px solid #EFEFEF;height:50px}
 body.fm .tabbar a{color:#9AA0A6;font-size:11px;gap:3px;padding:5px 0}
 body.fm .tabbar a.on{color:#111}
