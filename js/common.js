@@ -11,10 +11,10 @@ AQ.qs=k=>new URLSearchParams(location.search).get(k);
 AQ.money=c=>"£"+(c/10).toFixed(1)+"m";
 AQ.fmtDate=(iso,withTime)=>{if(!iso)return"TBC";const d=new Date(iso);const o={weekday:"short",day:"numeric",month:"short"};if(withTime){o.hour="2-digit";o.minute="2-digit"}return d.toLocaleString(AQ_LOC(),o)};
 const IMG=window.AQ_IMG||{badges:[],photos:[]};const HW=new Set(IMG.white||[]);const HB=new Set(IMG.badges),HP=new Set(IMG.photos);
-AQ.badge=(tid,size)=>{const t=TM[tid],s=size||26;if(!AQ.crestOK(tid))return`<span class="bdg" style="--s:${s}px"></span>`;if(!t||!HB.has(t.code))return`<span class="bdg" style="--s:${s}px"></span>`;return`<span class="bdg${HW.has(t.code)?" w":""}" style="--s:${s}px"><img src="img/badges/${t.code}.png" alt="" width="${s}" height="${s}" loading="lazy" decoding="async" onerror="this.remove()"></span>`};
+AQ.badge=(tid,size)=>{const t=TM[tid],s=size||26;if(!AQ.crestOK(tid))return`<span class="bdg" style="--s:${s}px"></span>`;if(!t||!HB.has(t.code))return`<span class="bdg" style="--s:${s}px"></span>`;return`<span class="bdg${HW.has(t.code)?" w":""}" style="--s:${s}px"><img src="img/badges/${t.code}.png" alt="" width="${s}" height="${s}" loading="lazy" decoding="async"></span>`};
 AQ.initials=p=>{const w=p.fn.split(/\s+/).filter(Boolean);return((w[0]||"")[0]+(w.length>1?w[w.length-1][0]:"")).toUpperCase()};
 AQ.hasPhoto=(id)=>HP.has(id);
-AQ.photo=(p,size)=>{const s=size||28;return`<span class="ph" style="--s:${s}px"><i>${AQ.esc(AQ.initials(p))}</i>${HP.has(p.photo)?`<img src="img/players/${p.photo}.png" alt="" width="${s}" height="${s}" loading="lazy" decoding="async" onerror="this.remove()">`:""}</span>`};
+AQ.photo=(p,size)=>{const s=size||28;return`<span class="ph" style="--s:${s}px"><i>${AQ.esc(AQ.initials(p))}</i>${HP.has(p.photo)?`<img src="img/players/${p.photo}.png" alt="" width="${s}" height="${s}" loading="lazy" decoding="async">`:""}</span>`};
 AQ.fixture=id=>D.fixtures.find(f=>f.id==id);
 AQ.played=f=>f.fin&&f.hs!=null;
 AQ.teamFixtures=tid=>D.fixtures.filter(f=>f.h==tid||f.a==tid).sort((a,b)=>(a.ko||"").localeCompare(b.ko||""));
@@ -83,6 +83,11 @@ AQ.settings=()=>{const box=document.querySelector(".top .in"),l=AQ_STORE.get("la
  box.addEventListener("click",e=>{const a=e.target.closest("[data-lang]"),b=e.target.closest("[data-theme-set]");if(a){AQ_STORE.set("lang",a.dataset.lang);location.reload()}if(b){AQ_STORE.set("theme",b.dataset.themeSet);location.reload()}})};
 // A snapshot older than six hours means the bake has not run: say so plainly instead of
 // showing yesterday's scores as if they were today's.
+// A crest or photo that 404s is dropped once, here, instead of in an inline attribute.
+// (Registered on the capture phase: image errors do not bubble.)
+if(!window.aqImgFail){window.aqImgFail=1;document.addEventListener("error",e=>{
+ const t=e.target;if(t&&t.tagName==="IMG"&&!t.dataset.keep)t.remove();
+},true)}
 AQ.staleBanner=()=>{
  const D=window.AQ&&AQ.D;if(!D||!D.updated||document.querySelector(".stale-bar"))return;
  const iso=String(D.updated).replace(/\s*UTC$/,"").replace(" ","T")+"Z",d=new Date(iso);
@@ -223,7 +228,7 @@ AQ.plCard=(r,teamId,code)=>{
  const ph=has?AQ.photo(AQ.P(r.f),56):`<span class="ph2" aria-hidden="true">${AQ.esc((nm||"?").slice(0,1))}</span>`;
  return `<a class="pc" href="${href}">${ph}<span class="pcn"><b>${AQ.esc(nm)}</b><small>${r.num?"#"+r.num+" · ":""}${r.pos||""}</small></span>${nums}</a>`;
 };
-AQ.playerCard=p=>`<a class="pc" href="player.html?id=${p.id}">${AQ.photo(p,56)}<span class="pcn"><b>${AQ.esc(AQ.plName(p))}</b><small>${p.sn?"#"+p.sn+" · ":""}${p.p}</small></span><span class="pcs"><b>${p.g}</b><small>${AQ.t("G")}</small></span><span class="pcs"><b>${p.a}</b><small>${AQ.t("A")}</small></span><span class="pcs"><b>${p.m}</b><small>${AQ.t("Min")}</small></span></a>`;
+AQ.playerCard=p=>`<a class="pc" href="player.html?id=${p.id}">${AQ.photo(p,56)}<span class="pcn"><b>${AQ.esc(AQ.plName(p))}</b><small>${p.sn?"#"+AQ.esc(p.sn)+" · ":""}${p.p}</small></span><span class="pcs"><b>${p.g}</b><small>${AQ.t("G")}</small></span><span class="pcs"><b>${p.a}</b><small>${AQ.t("A")}</small></span><span class="pcs"><b>${p.m}</b><small>${AQ.t("Min")}</small></span></a>`;
 
 // ---- Per-gameweek detail files, loaded only when a page needs them ----
 AQ._gw={};
