@@ -81,6 +81,20 @@ AQ.bindPlayers=root=>{root.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.
 AQ.settings=()=>{const box=document.querySelector(".top .in"),l=AQ_STORE.get("lang","ar"),th=AQ_STORE.get("theme","dark");
  box.insertAdjacentHTML("beforeend",`<details class="set"><summary aria-label="${AQ.esc(AQ.t("Settings"))}" title="${AQ.esc(AQ.t("Settings"))}">&#9881;</summary><div class="setp"><div class="sg"><b>${AQ.t("Language")}</b><button data-lang="ar" class="${l==="ar"?"on":""}">العربية</button><button data-lang="en" class="${l==="en"?"on":""}">English</button></div><div class="sg"><b>${AQ.t("Theme")}</b>${["dark","light","system"].map(x=>`<button data-theme-set="${x}" class="${th===x?"on":""}">${AQ.t(x[0].toUpperCase()+x.slice(1))}</button>`).join("")}</div></div></details>`);
  box.addEventListener("click",e=>{const a=e.target.closest("[data-lang]"),b=e.target.closest("[data-theme-set]");if(a){AQ_STORE.set("lang",a.dataset.lang);location.reload()}if(b){AQ_STORE.set("theme",b.dataset.themeSet);location.reload()}})};
+// A snapshot older than six hours means the bake has not run: say so plainly instead of
+// showing yesterday's scores as if they were today's.
+AQ.staleBanner=()=>{
+ const D=window.AQ&&AQ.D;if(!D||!D.updated||document.querySelector(".stale-bar"))return;
+ const iso=String(D.updated).replace(/\s*UTC$/,"").replace(" ","T")+"Z",d=new Date(iso);
+ if(isNaN(d))return;
+ const hours=(Date.now()-d.getTime())/3600000;if(hours<6)return;
+ const t=d.toLocaleString(AQ_LOC(),{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+ const ar=AQ_I18N.lang()==="ar";
+ const el=document.createElement("div");
+ el.className="offb stale-bar";el.setAttribute("role","status");
+ el.textContent=ar?`البيانات آخر تحديث ${t} - منذ أكثر من ست ساعات، وقد تنقص نتائج اليوم.`:`Data last updated ${t} - more than six hours ago, so today's scores may be missing.`;
+ document.body.insertBefore(el,document.body.firstChild);
+};
 AQ.layout=(active)=>{
  const links=[["index.html",AQ.t("nav.home")],["leagues.html",AQ.t("nav.leagues")],["favourites.html",AQ.t("nav.fav")]];
  document.body.insertAdjacentHTML("afterbegin",`<header class="top"><div class="in"><a class="brand" href="index.html" aria-label="Aquila Stats"><img src="img/wordmark-cream.png" alt="Aquila" class="wm"></a><nav class="main">${links.map(l=>`<a href="${l[0]}" class="${l[0]===active?"on":""}">${l[1]}</a>`).join("")}</nav></div></header>`);
@@ -182,6 +196,7 @@ AQ.src=t=>{const e=document.getElementById("fsrc");if(e)e.textContent=t};
  },120)})(); // AQ_SRC_SET
 
  document.body.insertAdjacentHTML("beforeend",`<footer><div class="in"><img src="img/wordmark-cream.png" alt="Aquila" class="fwm"><br><span id="fsrc">${AQ.t("footer",{d:"\u2066"+AQ.esc(D.updated)+"\u2069",g:D.gw})}</span> <a href="about.html">${AQ.t("nav.data")}</a> · <a href="quiz.html">${AQ.t("nav.quiz")}</a> · <a href="favourites.html">${AQ.t("t.fav")}</a> · <a href="links.html">${AQ.t("brand")}</a>. ${AQ.t("footer2")}</div></footer>`);
+ AQ.staleBanner();
 };
 AQ.fxRow=(f,i)=>{
  const h=AQ.T(f.h),a=AQ.T(f.a),s=AQ.status(f),pl=s.k==="ft"||s.k==="live";

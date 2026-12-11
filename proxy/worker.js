@@ -10,7 +10,11 @@ const ALLOWED = [
   /^\/api\/event\/\d{1,2}\/live\/$/,
   /^\/api\/element-summary\/\d{1,4}\/$/
 ];
-const TTL = 20; // seconds
+// 30 seconds: the FPL API refreshes about once a minute, so a shorter edge cache
+// only multiplies upstream calls. A tab polls once a minute while a match is in
+// progress and not at all otherwise, so the free 100k/day budget is spent on live
+// minutes rather than on idle visitors.
+const TTL = 30; // seconds
 
 export default {
   async fetch(req, env) {

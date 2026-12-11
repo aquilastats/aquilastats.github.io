@@ -23,7 +23,7 @@ async function tick(){
  timer=null;
  if(document.hidden)return;           // resumed by visibilitychange
  let delay=C.POLL_MS;
- try{const ch=await pull();cbs.forEach(f=>f(ch))}
+ try{const ch=await pull();L.same=ch?0:(L.same||0)+1;if(!ch&&L.same>10)delay=Math.min(delay*2,90000);cbs.forEach(f=>f(ch))}
  catch(err){L.fails++;L.source="snapshot";L.error=err.status?("proxy answered "+err.status):"proxy unreachable";delay=Math.min(C.POLL_MS*Math.pow(2,L.fails),C.MAX_BACKOFF_MS);if(err.retry)delay=Math.max(delay,err.retry*1000);cbs.forEach(f=>f(0))}
  timer=setTimeout(tick,delay);
 }

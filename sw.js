@@ -1,9 +1,86 @@
-/* Caches the app shell so the site opens offline. Data files go network-first so a new snapshot wins when online. */
-const V="aq-v129",SHELL=["index.html","links.html","match.html","table.html","team.html","player.html","favourites.html","about.html","matches.html","leagues.html","club.html","fixture.html","p.html","egypt.html","quiz.html","offline.html","css/style.css","css/v3.css","css/pagehead.css","js/boot.js","js/store.js","js/ar.js","js/i18n.js","js/config.js","js/common.js","js/live.js","js/search.js","js/teamcolors.js","js/teamcolors2.js","fonts/roboto-400.woff2","fonts/roboto-500.woff2","fonts/roboto-700.woff2","data/data.js","data/images.js","data/ar_clubs.js","data/leagues/today.js","data/photos.js","data/pl_squads.js","data/egypt_fifa.js","data/egypt_stats.js","img/leagues/egypt.png","img/silhouette.svg","data/leagues/index.js","img/wordmark-cream.png","img/eagle-cream.png","img/favicon.png","img/pl-mark.png","fonts/inter-latin.woff2","fonts/inter-latin-ext.woff2","fonts/noto-ar-Regular.woff2","fonts/noto-ar-Bold.woff2","manifest.webmanifest"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener("fetch",e=>{
- const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);if(u.origin!==location.origin)return;
- const net=/\/data\/|\.html$|\/$/.test(u.pathname)||r.mode==="navigate";
- if(net){e.respondWith(fetch(r).then(x=>{if(x.ok){const c=x.clone();caches.open(V).then(h=>h.put(r,c))}return x}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode==="navigate"?caches.match("offline.html"):Response.error()))));return}
- e.respondWith(caches.match(r).then(m=>m||fetch(r).then(x=>{if(x.ok){const c=x.clone();caches.open(V).then(h=>h.put(r,c))}return x}).catch(()=>Response.error())))});
+/* Caches the app shell so the site opens offline.
+   Pages and data: network first, but never wait more than 3 seconds - then the
+   saved copy is used, so a weak connection cannot leave the screen empty.
+   Pictures and fonts: saved copy first, they do not change.
+   The cache has a size limit and the old one is deleted on activation. */
+const V = "aq-eb672045";
+const LIMIT = 200;
+const SHELL = [
+  "index.html","links.html","match.html","table.html","team.html","player.html","favourites.html",
+  "about.html","matches.html","leagues.html","club.html","fixture.html","p.html","egypt.html",
+  "quiz.html","offline.html","privacy.html",
+  "css/site.css",
+  "js/boot.js","js/store.js","js/ar.js","js/i18n.js","js/config.js","js/common.js","js/live.js",
+  "js/search.js","js/digits.js","js/teamcolors.js","js/teamcolors2.js",
+  "fonts/roboto-400.woff2","fonts/roboto-500.woff2","fonts/roboto-700.woff2",
+  "fonts/inter-latin.woff2","fonts/inter-latin-ext.woff2","fonts/noto-ar-Regular.woff2","fonts/noto-ar-Bold.woff2",
+  "data/data.js","data/images.js","data/ar_clubs.js","data/excluded.js","data/leagues/today.js",
+  "data/leagues/index.js","data/photos.js","data/pl_squads.js","data/egypt.js","data/egypt_fifa.js",
+  "data/egypt_stats.js","data/search_extra.js",
+  "img/leagues/egypt.png","img/silhouette.svg","img/wordmark-cream.png","img/eagle-cream.png",
+  "img/favicon.png","img/pl-mark.png","manifest.webmanifest"
+];
+
+const cachePut = (req, res) => {
+  if (res && res.ok) {
+    const copy = res.clone();
+    caches.open(V).then(c => c.put(req, copy).then(() => trim(c)).catch(() => {}));
+  }
+  return res;
+};
+async function trim(c) {
+  const keys = await c.keys();
+  if (keys.length > LIMIT) for (const k of keys.slice(0, keys.length - LIMIT)) await c.delete(k);
+}
+function timeout(ms) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms);
+  return { signal: ctl.signal, done: () => clearTimeout(t) };
+}
+
+self.addEventListener("install", e => {
+  e.waitUntil(
+    caches.open(V)
+      .then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {}))))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", e => {
+  e.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== V).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", e => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+
+  const isPage = req.mode === "navigate" || /\.html$|\/$/.test(url.pathname);
+  const isData = /\/data\//.test(url.pathname);
+
+  if (isPage || isData) {
+    const t = timeout(3000);
+    e.respondWith(
+      fetch(req, { signal: t.signal })
+        .then(res => { t.done(); return cachePut(req, res); })
+        .catch(() => {
+          t.done();
+          return caches.match(req, { ignoreSearch: true }).then(hit =>
+            hit || (isPage ? caches.match("offline.html") : new Response("", { status: 504 }))
+          );
+        })
+    );
+    return;
+  }
+
+  e.respondWith(
+    caches.match(req).then(hit =>
+      hit || fetch(req).then(res => cachePut(req, res)).catch(() => new Response("", { status: 504 }))
+    )
+  );
+});
