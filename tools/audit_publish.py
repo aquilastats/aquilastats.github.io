@@ -123,7 +123,7 @@ if code != 200 or not body:
     fails.append(("sw.js", code, len(body), "service worker"))
 else:
     report.append((True, "sw.js", code, len(body), "service worker"))
-    m = re.search(r"SHELL=\[(.*?)\]", body.decode("utf-8", "replace"), re.S)
+    m = re.search(r"SHELL\s*=\s*\[(.*?)\]", body.decode("utf-8", "replace"), re.S)
     if m:
         for ref in re.findall(r'"([^"]+)"', m.group(1)):
             check(ref, "sw shell")
