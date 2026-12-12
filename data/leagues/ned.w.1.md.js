@@ -1,1 +1,1 @@
-window.AQ_MD=window.AQ_MD||{};AQ_MD["ned.w.1"]={};
+window.AQ_MD=window.AQ_MD||{};AQ_MD["ned.w.1"]={"401882127":{"v":"ADO Den Haag Stadium","att":null,"sides":[{"t":"20798","n":"ADO Den Haag","formation":"","xi":[]},{"t":"20797","n":"PEC Zwolle","formation":"","xi":[]}],"goals":[],"cards":[],"stats":{"20798":{},"20797":{}}}};
