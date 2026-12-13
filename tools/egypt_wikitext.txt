@@ -1,28 +1,28 @@
 {{Use dmy dates|date=December 2026}}
 {{Infobox football league season
 | image = Egyptian Premier League logo 2026.svg
-| competition = [[Egyptian Premier League]]
+| name = [[Egyptian Premier League]]
 | season = 2026–27
 | dates = 21 August 2026 –
-| winners =
+| champions =
 | relegated =
-| continentalcup1 = [[CAF Champions League]]
-| continentalcup1 qualifiers =
-| continentalcup2 = [[CAF Confederation Cup]]
-| continentalcup2 qualifiers =
+| continental_cup1 = [[CAF Champions League]]
+| continental_cup1_qualifiers =
+| continental_cup2 = [[CAF Confederation Cup]]
+| continental_cup2_qualifiers =
 | matches = 90
-| total goals = 202
-| league topscorer = [[Mahmoud Mamdouh]] (8 goals)
+| goals = 202
+| top_goalscorer = [[Mahmoud Mamdouh]] (8 goals)
 | best goal keeper =
 
-| biggest home win = [[Pyramids FC|Pyramids]] 4–1 [[Ceramica Cleopatra FC|Ceramica Cleopatra]]
-| biggest away win = [[Ghazl El Mahalla SC|Ghazl El Mahalla]] 0–3 [[Pyramids FC|Pyramids]]<br>[[Montakhab El Suez Petrojet SC|Montakhab El Suez Petrojet]] 0–3 [[Zamalek SC|Zamalek]]<br>[[Tala'ea El Gaish SC|Tala'ea El Gaish]] 1–4 [[Pyramids FC|Pyramids]]
-| highest scoring = [[Al Ahly SC|Al Ahly]] 3–3 [[El Qanah FC|El Qanah]]
-| highest attendance =
-| lowest attendance =
+| biggest_home_win = [[Pyramids FC|Pyramids]] 4–1 [[Ceramica Cleopatra FC|Ceramica Cleopatra]]
+| biggest_away_win = [[Ghazl El Mahalla SC|Ghazl El Mahalla]] 0–3 [[Pyramids FC|Pyramids]]<br>[[Montakhab El Suez Petrojet SC|Montakhab El Suez Petrojet]] 0–3 [[Zamalek SC|Zamalek]]<br>[[Tala'ea El Gaish SC|Tala'ea El Gaish]] 1–4 [[Pyramids FC|Pyramids]]
+| highest_scoring = [[Al Ahly SC|Al Ahly]] 3–3 [[El Qanah FC|El Qanah]]
+| highest_attendance =
+| lowest_attendance =
 
-| prevseason = [[2025–26 Egyptian Premier League|2025–26]]
-| nextseason = [[2027–28 Egyptian Premier League|2027–28]]
+| prev_season = [[2025–26 Egyptian Premier League|2025–26]]
+| next_season = [[2027–28 Egyptian Premier League|2027–28]]
 | updated = 25 November 2026
 }}
 The '''2026–27 Egyptian Premier League''' season is the 68th edition of the [[Egyptian Premier League]], the top professional league for [[association football]] clubs in the [[Egyptian football league system]], since its establishment in 1948.
