@@ -140,8 +140,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Pages can take longer than a fixed sleep, and the audit below judges the
+      # live site, so wait for the bake stamp in the tree to show up on the live
+      # site before judging it. The step never fails: the audit still decides.
       - name: Wait for the published site to catch up
-        run: sleep 90
+        run: python3 tools/wait_publish.py
 
       - name: Audit what the published site serves
         run: |
