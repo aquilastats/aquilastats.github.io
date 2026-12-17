@@ -4,11 +4,13 @@ on:
   push:
     branches: [main]        # any commit is a reason to refresh; the job skips its own bake commits
   schedule:
-    # Honest cadence. GitHub coalesces and delays frequent schedules: asking for
-    # every 15 minutes here produced gaps of three hours and more. The file now
-    # claims what it can keep, and tools/ci_fallback.py covers the gaps from the
-    # machine that owns this checkout, never pushing over a fresh commit.
-    - cron: "0 */2 * * *"    # live refresh: scores and today's digest
+    # GitHub's scheduler is best effort: it delays runs at busy minutes and drops
+    # some entirely, so the cadence below is two attempts an hour at off-peak
+    # minutes rather than one attempt every two hours. Whichever attempt lands
+    # first does the work; the commit step exits quietly when nothing changed, so
+    # a second run in the same hour costs a few seconds and no commit.
+    - cron: "23 * * * *"     # live refresh, first attempt
+    - cron: "53 * * * *"     # live refresh, second attempt in case the first is dropped
     - cron: "17 */6 * * *"   # full bake: fixtures, tables, crests
   workflow_dispatch:
     inputs:
