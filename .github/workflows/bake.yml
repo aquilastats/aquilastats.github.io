@@ -150,10 +150,16 @@ jobs:
 
       - name: Audit what the published site serves
         run: |
-          for i in 1 2 3; do
+          # A Pages deploy that is still propagating looks exactly like a missing
+          # file, so retry with backoff instead of a fixed three tries. The final
+          # message names both possibilities so a slow deploy is never read as a
+          # fault in the site, and a real fault is never dismissed as a timeout.
+          wait=30
+          for i in 1 2 3 4 5 6; do
             if python3 tools/audit_publish.py; then exit 0; fi
-            echo "audit failed, retrying in 60s"
-            sleep 60
+            echo "audit attempt $i failed, retrying in ${wait}s"
+            sleep "$wait"
+            wait=$((wait * 2))
           done
-          echo "::error::published site is serving missing or empty files"
+          echo "::error::the audit still fails after 6 attempts over about 15 minutes. Either the published site really is serving missing or empty files, or the Pages deploy had not caught up. Run python3 tools/audit_publish.py from the repo before treating this as a fault in the site."
           exit 1
