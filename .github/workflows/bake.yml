@@ -125,7 +125,25 @@ jobs:
             echo "no changes"
           else
             git commit -m "Bake: ${{ steps.mode.outputs.mode }} $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
+            # Two bakes can run at once, and the slower one used to die here when
+            # its commit was rejected as non-fast-forward. Rebase onto whatever
+            # landed first and push again, so losing the race replays this run's
+            # commit instead of failing it. Conflicts in the generated files are
+            # resolved in favour of this run, because this run baked last.
+            pushed=0
+            for attempt in 1 2 3; do
+              if git pull --rebase --autostash -X ours origin main && git push; then
+                pushed=1
+                break
+              fi
+              echo "attempt $attempt lost the race, rebasing and retrying"
+              git rebase --abort 2>/dev/null || true
+              sleep 15
+            done
+            if [ "$pushed" -ne 1 ]; then
+              echo "::error::could not publish the bake commit after 3 attempts; the last rebase or push kept failing"
+              exit 1
+            fi
           fi
 
   audit:
