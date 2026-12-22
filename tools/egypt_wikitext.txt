@@ -309,7 +309,7 @@ A total of three teams were promoted to the league from the [[2025–26 Egyptian
 |[[Al Ahly SC|Al Ahly]], [[Al Mokawloon Al Arab SC|Al Mokawloon Al Arab]], [[Modern Sport FC|Modern Sport]], [[Pyramids FC|Pyramids]], [[Tala'ea El Gaish SC|Tala'ea El Gaish]] and [[Wadi Degla SC|Wadi Degla]]
 |-
 |4
-|align=left|{{flagicon image|Flag of Giza Governorate.png}} [[Giza Governorate|Giza]]
+|align=left|{{flagicon image|Flag of Giza Governorate.svg}} [[Giza Governorate|Giza]]
 |[[Ceramica Cleopatra FC|Ceramica Cleopatra]], [[National Bank of Egypt SC|National Bank of Egypt]], [[Zamalek SC|Zamalek]] and [[ZED FC|ZED]]
 |-
 |3
