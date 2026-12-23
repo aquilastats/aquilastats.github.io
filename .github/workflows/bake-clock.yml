@@ -1,0 +1,78 @@
+name: Bake clock
+
+# Why this exists: GitHub's scheduler is best effort and on this repo it drops
+# most of what it is asked to run. Measured over 13-23 Dec: 83 of 480 scheduled
+# attempts fired (17%), each 3-26 minutes late, with the workflow state active
+# and no cancelled runs. Two attempts an hour left gaps of two to five hours, so
+# a manual push kept being the thing that actually refreshed the site.
+#
+# So the clock lives in Actions instead of in the scheduler: each tick queues the
+# next tick, waits for the next half-hour mark, and dispatches a live bake. The
+# chain does not depend on GitHub's scheduler at all; the cron below is only a
+# backstop that restarts it if a tick ever dies. Concurrency keeps exactly one
+# tick running and one waiting, so the chain cannot fork.
+
+on:
+  schedule:
+    - cron: "31 * * * *"   # backstop only: restart the chain if it ever stops
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: bake-clock
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Queue the next tick
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          api="https://api.github.com/repos/${{ github.repository }}/actions/workflows"
+          recent=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" \
+            "$api/bake-clock.yml/runs?per_page=100" \
+            | jq -r --arg since "$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)" \
+              '[.workflow_runs[] | select(.created_at > $since)] | length')
+          echo "ticks in the last 24h: $recent"
+          if [ "$recent" -ge 60 ]; then
+            echo "::error::more than 60 ticks in 24 hours, which is not the intended cadence. Not queueing another one."
+            exit 1
+          fi
+          curl -sS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$api/bake-clock.yml/dispatches" \
+            -d '{"ref":"main"}'
+          echo "next tick queued"
+
+      - name: Wait for the next half hour
+        run: |
+          now=$(date -u +%s)
+          next=$(( (now / 1800 + 1) * 1800 ))
+          echo "waiting $((next - now))s, until $(date -u -d "@$next" +%H:%MZ)"
+          sleep $(( next - now ))
+
+      - name: Dispatch a live bake unless one is already queued or running
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          api="https://api.github.com/repos/${{ github.repository }}/actions/workflows"
+          active=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" \
+            "$api/bake.yml/runs?per_page=10" \
+            | jq -r '[.workflow_runs[] | select(.status == "in_progress" or .status == "queued")] | length')
+          if [ "$active" -gt 0 ]; then
+            echo "a bake is already running or queued, so this tick adds nothing"
+            exit 0
+          fi
+          echo -n "live stamp before this tick: "
+          curl -sS "https://aquilastats.github.io/data/data.js?x=$RANDOM" | grep -o '"updated":"[^"]*"' | head -1
+          curl -sS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$api/bake.yml/dispatches" \
+            -d '{"ref":"main","inputs":{"mode":"live"}}'
+          echo "live bake dispatched"
