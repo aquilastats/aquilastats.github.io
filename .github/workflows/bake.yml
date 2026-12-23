@@ -4,14 +4,15 @@ on:
   push:
     branches: [main]        # any commit is a reason to refresh; the job skips its own bake commits
   schedule:
-    # GitHub's scheduler is best effort: it delays runs at busy minutes and drops
-    # some entirely, so the cadence below is two attempts an hour at off-peak
-    # minutes rather than one attempt every two hours. Whichever attempt lands
-    # first does the work; the commit step exits quietly when nothing changed, so
-    # a second run in the same hour costs a few seconds and no commit.
-    - cron: "23 * * * *"     # live refresh, first attempt
-    - cron: "53 * * * *"     # live refresh, second attempt in case the first is dropped
-    - cron: "17 */6 * * *"   # full bake: fixtures, tables, crests
+    # GitHub's scheduler is best effort and drops most of what it is asked to run:
+    # over 13-23 Dec it fired 83 of 480 scheduled attempts (17%), each 3-26 minutes
+    # late, with no cancelled runs and the workflow state active. The drop is on
+    # GitHub's side, so the only lever here is the number of attempts: six an hour
+    # at off-peak minutes, so even a 17% survival rate still lands a refresh most
+    # hours. A run that finds nothing changed commits nothing and costs a few
+    # minutes; the 6-hourly full bake stays separate, on a minute no live attempt uses.
+    - cron: "4,14,24,34,44,54 * * * *"   # live refresh, six attempts an hour
+    - cron: "9 */6 * * *"                # full bake: fixtures, tables, crests
   workflow_dispatch:
     inputs:
       mode:
@@ -43,7 +44,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "mode=${{ github.event.inputs.mode }}" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "17 */6 * * *" ]; then
+          elif [ "${{ github.event.schedule }}" = "9 */6 * * *" ]; then
             echo "mode=full" >> "$GITHUB_OUTPUT"
           else
             echo "mode=live" >> "$GITHUB_OUTPUT"
