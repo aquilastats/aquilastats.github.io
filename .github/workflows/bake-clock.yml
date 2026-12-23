@@ -13,6 +13,8 @@ name: Bake clock
 # tick running and one waiting, so the chain cannot fork.
 
 on:
+  push:
+    branches: [main]       # a real push starts the chain, so it never waits on the scheduler
   schedule:
     - cron: "31 * * * *"   # backstop only: restart the chain if it ever stops
   workflow_dispatch:
