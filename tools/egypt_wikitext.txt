@@ -24,7 +24,7 @@
 
 | prev_season                = [[2025–26 Egyptian Premier League|2025–26]]
 | next_season                = [[2027–28 Egyptian Premier League|2027–28]]
-| updated                    = 16 December 2026
+| updated                    = 24 December 2026
 }}
 
 The '''2026–27 Egyptian Premier League''' season is the 68th edition of the [[Egyptian Premier League]], the top professional league for [[association football]] clubs in the [[Egyptian football league system]], since its establishment in 1948.<ref name="AhramDraw">{{cite news |title=Egyptian Premier League draw set for 5 August |url=https://english.ahram.org.eg/NewsContent/6/51/573720/Sports/Egyptian-Football/Egyptian-Premier-League-draw-set-for--August.aspx |work=[[Al-Ahram|Ahram Online]] |date=29 July 2026 |access-date=22 December 2026}}</ref>
@@ -189,31 +189,31 @@ A total of three teams were promoted to the league from the [[2025–26 Egyptian
 <onlyinclude>{{#invoke:Sports table|main|style=WDL
 |section=Regular season
 |source=[https://www.soccerway.com/egypt/premier-league/ Soccerway] (regular season)
-|update=16 December 2026
-|team_order = PYR, AHL, ZAM, CER, ITH, ZED, MOD, MOK, NBE, SMO, MAS, SEI, GMH, WAD, TGS, QAN, ABO, MSP, ASY, GOU
+|update=24 December 2026
+|team_order = PYR, AHL, ZAM, ITH, CER, MOD, ZED, MAS, SEI, MOK, NBE, SMO, GMH, WAD, QAN, TGS, ABO, MSP, ASY, GOU
 
 |result1=CPO |result2=CPO |result3=CPO |result4=CPO |result5=CPO |result6=CPO
 |result7=RPO |result8=RPO |result9=RPO |result10=RPO |result11=RPO |result12=RPO |result13=RPO |result14=RPO |result15=RPO |result16=RPO |result17=RPO |result18=RPO |result19=RPO |result20=RPO
-|win_ABO=2 |draw_ABO=3 |loss_ABO=6 |gf_ABO=5 |ga_ABO=13
-|win_AHL=8 |draw_AHL=2 |loss_AHL=1 |gf_AHL=21 |ga_AHL=10
-|win_ASY=1 |draw_ASY=3 |loss_ASY=7 |gf_ASY=5 |ga_ASY=16
-|win_CER=6 |draw_CER=2 |loss_CER=3 |gf_CER=16 |ga_CER=10
-|win_SEI=4 |draw_SEI=2 |loss_SEI=5 |gf_SEI=15 |ga_SEI=18
-|win_GMH=3 |draw_GMH=2 |loss_GMH=6 |gf_GMH=9 |ga_GMH=15
-|win_GOU=0 |draw_GOU=4 |loss_GOU=7 |gf_GOU=7 |ga_GOU=17
-|win_ITH=5 |draw_ITH=4 |loss_ITH=2 |gf_ITH=14 |ga_ITH=9
-|win_MAS=3 |draw_MAS=5 |loss_MAS=3 |gf_MAS=13 |ga_MAS=13
-|win_MOD=5 |draw_MOD=3 |loss_MOD=3 |gf_MOD=15 |ga_MOD=11
-|win_MOK=4 |draw_MOK=3 |loss_MOK=4 |gf_MOK=14 |ga_MOK=12
-|win_NBE=4 |draw_NBE=3 |loss_NBE=4 |gf_NBE=13 |ga_NBE=12
-|win_MSP=2 |draw_MSP=3 |loss_MSP=6 |gf_MSP=13 |ga_MSP=22
-|win_PYR=11 |draw_PYR=0 |loss_PYR=0 |gf_PYR=25 |ga_PYR=4
-|win_QAN=1 |draw_QAN=6 |loss_QAN=4 |gf_QAN=11 |ga_QAN=16
-|win_SMO=4 |draw_SMO=3 |loss_SMO=4 |gf_SMO=7 |ga_SMO=7
-|win_TGS=2 |draw_TGS=4 |loss_TGS=5 |gf_TGS=7 |ga_TGS=14
-|win_WAD=1 |draw_WAD=7 |loss_WAD=3 |gf_WAD=11 |ga_WAD=13
-|win_ZAM=7 |draw_ZAM=2 |loss_ZAM=2 |gf_ZAM=14 |ga_ZAM=7
-|win_ZED=5 |draw_ZED=3 |loss_ZED=3 |gf_ZED=16 |ga_ZED=12
+|win_ABO=2 |draw_ABO=4 |loss_ABO=6 |gf_ABO=5 |ga_ABO=13
+|win_AHL=8 |draw_AHL=3 |loss_AHL=1 |gf_AHL=23 |ga_AHL=12
+|win_ASY=1 |draw_ASY=3 |loss_ASY=8 |gf_ASY=6 |ga_ASY=18
+|win_CER=6 |draw_CER=3 |loss_CER=3 |gf_CER=18 |ga_CER=12
+|win_SEI=5 |draw_SEI=2 |loss_SEI=5 |gf_SEI=17 |ga_SEI=19
+|win_GMH=3 |draw_GMH=3 |loss_GMH=6 |gf_GMH=10 |ga_GMH=16
+|win_GOU=0 |draw_GOU=4 |loss_GOU=8 |gf_GOU=9 |ga_GOU=22
+|win_ITH=6 |draw_ITH=4 |loss_ITH=2 |gf_ITH=16 |ga_ITH=9
+|win_MAS=4 |draw_MAS=5 |loss_MAS=3 |gf_MAS=18 |ga_MAS=15
+|win_MOD=6 |draw_MOD=3 |loss_MOD=3 |gf_MOD=16 |ga_MOD=11
+|win_MOK=4 |draw_MOK=4 |loss_MOK=4 |gf_MOK=15 |ga_MOK=13
+|win_NBE=4 |draw_NBE=4 |loss_NBE=4 |gf_NBE=15 |ga_NBE=14
+|win_MSP=2 |draw_MSP=3 |loss_MSP=7 |gf_MSP=13 |ga_MSP=23
+|win_PYR=11 |draw_PYR=1 |loss_PYR=0 |gf_PYR=25 |ga_PYR=4
+|win_QAN=1 |draw_QAN=7 |loss_QAN=4 |gf_QAN=13 |ga_QAN=18
+|win_SMO=4 |draw_SMO=4 |loss_SMO=4 |gf_SMO=7 |ga_SMO=7
+|win_TGS=2 |draw_TGS=4 |loss_TGS=6 |gf_TGS=7 |ga_TGS=15
+|win_WAD=1 |draw_WAD=8 |loss_WAD=3 |gf_WAD=11 |ga_WAD=13
+|win_ZAM=8 |draw_ZAM=2 |loss_ZAM=2 |gf_ZAM=15 |ga_ZAM=7
+|win_ZED=5 |draw_ZED=3 |loss_ZED=4 |gf_ZED=16 |ga_ZED=14
 |name_ABO=[[Abou Qir Fertilizers SC|Abou Qir]]
 |name_AHL=[[Al Ahly SC|Al Ahly]]
 |name_ASY=[[Asyut Petroleum SC|Asyut Petroleum]]
@@ -245,7 +245,7 @@ A total of three teams were promoted to the league from the [[2025–26 Egyptian
 ==Regular season results==
 {{#invoke:sports results|main
 | source = [https://www.soccerway.com/egypt/premier-league/ Soccerway]
-| update = 16 December 2026
+| update = 24 December 2026
 | a_note = yes
 | matches_style = FBR
 | solid_cell = grey
@@ -275,23 +275,23 @@ A total of three teams were promoted to the league from the [[2025–26 Egyptian
 
 <!-- Matches -->
 
-|match_ABO_AHL= |match_ABO_ASY= |match_ABO_CER= |match_ABO_SEI= |match_ABO_GMH= |match_ABO_GOU= |match_ABO_ITH=0-2 |match_ABO_MAS= |match_ABO_MOD= |match_ABO_MOK= |match_ABO_NBE=1-0 |match_ABO_MSP= |match_ABO_PYR=null |match_ABO_QAN= |match_ABO_SMO=1-0 |match_ABO_TGS= |match_ABO_WDG= |match_ABO_ZAM= |match_ABO_ZED=
-|match_AHL_CER= |match_AHL_SEI=3-2 |match_AHL_GMH= |match_AHL_GOU= |match_AHL_QAN= |match_AHL_ITH= |match_AHL_ABO=2-0 |match_AHL_MAS= |match_AHL_MOD= |match_AHL_MOK= |match_AHL_NBE= |match_AHL_MSP= |match_AHL_ASY=4-1 |match_AHL_PYR= |match_AHL_SMO=1-0 |match_AHL_TGS= |match_AHL_WDG= |match_AHL_ZAM=[[Cairo derby|a]] |match_AHL_ZED=null
-|match_ASY_AHL= |match_ASY_CER= |match_ASY_SEI= |match_ASY_GMH= |match_ASY_GOU= |match_ASY_QAN= |match_ASY_ITH=null |match_ASY_ABO= |match_ASY_MAS= |match_ASY_MOD=0-2 |match_ASY_MOK= |match_ASY_NBE=0-1 |match_ASY_MSP=1-1 |match_ASY_PYR= |match_ASY_SMO=null |match_ASY_TGS= |match_ASY_WDG= |match_ASY_ZAM= |match_ASY_ZED=0-2
+|match_ABO_AHL= |match_ABO_ASY= |match_ABO_CER= |match_ABO_SEI= |match_ABO_GMH= |match_ABO_GOU= |match_ABO_ITH=0-2 |match_ABO_MAS= |match_ABO_MOD= |match_ABO_MOK= |match_ABO_NBE=1-0 |match_ABO_MSP= |match_ABO_PYR=null |match_ABO_QAN= |match_ABO_SMO=1-0 |match_ABO_TGS= |match_ABO_WDG=0-0|match_ABO_ZAM= |match_ABO_ZED=
+|match_AHL_CER=2-2|match_AHL_SEI=3-2 |match_AHL_GMH= |match_AHL_GOU= |match_AHL_QAN= |match_AHL_ITH= |match_AHL_ABO=2-0 |match_AHL_MAS= |match_AHL_MOD= |match_AHL_MOK= |match_AHL_NBE= |match_AHL_MSP= |match_AHL_ASY=4-1 |match_AHL_PYR= |match_AHL_SMO=1-0 |match_AHL_TGS= |match_AHL_WDG= |match_AHL_ZAM=[[Cairo derby|a]] |match_AHL_ZED=null
+|match_ASY_AHL= |match_ASY_CER= |match_ASY_SEI=1-2|match_ASY_GMH= |match_ASY_GOU= |match_ASY_QAN= |match_ASY_ITH=null |match_ASY_ABO= |match_ASY_MAS= |match_ASY_MOD=0-2 |match_ASY_MOK= |match_ASY_NBE=0-1 |match_ASY_MSP=1-1 |match_ASY_PYR= |match_ASY_SMO=null |match_ASY_TGS= |match_ASY_WDG= |match_ASY_ZAM= |match_ASY_ZED=0-2
 |match_CER_AHL= |match_CER_SEI= |match_CER_GMH= |match_CER_GOU= |match_CER_QAN=1-2 |match_CER_ITH=null |match_CER_ABO= |match_CER_MAS= |match_CER_MOD=2-0 |match_CER_MOK=0-0 |match_CER_NBE=2-0 |match_CER_MSP= |match_CER_ASY= |match_CER_PYR= |match_CER_SMO= |match_CER_TGS= |match_CER_WDG= |match_CER_ZAM= |match_CER_ZED=
 |match_SEI_AHL=null |match_SEI_CER= |match_SEI_GMH=null |match_SEI_GOU= |match_SEI_QAN= |match_SEI_ITH= |match_SEI_ABO= |match_SEI_MAS= |match_SEI_MOD= |match_SEI_MOK= |match_SEI_NBE= |match_SEI_MSP= |match_SEI_ASY= |match_SEI_PYR=1-2 |match_SEI_SMO= |match_SEI_TGS=1-0 |match_SEI_WDG=1-3 |match_SEI_ZAM= |match_SEI_ZED=2-1
-|match_GMH_AHL=1-2 |match_GMH_CER= |match_GMH_SEI=0-0 |match_GMH_GOU= |match_GMH_QAN= |match_GMH_ITH= |match_GMH_ABO= |match_GMH_MAS= |match_GMH_MOD=null |match_GMH_MOK= |match_GMH_NBE=null |match_GMH_MSP= |match_GMH_ASY= |match_GMH_PYR=0-3 |match_GMH_SMO= |match_GMH_TGS= |match_GMH_WDG= |match_GMH_ZAM=0-1 |match_GMH_ZED=
-|match_GOU_AHL= |match_GOU_CER= |match_GOU_SEI= |match_GOU_GMH= |match_GOU_QAN=null |match_GOU_ITH= |match_GOU_ABO=1-1 |match_GOU_MAS= |match_GOU_MOD=1-1 |match_GOU_MOK=0-1 |match_GOU_NBE= |match_GOU_MSP=1-2 |match_GOU_ASY= |match_GOU_PYR= |match_GOU_SMO= |match_GOU_TGS= |match_GOU_WDG= |match_GOU_ZAM= |match_GOU_ZED=
-|match_ITH_AHL= |match_ITH_CER=1-3 |match_ITH_SEI=2-2 |match_ITH_GMH= |match_ITH_GOU= |match_ITH_QAN= |match_ITH_ABO=null |match_ITH_MAS= |match_ITH_MOD=0-2 |match_ITH_MOK= |match_ITH_NBE= |match_ITH_MSP= |match_ITH_ASY=1-0 |match_ITH_PYR= |match_ITH_SMO= |match_ITH_TGS= |match_ITH_WDG= |match_ITH_ZAM=null |match_ITH_ZED=
+|match_GMH_AHL=1-2 |match_GMH_CER= |match_GMH_SEI=0-0 |match_GMH_GOU= |match_GMH_QAN= |match_GMH_ITH= |match_GMH_ABO= |match_GMH_MAS= |match_GMH_MOD=null |match_GMH_MOK=1-1|match_GMH_NBE=null |match_GMH_MSP= |match_GMH_ASY= |match_GMH_PYR=0-3 |match_GMH_SMO= |match_GMH_TGS= |match_GMH_WDG= |match_GMH_ZAM=0-1 |match_GMH_ZED=
+|match_GOU_AHL= |match_GOU_CER= |match_GOU_SEI= |match_GOU_GMH= |match_GOU_QAN=null |match_GOU_ITH= |match_GOU_ABO=1-1 |match_GOU_MAS=2-5|match_GOU_MOD=1-1 |match_GOU_MOK=0-1 |match_GOU_NBE= |match_GOU_MSP=1-2 |match_GOU_ASY= |match_GOU_PYR= |match_GOU_SMO= |match_GOU_TGS= |match_GOU_WDG= |match_GOU_ZAM= |match_GOU_ZED=
+|match_ITH_AHL= |match_ITH_CER=1-3 |match_ITH_SEI=2-2 |match_ITH_GMH= |match_ITH_GOU= |match_ITH_QAN= |match_ITH_ABO=null |match_ITH_MAS= |match_ITH_MOD=0-2 |match_ITH_MOK= |match_ITH_NBE= |match_ITH_MSP= |match_ITH_ASY=1-0 |match_ITH_PYR= |match_ITH_SMO= |match_ITH_TGS= |match_ITH_WDG= |match_ITH_ZAM=null |match_ITH_ZED=2-0
 |match_MAS_AHL= |match_MAS_CER= |match_MAS_SEI= |match_MAS_GMH=2-2 |match_MAS_GOU= |match_MAS_QAN= |match_MAS_ITH=0-2 |match_MAS_ABO= |match_MAS_MOD= |match_MAS_MOK=null |match_MAS_NBE= |match_MAS_MSP=null |match_MAS_ASY= |match_MAS_PYR=0-1 |match_MAS_SMO=1-0 |match_MAS_TGS= |match_MAS_WDG= |match_MAS_ZAM= |match_MAS_ZED=
-|match_MOD_AHL= |match_MOD_CER=null |match_MOD_SEI= |match_MOD_GMH=2-0 |match_MOD_GOU=null |match_MOD_QAN=0-0 |match_MOD_ITH= |match_MOD_ABO= |match_MOD_MAS= |match_MOD_MOK= |match_MOD_NBE= |match_MOD_MSP= |match_MOD_ASY= |match_MOD_PYR= |match_MOD_SMO= |match_MOD_TGS= |match_MOD_WDG=2-1 |match_MOD_ZAM= |match_MOD_ZED=
+|match_MOD_AHL= |match_MOD_CER=null |match_MOD_SEI= |match_MOD_GMH=2-0 |match_MOD_GOU=null |match_MOD_QAN=0-0 |match_MOD_ITH= |match_MOD_ABO= |match_MOD_MAS= |match_MOD_MOK= |match_MOD_NBE= |match_MOD_MSP=1-0|match_MOD_ASY= |match_MOD_PYR= |match_MOD_SMO= |match_MOD_TGS= |match_MOD_WDG=2-1 |match_MOD_ZAM= |match_MOD_ZED=
 |match_MOK_AHL=1-1 |match_MOK_CER= |match_MOK_SEI= |match_MOK_GMH= |match_MOK_GOU=null |match_MOK_QAN= |match_MOK_ITH= |match_MOK_ABO= |match_MOK_MAS=2-3 |match_MOK_MOD=1-3 |match_MOK_NBE= |match_MOK_MSP= |match_MOK_ASY= |match_MOK_PYR= |match_MOK_SMO= |match_MOK_TGS=null |match_MOK_WDG= |match_MOK_ZAM= |match_MOK_ZED=
-|match_NBE_AHL= |match_NBE_CER= |match_NBE_SEI= |match_NBE_GMH=3-1 |match_NBE_GOU= |match_NBE_QAN= |match_NBE_ITH= |match_NBE_ABO=null |match_NBE_MAS= |match_NBE_MOD= |match_NBE_MOK= |match_NBE_MSP= |match_NBE_ASY=null |match_NBE_PYR= |match_NBE_SMO= |match_NBE_TGS= |match_NBE_WDG= |match_NBE_ZAM=0-3 |match_NBE_ZED=
+|match_NBE_AHL= |match_NBE_CER= |match_NBE_SEI= |match_NBE_GMH=3-1 |match_NBE_GOU= |match_NBE_QAN=2-2|match_NBE_ITH= |match_NBE_ABO=null |match_NBE_MAS= |match_NBE_MOD= |match_NBE_MOK= |match_NBE_MSP= |match_NBE_ASY=null |match_NBE_PYR= |match_NBE_SMO= |match_NBE_TGS= |match_NBE_WDG= |match_NBE_ZAM=0-3 |match_NBE_ZED=
 |match_MSP_AHL= |match_MSP_CER= |match_MSP_SEI= |match_MSP_GMH= |match_MSP_GOU= |match_MSP_QAN= |match_MSP_ITH= |match_MSP_ABO= |match_MSP_MAS=2-1 |match_MSP_MOD= |match_MSP_MOK= |match_MSP_NBE= |match_MSP_ASY=null |match_MSP_PYR=0-2 |match_MSP_SMO= |match_MSP_TGS=2-3 |match_MSP_WDG= |match_MSP_ZAM=null |match_MSP_ZED=
-|match_PYR_AHL= |match_PYR_CER= |match_PYR_SEI= |match_PYR_GMH=null |match_PYR_GOU=1-0 |match_PYR_QAN= |match_PYR_ITH= |match_PYR_ABO=2-0 |match_PYR_MAS=null |match_PYR_MOD= |match_PYR_MOK= |match_PYR_NBE=2-0 |match_PYR_MSP= |match_PYR_ASY= |match_PYR_SMO= |match_PYR_TGS= |match_PYR_WDG= |match_PYR_ZAM= |match_PYR_ZED=
+|match_PYR_AHL= |match_PYR_CER= |match_PYR_SEI= |match_PYR_GMH=null |match_PYR_GOU=1-0 |match_PYR_QAN= |match_PYR_ITH= |match_PYR_ABO=2-0 |match_PYR_MAS=null |match_PYR_MOD= |match_PYR_MOK= |match_PYR_NBE=2-0 |match_PYR_MSP= |match_PYR_ASY= |match_PYR_SMO=0-0|match_PYR_TGS= |match_PYR_WDG= |match_PYR_ZAM= |match_PYR_ZED=
 |match_QAN_AHL= |match_QAN_CER=null |match_QAN_SEI= |match_QAN_GMH= |match_QAN_GOU=1-1 |match_QAN_ITH=0-2 |match_QAN_ABO= |match_QAN_MAS= |match_QAN_MOD= |match_QAN_MOK= |match_QAN_NBE= |match_QAN_MSP= |match_QAN_ASY= |match_QAN_PYR= |match_QAN_SMO= |match_QAN_TGS=1-1 |match_QAN_WDG=null |match_QAN_ZAM= |match_QAN_ZED=
 |match_SMO_AHL=null |match_SMO_CER=0-2 |match_SMO_SEI= |match_SMO_GMH= |match_SMO_GOU= |match_SMO_QAN= |match_SMO_ITH= |match_SMO_ABO= |match_SMO_MAS=null |match_SMO_MOD= |match_SMO_MOK= |match_SMO_NBE= |match_SMO_MSP= |match_SMO_ASY=0-0 |match_SMO_PYR= |match_SMO_TGS= |match_SMO_WDG= |match_SMO_ZAM=1-0 |match_SMO_ZED=
-|match_TGS_AHL= |match_TGS_CER= |match_TGS_SEI= |match_TGS_GMH= |match_TGS_GOU= |match_TGS_QAN=null |match_TGS_ITH= |match_TGS_ABO= |match_TGS_MAS= |match_TGS_MOD= |match_TGS_MOK=1-0 |match_TGS_NBE= |match_TGS_MSP=null |match_TGS_ASY= |match_TGS_PYR= |match_TGS_SMO=0-1 |match_TGS_WDG= |match_TGS_ZAM= |match_TGS_ZED=0-1
+|match_TGS_AHL= |match_TGS_CER= |match_TGS_SEI= |match_TGS_GMH= |match_TGS_GOU= |match_TGS_QAN=null |match_TGS_ITH= |match_TGS_ABO= |match_TGS_MAS= |match_TGS_MOD= |match_TGS_MOK=1-0 |match_TGS_NBE= |match_TGS_MSP=null |match_TGS_ASY= |match_TGS_PYR= |match_TGS_SMO=0-1 |match_TGS_WDG= |match_TGS_ZAM=0-1|match_TGS_ZED=0-1
 |match_WDG_AHL= |match_WDG_CER=1-1 |match_WDG_SEI=null |match_WDG_GMH= |match_WDG_GOU= |match_WDG_QAN=0-0 |match_WDG_ITH= |match_WDG_ABO= |match_WDG_MAS= |match_WDG_MOD= |match_WDG_MOK=0-2 |match_WDG_NBE= |match_WDG_MSP= |match_WDG_ASY= |match_WDG_PYR= |match_WDG_SMO= |match_WDG_TGS= |match_WDG_ZAM= |match_WDG_ZED=0-0
 |match_ZAM_AHL=[[Cairo derby|a]] |match_ZAM_CER= |match_ZAM_SEI= |match_ZAM_GMH= |match_ZAM_GOU= |match_ZAM_QAN= |match_ZAM_ITH=0-0 |match_ZAM_ABO=2-0 |match_ZAM_MAS=1-1 |match_ZAM_MOD= |match_ZAM_MOK= |match_ZAM_NBE= |match_ZAM_MSP=2-1 |match_ZAM_ASY= |match_ZAM_PYR= |match_ZAM_SMO= |match_ZAM_TGS= |match_ZAM_WDG= |match_ZAM_ZED=
 |match_ZED_AHL=0-2 |match_ZED_CER= |match_ZED_SEI= |match_ZED_GMH= |match_ZED_GOU= |match_ZED_QAN=2-1 |match_ZED_ITH= |match_ZED_ABO= |match_ZED_MAS= |match_ZED_MOD= |match_ZED_MOK= |match_ZED_NBE=null |match_ZED_MSP=5-2 |match_ZED_ASY= |match_ZED_PYR= |match_ZED_SMO= |match_ZED_TGS=null |match_ZED_WDG=null |match_ZED_ZAM=
