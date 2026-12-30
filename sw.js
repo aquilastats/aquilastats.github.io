@@ -3,7 +3,7 @@
    saved copy is used, so a weak connection cannot leave the screen empty.
    Pictures and fonts: saved copy first, they do not change.
    The cache has a size limit and the old one is deleted on activation. */
-const V = "aq-0fa4d3b2";
+const V = "aq-9ed8c24d";
 const LIMIT = 200;
 const SHELL = [
   "index.html","links.html","match.html","table.html","team.html","player.html","favourites.html",
