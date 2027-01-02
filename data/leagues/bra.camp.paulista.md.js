@@ -1,1 +1,1 @@
-window.AQ_MD=window.AQ_MD||{};AQ_MD["bra.camp.paulista"]={};
+window.AQ_MD=window.AQ_MD||{};AQ_MD["bra.camp.paulista"]={"401936667":{"v":"Neo Química Arena","att":null,"sides":[{"t":"874","n":"Corinthians","formation":"","xi":[]},{"t":"18127","n":"Novorizontino","formation":"","xi":[]}],"goals":[],"cards":[],"stats":{"874":{},"18127":{}}}};
